@@ -1,0 +1,233 @@
+{
+  "format": 3,
+  "name": "54 Xfade Strings Brass",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000053",
+    "category": "STRINGS",
+    "tags": [
+      "split",
+      "strings",
+      "brass",
+      "crossfade",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 7
+  },
+  "gain_db": 3,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 3,
+        "unison_detune": 12,
+        "drift": 0.25
+      },
+      "level": 0.4375,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 3500,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              250,
+              1,
+              0.375
+            ],
+            [
+              600,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      },
+      "key_high": 66,
+      "key_fade_hi": 12
+    },
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "exciter": "bow",
+        "bow_pressure": 0.5,
+        "damp": 0.25,
+        "bright": 0.625,
+        "position": 0.125
+      },
+      "level": 0.375,
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              250,
+              1,
+              0.375
+            ],
+            [
+              600,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      },
+      "key_high": 66,
+      "key_fade_hi": 12
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "config": "double",
+        "mod_detune": 8,
+        "mod_level": 0.75
+      },
+      "level": 0.6875,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 700,
+            "reso": 0.125,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              1,
+              0.5
+            ],
+            [
+              400,
+              0.8125,
+              0.5
+            ],
+            [
+              250,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 2
+        }
+      },
+      "key_low": 55,
+      "key_fade_lo": 12
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          1,
+          0.5
+        ],
+        [
+          500,
+          0.625,
+          0.5
+        ],
+        [
+          300,
+          0,
+          0.5
+        ]
+      ],
+      "sustain": 2
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 5.5,
+      "fade_ms": 600
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "pitch",
+      "amount": 0.00390625
+    },
+    {
+      "src": "env1",
+      "dest": "c_slot1_p1",
+      "amount": 0.25
+    },
+    {
+      "src": "env1",
+      "dest": "c_slot1_p1",
+      "via": "velocity",
+      "amount": 0.375
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_slot1_p1",
+      "amount": 0.25
+    },
+    {
+      "src": "modwheel",
+      "dest": "c_slot1_p1",
+      "amount": 0.25
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "fx_chorus_p2",
+      "amount": 0.375
+    }
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 0.375,
+      "depth": 0.375,
+      "mix": 0.25
+    },
+    "reverb": {
+      "size": 0.75,
+      "mix": 0.25
+    }
+  }
+}

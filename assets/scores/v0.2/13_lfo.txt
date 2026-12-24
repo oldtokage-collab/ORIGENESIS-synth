@@ -1,0 +1,7 @@
+unit beats
+tempo 120
+# LFO1 S&H -> cutoff (per voice, tempo synced), LFO2 saw -> pan (global),
+# LFO3 square -> level (global, synced), LFO4 vibrato with fade-in (per voice).
+0  note C3 100 6
+3  note G3 90 3
+7  note E4 100 3

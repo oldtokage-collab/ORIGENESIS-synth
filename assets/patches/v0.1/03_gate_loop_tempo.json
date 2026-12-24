@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": "03 Gate Loop Tempo",
+  "voice": {"voices": 6},
+  "channels": [
+    {"mode": "va", "level": 0.8, "pan": -0.2,
+     "amp": {"vel_sens": 0.3, "env": {"template": "gate", "mask": "x.xxx.x.x.xx.x.x", "step_beats": 0.25}}},
+    {"mode": "va", "level": 0.5, "pan": 0.4, "transpose": 12,
+     "amp": {"vel_sens": 0.3, "env": {
+       "unit": "beats", "loop_mode": "held", "loop_start": 0, "loop_end": 2,
+       "points": [[0, 0], [0.02, 1.0], [0.98, 0.0, 0.6], [0.25, 0.0, 0.5]]}}}
+  ]
+}

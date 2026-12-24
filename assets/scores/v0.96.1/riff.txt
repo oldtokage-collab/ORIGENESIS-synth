@@ -1,0 +1,13 @@
+# A legato bass riff (120 BPM)
+0.05 note C2 110 0.95
+1.0 note C2 100 0.45
+1.5 note D#2 110 0.45
+2.0 note G2 100 0.95
+3.0 note F2 110 0.45
+3.5 note A#1 100 0.45
+4.0 note C2 110 1.9
+6.0 note C3 110 0.45
+6.5 note A#2 100 0.45
+7.0 note G2 110 0.95
+8.0 note C2 110 1.8
+10.5 end

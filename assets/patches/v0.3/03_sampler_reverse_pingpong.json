@@ -1,0 +1,67 @@
+{
+  "format": 2,
+  "name": "03 Sampler Reverse",
+  "channels": [
+    {
+      "mode": "sampler",
+      "params": {
+        "play_mode": "oneshot",
+        "reverse": 1,
+        "start": 0.0,
+        "end": 0.55
+      },
+      "amp": {
+        "vel_sens": 0.3,
+        "env": {
+          "template": "adsr",
+          "a": 1,
+          "d": 2000,
+          "s": 1.0,
+          "r": 120
+        }
+      }
+    },
+    {
+      "mode": "sampler",
+      "params": {
+        "play_mode": "pingpong",
+        "loop_start": 0.02,
+        "loop_end": 0.25
+      },
+      "level": 0.5,
+      "transpose": 12,
+      "pan": 0.5,
+      "amp": {
+        "vel_sens": 0.3,
+        "env": {
+          "template": "adsr",
+          "a": 400,
+          "d": 1000,
+          "s": 0.8,
+          "r": 600
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source": "../../samples/epiano_c3.wav",
+      "root": 48,
+      "low": 0,
+      "high": 53
+    },
+    {
+      "source": "../../samples/epiano_c4.wav",
+      "root": 60,
+      "low": 54,
+      "high": 65
+    },
+    {
+      "source": "../../samples/epiano_c5.wav",
+      "root": 72,
+      "low": 66,
+      "high": 127
+    }
+  ],
+  "gain_db": 8
+}

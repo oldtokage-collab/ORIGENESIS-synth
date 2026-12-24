@@ -1,0 +1,158 @@
+{
+  "format": 3,
+  "name": "12 Nylon Classical Gtr",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000011",
+    "category": "PLUCK",
+    "tags": [
+      "guitar",
+      "acoustic",
+      "warm",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -3.5,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "exciter": "noise",
+        "hardness": 0.5,
+        "decay_ms": 7000,
+        "damp": 0.1875,
+        "bright": 0.625,
+        "position": 0.25,
+        "space": 0.125
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "source": "curve",
+            "bands": 16
+          },
+          "curve": [
+            [
+              0,
+              -24
+            ],
+            [
+              0.25,
+              6
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              0.75,
+              -3
+            ],
+            [
+              1,
+              -18
+            ]
+          ]
+        }
+      ],
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              180,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "west",
+      "params": {
+        "fold": 0.125,
+        "decay_ms": 500,
+        "strike": 0.375,
+        "open": 0,
+        "stages": 1
+      },
+      "level": 0.25,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              180,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 5.25
+    }
+  ],
+  "matrix": [
+    {
+      "src": "modwheel",
+      "dest": "a_mode2",
+      "amount": 0.375
+    },
+    {
+      "src": "lfo1",
+      "dest": "pitch",
+      "via": "imu_tilt_x",
+      "amount": 0.0078125
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "a_slot1_p3",
+      "amount": 0.25
+    },
+    {
+      "src": "lfo1",
+      "dest": "pitch",
+      "via": "modwheel",
+      "amount": 0.0078125
+    }
+  ],
+  "fx": {
+    "reverb": {
+      "size": 0.5,
+      "mix": 0.25
+    }
+  }
+}

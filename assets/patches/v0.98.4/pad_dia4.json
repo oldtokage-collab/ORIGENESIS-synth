@@ -1,0 +1,107 @@
+{
+  "format": 2,
+  "name": "Pad DIATONIC 4",
+  "meta": {
+    "id": "62fd0d77-0204-4e43-9803-59f7cf05dbd1",
+    "category": "PAD",
+    "tags": [
+      "warm",
+      "analog"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.95",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 3,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 5,
+        "unison_detune": 18,
+        "unison_spread": 0.8,
+        "drift": 0.3
+      },
+      "level": 0.8,
+      "amp": {
+        "vel_sens": 0.3,
+        "env": {
+          "template": "adsr",
+          "a": 600,
+          "d": 800,
+          "s": 0.8,
+          "r": 1500
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 900,
+            "reso": 0.25,
+            "keytrack": 0.4
+          }
+        }
+      ]
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "sine",
+      "rate_hz": 0.15,
+      "poly": false,
+      "key_restart": false
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_slot1_p1",
+      "amount": 0.12
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_slot1_p1",
+      "amount": 0.4
+    },
+    {
+      "src": "modwheel",
+      "dest": "fx_chorus_p2",
+      "amount": 0.4
+    }
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 0.3,
+      "depth": 0.5,
+      "mix": 0.4
+    },
+    "reverb": {
+      "size": 0.8,
+      "damping": 0.5,
+      "predelay_ms": 25,
+      "mix": 0.3
+    }
+  },
+  "perf": {
+    "key": {
+      "lock": 0,
+      "rows": 0,
+      "root": 0,
+      "scale": "Major",
+      "chord": 1,
+      "notes": 4,
+      "chord_type": 0,
+      "voicing": 0,
+      "voice_leading": false,
+      "strum_ms": 0,
+      "strum_dir": 0,
+      "memory": []
+    }
+  }
+}

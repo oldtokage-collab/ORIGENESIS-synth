@@ -1,0 +1,16 @@
+# Up -> Down -> UpDown -> Order (as played) over C minor 7, 2 octaves, 1/16.
+unit beats
+tempo 120
+0    arp on on
+0    arp octave 2
+0    arp rate 1/16
+0    arp gate 70
+0    on G3 100
+0    on C3 90
+0    on Bb3 80
+0    on Eb3 95
+4    arp pattern down
+8    arp pattern updown
+12   arp pattern order
+16   alloff
+17   end

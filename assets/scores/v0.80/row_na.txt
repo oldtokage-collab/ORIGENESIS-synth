@@ -1,0 +1,8 @@
+# Row: na ni nu ne no (one syllable per note, C3, 0.6 s each)
+lyrics na ni nu ne no
+0.05 note C3 100 0.6
+0.8 note C3 100 0.6
+1.55 note C3 100 0.6
+2.3 note C3 100 0.6
+3.05 note C3 100 0.6
+4.2 end

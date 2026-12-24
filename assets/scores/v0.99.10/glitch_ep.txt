@@ -1,0 +1,29 @@
+# v0.99.10 A/B (16-bit / float recordings): GLITCH Stutter / Reverse / Gate
+# (random) on a 1/16 grid, then the GLITCH key held with Length 1/8 and
+# AMOUNT 0 (2 long pieces: the most of the recording read back), at 90 BPM.
+unit beats
+tempo 90
+0    glitch on on
+0    glitch prob 55
+0    glitch buffer random
+0    glitch chaos off
+0    glitch length 1/16
+0    glitch amount 40
+0    note C4 100 0.4
+0.5  note Eb4 90 0.4
+1    note G4 100 0.4
+1.5  note Bb4 90 0.4
+2    note C5 100 0.4
+2.5  note G4 90 0.4
+3    note Eb4 100 0.4
+3.5  note D4 90 0.4
+4    note C4,G4 100 1.5
+5.5  note Bb3,F4 90 1.5
+7    glitch on off
+7    glitch buffer reverse
+7    glitch length 1/8
+7    glitch amount 0
+7    glitchkey on
+7    note C4,Eb4,G4 100 3
+10   glitchkey off
+11.5 end

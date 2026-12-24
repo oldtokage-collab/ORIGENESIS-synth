@@ -1,0 +1,198 @@
+{
+  "format": 3,
+  "name": "04 Velvet Tine EP",
+  "meta": {
+    "id": "a1f0b104-4c2e-4a14-9e04-7c3d1a000004",
+    "category": "KEYS",
+    "tags": [
+      "epiano",
+      "tine",
+      "soft",
+      "tremolo",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 3,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "algorithm": 4,
+        "op2_level": 0.1875,
+        "op2_vel": 0.875,
+        "op2_env": 1,
+        "op3_detune": 3.0,
+        "op3_level": 0.625,
+        "op4_ratio": 3.0,
+        "op4_level": 0.1875,
+        "op4_vel": 1,
+        "op4_keyscale": 0.5,
+        "op4_env": 2,
+        "feedback": 0.03125
+      },
+      "level": 0.5,
+      "slots": [
+        {
+          "type": "shaper",
+          "params": {
+            "drive": 0.125,
+            "bias": 0.125,
+            "mix": 1.0
+          }
+        },
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 450.0,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.75,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1500,
+              0.4375,
+              0.375
+            ],
+            [
+              8500,
+              0,
+              0.375
+            ],
+            [
+              400,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 3
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4800,
+          0,
+          0.375
+        ]
+      ],
+      "sustain": -1
+    },
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          900,
+          0,
+          0.5
+        ]
+      ],
+      "sustain": -1
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 2.75,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {
+      "src": "velocity",
+      "dest": "a_slot1_p1",
+      "amount": 0.75
+    },
+    {
+      "src": "velocity",
+      "dest": "a_slot2_p1",
+      "amount": 0.1875
+    },
+    {
+      "src": "lfo1",
+      "dest": "pan",
+      "amount": 0.875
+    },
+    {
+      "src": "lfo1",
+      "dest": "pan",
+      "via": "modwheel",
+      "amount": 0.125
+    },
+    {
+      "src": "lfo1",
+      "dest": "level",
+      "via": "modwheel",
+      "amount": 0.25
+    },
+    {
+      "src": "cc",
+      "src_cc": 11,
+      "dest": "level",
+      "amount": 0.375
+    },
+    {
+      "src": "cc",
+      "src_cc": 11,
+      "dest": "a_slot2_p1",
+      "amount": 0.1875
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "lfo1_rate",
+      "amount": 0.5
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "a_slot1_p1",
+      "amount": 0.375
+    }
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 0.375,
+      "depth": 0.375,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "size": 0.625,
+      "mix": 0.25
+    }
+  }
+}

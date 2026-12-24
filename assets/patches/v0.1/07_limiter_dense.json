@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "name": "07 Limiter Dense",
+  "voice": {
+    "voices": 16
+  },
+  "gain_db": 0,
+  "channels": [
+    {
+      "mode": "va",
+      "level": 0.8,
+      "pan": -0.3,
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 10,
+          "d": 500,
+          "s": 0.8,
+          "r": 800
+        }
+      },
+      "transpose": 0
+    },
+    {
+      "mode": "va",
+      "level": 0.8,
+      "transpose": 12,
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 10,
+          "d": 500,
+          "s": 0.8,
+          "r": 800
+        }
+      }
+    },
+    {
+      "mode": "va",
+      "level": 0.8,
+      "pan": 0.3,
+      "transpose": 7,
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 10,
+          "d": 500,
+          "s": 0.8,
+          "r": 800
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "name": "09 Image Filter Reset",
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "noise_pink"
+      },
+      "level": 0.6,
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "image": 1,
+            "bands": 64,
+            "low_hz": 60,
+            "high_hz": 12000,
+            "time_mode": "reset",
+            "duration": 3.0,
+            "loop": 0,
+            "q": 0.8,
+            "gamma": 1.5,
+            "mix": 1.0,
+            "stereo": "rgb"
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 5,
+          "d": 100,
+          "s": 1.0,
+          "r": 500
+        }
+      }
+    },
+    {
+      "mode": "fm",
+      "params": {
+        "algorithm": 4,
+        "op1_level": 1,
+        "op2_ratio": 3,
+        "op2_level": 0.25,
+        "op3_ratio": 1,
+        "op3_level": 0.7,
+        "op4_ratio": 5,
+        "op4_level": 0.2
+      },
+      "level": 0.5,
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "image": 1,
+            "bands": 48,
+            "time_mode": "reset",
+            "duration": 3.0,
+            "loop": 0,
+            "q": 0.6
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 5,
+          "d": 100,
+          "s": 1.0,
+          "r": 500
+        }
+      }
+    }
+  ],
+  "images": [
+    "../../images/sweeps.png"
+  ],
+  "voice": {
+    "voices": 4
+  },
+  "gain_db": 12
+}

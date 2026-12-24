@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "name": "01 VA Saw Filter Env",
+  "voice": {
+    "voices": 8,
+    "mono_mode": "legato"
+  },
+  "gain_db": 0,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw"
+      },
+      "level": 0.8,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "adsr",
+          "a": 4,
+          "d": 600,
+          "s": 0.6,
+          "r": 400
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 180,
+            "reso": 0.55,
+            "keytrack": 0.5,
+            "drive": 0
+          }
+        }
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 15,
+          "v": 1,
+          "slope": 0.2
+        },
+        {
+          "t": 900,
+          "v": 0.25,
+          "slope": 0.6
+        },
+        {
+          "t": 500,
+          "v": 0,
+          "slope": 0.5
+        }
+      ],
+      "sustain": 2
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "a_slot1_p1",
+      "amount": 0.62
+    },
+    {
+      "src": "velocity",
+      "dest": "a_slot1_p1",
+      "amount": 0.15
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Each row of the landscape picture is one frame (top = sky, bottom = water);
+# two LFOs scan through the picture.
+0.0 note D3,A3 100 4.0
+4.2 note G2,D3,Bb3 100 3.0

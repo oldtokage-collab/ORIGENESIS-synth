@@ -1,0 +1,104 @@
+{
+  "format": 3,
+  "name": "27 Analog Poly Brass",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000026",
+    "category": "WIND",
+    "tags": ["brass", "analog", "vintage", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 2,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "config": "double",
+        "mod_detune": 8,
+        "mod_level": 0.75,
+        "drift": 0.125
+      },
+      "level": 0.625,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 700,
+            "reso": 0.125,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "points": [[0, 0], [40, 1, 0.5], [400, 0.8, 0.5], [250, 0, 0.5]],
+          "sustain": 2
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "pulse"
+      },
+      "level": 0.25,
+      "transpose": -12,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 700,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "points": [[0, 0], [40, 1, 0.5], [400, 0.8, 0.5], [250, 0, 0.5]],
+          "sustain": 2
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 0], [80, 1, 0.5], [500, 0.625, 0.5], [300, 0, 0.5]],
+      "sustain": 2
+    },
+    {
+      "points": [[0, 1], [60, 0, 0.5]],
+      "sustain": -1
+    }
+  ],
+  "matrix": [
+    {"src": "env1", "dest": "a_slot1_p1", "amount": 0.25},
+    {"src": "env1", "dest": "a_slot1_p1", "via": "velocity", "amount": 0.375},
+    {"src": "modwheel", "dest": "a_slot1_p1", "amount": 0.25},
+    {"src": "env2", "dest": "pitch", "amount": -0.03125},
+    {"src": "imu_tilt_x", "dest": "fx_chorus_p2", "amount": 0.375},
+    {"src": "imu_tilt_y", "dest": "a_mode4", "amount": 0.125},
+    {"src": "aftertouch", "dest": "a_slot1_p1", "amount": 0.25}
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 0.5,
+      "depth": 0.5,
+      "mix": 0.3125
+    },
+    "reverb": {
+      "size": 0.5,
+      "mix": 0.1875
+    }
+  }
+}

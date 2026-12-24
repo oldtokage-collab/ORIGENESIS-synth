@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "name": "05 Glitch Post Pre",
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 4,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "pulse",
+        "main_pw": 0.35
+      },
+      "level": 0.75,
+      "amp": {
+        "vel_sens": 0.3,
+        "env": {
+          "template": "adsr",
+          "a": 3,
+          "d": 180,
+          "s": 0.0,
+          "r": 120
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 2400,
+            "reso": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "mode": "fm",
+      "params": {
+        "algorithm": 0,
+        "op1_ratio": 1,
+        "op1_level": 0.8,
+        "op2_ratio": 2,
+        "op2_level": 0.7
+      },
+      "level": 0.45,
+      "transpose": -12,
+      "amp": {
+        "vel_sens": 0.2,
+        "env": {
+          "template": "adsr",
+          "a": 5,
+          "d": 400,
+          "s": 0.3,
+          "r": 300
+        }
+      }
+    }
+  ],
+  "fx": {
+    "delay": {
+      "sync": 1,
+      "beats": 0.5,
+      "feedback": 0.45,
+      "pingpong": 1,
+      "mix": 0.35
+    },
+    "reverb": {
+      "size": 0.75,
+      "mix": 0.35
+    }
+  }
+}

@@ -1,0 +1,6 @@
+unit beats
+tempo 120
+# Each note sweeps once from the soft top rows to the narrow pulses (4 beats).
+0 note C3 100 3.5
+4 note G2,G3 100 3.5
+8 note C4 120 2

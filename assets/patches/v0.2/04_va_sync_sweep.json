@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "name": "04 VA Sync Sweep",
+  "voice": {
+    "voices": 8,
+    "mono_mode": "legato"
+  },
+  "gain_db": 6,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "mod_wave": "sine",
+        "sync": 1,
+        "mod_ratio": 1.0
+      },
+      "level": 0.8,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "adsr",
+          "a": 5,
+          "d": 300,
+          "s": 0.85,
+          "r": 300
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 7000,
+            "reso": 0.1,
+            "keytrack": 0,
+            "drive": 0
+          }
+        }
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 1200,
+          "v": 1,
+          "slope": -0.3
+        },
+        {
+          "t": 1200,
+          "v": 0.1,
+          "slope": 0.3
+        }
+      ],
+      "loop_mode": "held",
+      "loop_start": 0,
+      "loop_end": 2
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "a_pitch",
+      "amount": 1.0
+    },
+    {
+      "src": "env1",
+      "dest": "a_mode3",
+      "amount": -0.5
+    }
+  ]
+}

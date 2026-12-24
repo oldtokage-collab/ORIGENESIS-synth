@@ -1,0 +1,20 @@
+# Four chords, 3.5 s each
+0.05 note C3 90 3.4
+0.05 note G3 80 3.4
+0.05 note D#4 85 3.4
+0.05 note A#4 80 3.4
+0.05 note D5 75 3.4
+3.6 note G#2 90 3.4
+3.6 note D#3 80 3.4
+3.6 note C4 85 3.4
+3.6 note G4 80 3.4
+7.2 note F2 90 3.4
+7.2 note C3 80 3.4
+7.2 note G#3 85 3.4
+7.2 note D#4 80 3.4
+7.2 note G4 75 3.4
+10.8 note G2 90 3.4
+10.8 note D3 80 3.4
+10.8 note C4 85 3.4
+10.8 note F4 80 3.4
+17.0 end

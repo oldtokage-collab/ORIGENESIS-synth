@@ -1,0 +1,6 @@
+# Patch change while a chord sounds: the output fades out over 15 ms, then
+# the new patch (FM) takes over. The chord at 2.0 s arrives during the fade
+# and is played with the new patch.
+0.0 note C3,G3,E4 100 2.6
+2.0 patch ../../patches/v0.2/15b_switch_to.json
+2.0 note D3,A3,Gb4 100 2.0

@@ -1,0 +1,4 @@
+# An old machine (age 0.9): more wobble, dropouts, hiss, dull tone. The last
+# note is held past the 8 s tape: it stops at the end of the tape.
+0.0 note C3,G3,E4 100 1.6
+1.8 note G3 100 8.0

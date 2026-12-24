@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "name": "05 VA FM Config",
+  "voice": {
+    "voices": 8,
+    "mono_mode": "legato"
+  },
+  "gain_db": 0,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "sine",
+        "mod_wave": "sine",
+        "config": "fm",
+        "mod_ratio": 2.0,
+        "mod_level": 0.0
+      },
+      "level": 0.8,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "adsr",
+          "a": 3,
+          "d": 900,
+          "s": 0.4,
+          "r": 600
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "template": "perc",
+      "a": 2,
+      "d": 700
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "a_mode2",
+      "amount": 0.6
+    },
+    {
+      "src": "velocity",
+      "dest": "a_mode2",
+      "amount": 0.25
+    }
+  ]
+}

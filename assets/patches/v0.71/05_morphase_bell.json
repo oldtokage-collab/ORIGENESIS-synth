@@ -1,0 +1,168 @@
+{
+  "format": 2,
+  "name": "05 Bell (MORPHASE)",
+  "voice": {
+    "voices": 12
+  },
+  "gain_db": -7.62,
+  "channels": [
+    {
+      "mode": "fm",
+      "params": {
+        "algorithm": 4,
+        "feedback": 0.0,
+        "op1_ratio": 1,
+        "op1_detune": 0,
+        "op1_level": 1.0,
+        "op1_vel": 0.2,
+        "op1_keyscale": 0.0,
+        "op1_env": 1,
+        "op2_ratio": 3.5,
+        "op2_detune": 0,
+        "op2_level": 0.42,
+        "op2_vel": 0.7,
+        "op2_keyscale": 0.15,
+        "op2_env": 2,
+        "op3_ratio": 4,
+        "op3_detune": 4,
+        "op3_level": 0.68,
+        "op3_vel": 0.4,
+        "op3_keyscale": 0.0,
+        "op3_env": 3,
+        "op4_ratio": 7,
+        "op4_detune": 0,
+        "op4_level": 0.4,
+        "op4_vel": 0.85,
+        "op4_keyscale": 0.15,
+        "op4_env": 4
+      },
+      "level": 1.0,
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            {
+              "t": 0.5,
+              "v": 1
+            },
+            {
+              "t": 3107.2,
+              "v": 0,
+              "slope": -1
+            }
+          ],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2.0,
+          "v": 1,
+          "curve": "quadratic"
+        },
+        {
+          "t": 4149.2,
+          "v": 0.0,
+          "curve": "quadratic"
+        },
+        {
+          "t": 3077.2,
+          "v": 0,
+          "curve": "quadratic"
+        }
+      ],
+      "sustain": 2
+    },
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2.0,
+          "v": 1,
+          "curve": "quadratic"
+        },
+        {
+          "t": 2422.0,
+          "v": 0.0,
+          "curve": "quadratic"
+        },
+        {
+          "t": 2002.0,
+          "v": 0,
+          "curve": "quadratic"
+        }
+      ],
+      "sustain": 2
+    },
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2.0,
+          "v": 1,
+          "curve": "quadratic"
+        },
+        {
+          "t": 2002.0,
+          "v": 0.0,
+          "curve": "quadratic"
+        },
+        {
+          "t": 1622.0,
+          "v": 0,
+          "curve": "quadratic"
+        }
+      ],
+      "sustain": 2
+    },
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2.0,
+          "v": 1,
+          "curve": "quadratic"
+        },
+        {
+          "t": 722.0,
+          "v": 0.0,
+          "curve": "quadratic"
+        },
+        {
+          "t": 502.0,
+          "v": 0,
+          "curve": "quadratic"
+        }
+      ],
+      "sustain": 2
+    }
+  ],
+  "fx": {
+    "reverb": {
+      "size": 0.65,
+      "damping": 0.5,
+      "mix": 0.3
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": 3,
+  "name": "GRAND",
+  "voice": { "voices": 8 },
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "grand",
+      "level": 0.8,
+      "amp": {
+        "vel_sens": 0.0,
+        "env": { "points": [[0, 1], [1, 1], [30000, 1], [1, 0]], "sustain": 1 }
+      }
+    }
+  ],
+  "fx": {
+    "reverb": { "size": 0.375, "damping": 0.5, "predelay_ms": 0, "mix": 0.25 }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "format": 3,
+  "name": "59 Split Synth DrumKit",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000059",
+    "category": "DRUM",
+    "tags": [
+      "drum",
+      "kit",
+      "split",
+      "fixed",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 4.25,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "pitch_env": 1,
+        "pitch_env_depth": 24
+      },
+      "level": 0.5,
+      "key_high": 52,
+      "key_track": false,
+      "fixed_note": 36,
+      "slots": [
+        {
+          "type": "shaper",
+          "params": {
+            "drive": 0.375
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              400,
+              0,
+              0.625
+            ]
+          ],
+          "sustain": -1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "triangle",
+        "config": "double",
+        "mod_wave": "noise_white",
+        "mod_level": 1.0
+      },
+      "level": 0.5,
+      "key_low": 53,
+      "key_high": 59,
+      "key_track": false,
+      "fixed_note": 55,
+      "slots": [
+        {
+          "type": "shaper",
+          "params": {
+            "drive": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              200,
+              0,
+              0.625
+            ]
+          ],
+          "sustain": -1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "op2_ratio": 1.40625,
+        "op2_level": 1,
+        "op3_ratio": 2.375,
+        "op3_level": 1,
+        "op4_ratio": 3.4375,
+        "op4_level": 1,
+        "feedback": 1
+      },
+      "level": 0.3125,
+      "key_low": 60,
+      "key_high": 96,
+      "key_track": false,
+      "fixed_note": 84,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "hp12",
+            "cutoff": 6000
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.625,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              900,
+              0,
+              0.625
+            ]
+          ],
+          "sustain": -1
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          0,
+          0.25
+        ]
+      ],
+      "sustain": -1
+    },
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ],
+        [
+          80,
+          1
+        ]
+      ],
+      "sustain": -1
+    },
+    {
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          40,
+          0,
+          0.375
+        ]
+      ],
+      "sustain": -1
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env3",
+      "dest": "b_pitch",
+      "amount": 0.125
+    },
+    {
+      "src": "env2",
+      "dest": "c_level",
+      "amount": -1
+    },
+    {
+      "src": "env2",
+      "dest": "c_level",
+      "via": "note",
+      "amount": 1
+    },
+    {
+      "src": "env2",
+      "dest": "c_level",
+      "via": "note",
+      "amount": 1
+    },
+    {
+      "src": "modwheel",
+      "dest": "fx_crush_p3",
+      "amount": 0.5
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "c_slot1_p1",
+      "amount": 0.25
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "fx_drive_p1",
+      "amount": 0.375
+    }
+  ],
+  "fx": {
+    "drive": {
+      "drive": 0.375,
+      "mix": 0.25
+    },
+    "crush": {
+      "bits": 6,
+      "downsample": 4
+    },
+    "reverb": {
+      "size": 0.25,
+      "mix": 0.125
+    }
+  }
+}

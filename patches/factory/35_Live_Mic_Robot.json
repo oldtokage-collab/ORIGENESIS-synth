@@ -1,0 +1,65 @@
+{
+  "format": 3,
+  "name": "35 Live Mic Robot",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000034",
+    "category": "VOICE",
+    "tags": ["vocoder", "mic", "robot", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": 6,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "vocoder",
+      "params": {
+        "source": "mic",
+        "input_gain": 6,
+        "gate": 0.5,
+        "gate_auto": true,
+        "bands": "16",
+        "range_lo": 140,
+        "range_hi": 8000,
+        "q": 0.75,
+        "attack_ms": 3,
+        "release_ms": 40,
+        "tilt": 0.4375,
+        "unvoiced": 0.6875,
+        "wave": "pulse",
+        "shape": 0.1875,
+        "noise_mix": 0.1875
+      },
+      "level": 0.875,
+      "transpose": -12,
+      "amp": {
+        "vel_sens": 0.125,
+        "env": {
+          "points": [[0, 0], [6, 1, 0.5], [200, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "matrix": [
+    {"src": "modwheel", "dest": "a_mode3", "amount": 0.25},
+    {"src": "modwheel", "dest": "fx_drive_p1", "amount": 0.375},
+    {"src": "imu_tilt_x", "dest": "a_mode1", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "a_mode5", "amount": 0.25}
+  ],
+  "fx": {
+    "drive": {
+      "drive": 0.25,
+      "tone": 0.625,
+      "mix": 0.375
+    },
+    "reverb": {
+      "size": 0.375,
+      "mix": 0.125
+    }
+  }
+}

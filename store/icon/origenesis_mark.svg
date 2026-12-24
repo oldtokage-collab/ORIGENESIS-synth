@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16.65 -11.3 70 70" width="700" height="700">
+  <!-- The zero of the ORIGENESIS logo alone: the shapes, spacing and colours of the logo master. -->
+  <rect x="-16.65" y="-11.3" width="70" height="70" fill="#0E1117"/>
+  <g fill="none">
+    <ellipse cx="18" cy="24" rx="16.5" ry="23" stroke="#E8343A" stroke-width="5.4"/>
+    <ellipse cx="18" cy="24" rx="16.5" ry="23" stroke="#0E1117" stroke-width="1.9"/>
+    <ellipse cx="18" cy="24" rx="31" ry="8" stroke="#F2F2F2" stroke-width="1.15" transform="rotate(-58 18 24)"/>
+    <circle cx="35" cy="-1" r="2.9" fill="#F2F2F2"/>
+  </g>
+</svg>

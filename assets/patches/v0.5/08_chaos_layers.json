@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "name": "08 Chaos Layers",
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": -2,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 3,
+        "unison_detune": 10
+      },
+      "level": 0.6,
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 200,
+          "d": 500,
+          "s": 0.8,
+          "r": 900
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 1200,
+            "reso": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "mode": "additive",
+      "params": {
+        "partials": 32,
+        "shape_a": "saw",
+        "shape_b": "triangle",
+        "morph": 0.3
+      },
+      "level": 0.5,
+      "transpose": 12,
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 300,
+          "d": 500,
+          "s": 0.8,
+          "r": 900
+        }
+      }
+    },
+    {
+      "mode": "wavetable",
+      "params": {
+        "table": 1,
+        "position": 0.2
+      },
+      "level": 0.45,
+      "transpose": -12,
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 100,
+          "d": 500,
+          "s": 0.8,
+          "r": 900
+        }
+      }
+    }
+  ],
+  "tables": [
+    {
+      "source": "builtin:harmonics"
+    }
+  ]
+}

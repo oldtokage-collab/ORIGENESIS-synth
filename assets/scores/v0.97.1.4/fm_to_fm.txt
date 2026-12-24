@@ -1,0 +1,8 @@
+# 03 FM Electric Piano -> 04 FM Glass Bells over 3 s (same mode; the algorithm switches at the start)
+0    note 60,64,67 90 1.2
+1.5  note 62,65,69 90 1.2
+3    patch ../../../patches/factory/04_FM_Glass_Bells.json 3000
+3    note 60,64,67 90 1.2
+4.5  note 62,65,69 90 1.2
+6    note 64,67,71 90 1.2
+7.5  note 60,64,67 90 2.5

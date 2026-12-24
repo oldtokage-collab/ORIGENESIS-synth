@@ -1,0 +1,2 @@
+# LFOs move the global odd/even balance (hollow <-> full) and the tilt.
+0.0 note D3,A3,F#4 100 6.0

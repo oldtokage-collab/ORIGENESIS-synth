@@ -1,0 +1,17 @@
+{
+  "format": 2,
+  "name": "MODAL structure",
+  "voice": {"voices": 8},
+  "gain_db": 6,
+  "channels": [
+    {
+      "mode": "modal",
+      "params": {"material": "bar", "structure": 0.5, "exciter": "mallet", "hardness": 0.6, "decay_ms": 1800, "damp": 0.3,
+                 "bright": 0.65, "position": 0.3, "modes": "16", "space": 0.3, "exc_level": 0.8},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 1, "d": 300, "s": 1.0, "r": 1800}}
+    }
+  ],
+  "lfos": [{"wave": "triangle", "rate_hz": 0.05, "poly": false, "key_restart": false, "phase": 0.75}],
+  "matrix": [{"src": "lfo1", "dest": "a_mode1", "amount": 0.5}]
+}

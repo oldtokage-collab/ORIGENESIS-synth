@@ -1,0 +1,15 @@
+# Swing and gate: straight 1/16 -> swing +35 -> 1/8T with long gate (150 %,
+# legato retrigger) -> 1/32 with short gate (25 %).
+unit beats
+tempo 110
+0    arp on on
+0    arp octave 1
+0    on C3,G3,D4,F4 100
+4    arp swing 85
+8    arp swing 50
+8    arp rate 1/8t
+8    arp gate 150
+12   arp rate 1/32
+12   arp gate 25
+16   alloff
+16.5 end

@@ -1,0 +1,11 @@
+# The v0.4 piano-roll picture with the new scale list: Pelog (approx.) (#56),
+# then the same picture with Hirajoshi and Altered at the next notes (patch
+# changes).
+unit beats
+tempo 120
+0  note C4 100 6
+6  patch ../../patches/v0.5/09b_imagesynth_hirajoshi.json
+6.1  note C4 100 5
+11.2 patch ../../patches/v0.5/09c_imagesynth_altered.json
+11.3 note C4 100 5
+16 end

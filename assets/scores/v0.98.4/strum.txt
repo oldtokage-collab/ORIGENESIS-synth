@@ -1,0 +1,13 @@
+# One key per chord, strummed (STRUM 60 ms) (v0.98.4).
+unit beats
+tempo 90
+0  note C4 100 0.9
+1  note C4 90 0.9
+2  note A3 100 0.9
+3  note A3 90 0.9
+4  note F3 100 0.9
+5  note F3 90 0.9
+6  note G3 100 0.9
+7  note G3 90 0.9
+8  note C4 100 2
+11 end

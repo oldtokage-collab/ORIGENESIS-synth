@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "name": "06 Additive Morph Organ",
+  "meta": {"id": "08495378-9bc3-4b2e-8759-ef94840394f9", "category": "KEYS", "tags": ["organ", "morph"], "author": "ORIGENESIS", "app_version": "0.95", "factory": true},
+  "channels": [
+    {
+      "mode": "additive",
+      "params": {
+        "partials": 48,
+        "shape_a": "saw",
+        "shape_b": "square",
+        "tilt_b": -0.3
+      },
+      "amp": {
+        "vel_sens": 0.3,
+        "env": {
+          "template": "adsr",
+          "a": 10,
+          "d": 500,
+          "s": 0.8,
+          "r": 600
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 1500,
+          "v": 1,
+          "slope": -0.3
+        },
+        {
+          "t": 1200,
+          "v": 0.2,
+          "slope": 0.3
+        }
+      ],
+      "sustain": 2
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "a_mode1",
+      "amount": 1.0
+    }
+  ],
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -4,
+  "fx": {
+    "tape": {
+      "wow": 0.2,
+      "flutter": 0.2,
+      "tone": 0.7,
+      "saturation": 0.2,
+      "hiss": 0.05,
+      "age": 0.1,
+      "mix": 0.6
+    },
+    "reverb": {
+      "size": 0.6,
+      "mix": 0.2
+    }
+  }
+}

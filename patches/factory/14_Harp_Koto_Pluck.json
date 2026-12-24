@@ -1,0 +1,79 @@
+{
+  "format": 3,
+  "name": "14 Harp & Koto Pluck",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000013",
+    "category": "PLUCK",
+    "tags": ["harp", "koto", "acoustic", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 0,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "hardness": 0.5,
+        "decay_ms": 8000,
+        "damp": 0.25,
+        "bright": 0.625,
+        "position": 0.25,
+        "space": 0.25
+      },
+      "level": 0.75,
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [1, 1], [400, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "sampler",
+      "level": 0.25,
+      "slots": [
+        {
+          "type": "comb",
+          "params": {
+            "freq": 523,
+            "feedback": 0.5,
+            "mix": 0.25
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "points": [[0, 0], [1, 1], [400, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source": "builtin:pluck"
+    }
+  ],
+  "matrix": [
+    {"src": "modwheel", "dest": "a_mode4", "amount": -0.1875},
+    {"src": "modwheel", "dest": "b_level", "amount": 0.375},
+    {"src": "modwheel", "dest": "b_slot1_p4", "amount": 0.5},
+    {"src": "imu_tilt_x", "dest": "pitch", "amount": 0.0625},
+    {"src": "imu_tilt_y", "dest": "fx_reverb_p3", "amount": 0.25}
+  ],
+  "fx": {
+    "reverb": {
+      "size": 0.625,
+      "mix": 0.25
+    }
+  }
+}

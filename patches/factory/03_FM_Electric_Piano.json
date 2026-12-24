@@ -1,0 +1,92 @@
+{
+  "format": 3,
+  "name": "03 FM Electric Piano",
+  "meta": {
+    "id": "a1f0b103-4c2e-4a13-9e03-7c3d1a000003",
+    "category": "KEYS",
+    "tags": ["ep", "fm", "bright", "retro", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.15",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 5,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "algorithm": 14,
+        "op2_level": 0.375,
+        "op2_vel": 0.75,
+        "op2_keyscale": 0.25,
+        "op2_env": 1,
+        "op3_detune": 4.0,
+        "op3_level": 0.75,
+        "op4_ratio": 14.0,
+        "op4_level": 0.175,
+        "op4_vel": 0.875,
+        "op4_keyscale": 0.5,
+        "op4_env": 2,
+        "op5_detune": -4.0,
+        "op5_level": 0.5,
+        "op6_ratio": 7.0,
+        "op6_level": 0.25,
+        "op6_vel": 0.875,
+        "op6_keyscale": 0.5,
+        "op6_env": 3,
+        "feedback": 0.03125
+      },
+      "level": 0.75,
+      "amp": {
+        "vel_sens": 0.625,
+        "env": {
+          "points": [[0, 0], [2, 1], [1600, 0.4375, 0.375], [9500, 0, 0.375], [450, 0, 0.5]],
+          "sustain": 3
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 0], [1, 1], [4500, 0, 0.375]],
+      "sustain": -1
+    },
+    {
+      "points": [[0, 0], [1, 1], [180, 0, 0.625]],
+      "sustain": -1
+    },
+    {
+      "points": [[0, 0], [1, 1], [650, 0, 0.5]],
+      "sustain": -1
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 4.5,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {"src": "lfo1", "dest": "a_pan", "amount": 0.125},
+    {"src": "lfo1", "dest": "a_pan", "via": "modwheel", "amount": 0.625},
+    {"src": "lfo1", "dest": "a_level", "via": "modwheel", "amount": 0.25},
+    {"src": "modwheel", "dest": "fx_chorus_p3", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "a_mode4", "amount": 0.25},
+    {"src": "imu_tilt_x", "dest": "lfo1_rate", "amount": 0.5},
+    {"src": "velocity", "dest": "a_mode4", "amount": 0.25}
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 0.75,
+      "depth": 0.375,
+      "mix": 0.3125
+    },
+    "reverb": {
+      "size": 0.5,
+      "mix": 0.1875
+    }
+  }
+}

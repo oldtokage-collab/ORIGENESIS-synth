@@ -1,0 +1,3 @@
+# One note (C3) held for 8 s: one turn of the circle (LFO 1 / 2, 0.125 Hz)
+0.05 note C3 100 8.0
+8.6 end

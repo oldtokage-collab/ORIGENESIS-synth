@@ -1,0 +1,24 @@
+{
+  "format": 2,
+  "name": "14 West Tilt Metal",
+  "meta": {"category": "LEAD", "tags": ["west", "metal", "tilt"], "author": "ORIGENESIS", "app_version": "0.96.2"},
+  "voice": {"voices": 6},
+  "gain_db": 2,
+  "channels": [
+    {
+      "mode": "west",
+      "params": {"shape": 0.0, "mod_wave": "sine", "mod_track": "ratio", "mod_ratio": 2.76, "fm": 0.3, "am": 0.2,
+                 "fold": 0.45, "symmetry": 0.2, "stages": 5, "lpg_mode": "both", "strike": 0.7, "decay_ms": 900, "open": 0.3},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.3, "env": {"template": "adsr", "a": 2, "d": 400, "s": 1.0, "r": 900}}
+    }
+  ],
+  "lfos": [{"wave": "sine", "rate_hz": 0.13, "poly": false, "key_restart": false}],
+  "matrix": [
+    {"src": "imu_tilt_y", "dest": "a_mode1", "amount": 0.6},
+    {"src": "lfo1", "dest": "a_mode2", "amount": 0.25},
+    {"src": "modwheel", "dest": "a_mode3", "amount": 0.4},
+    {"src": "velocity", "dest": "a_mode1", "amount": 0.2}
+  ],
+  "fx": {"delay": {"sync": 1, "beats": 0.75, "feedback": 0.3, "mix": 0.18}, "reverb": {"size": 0.7, "damping": 0.5, "predelay_ms": 15, "mix": 0.22}}
+}

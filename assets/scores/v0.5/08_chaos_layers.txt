@@ -1,0 +1,15 @@
+# Three layers (VA + filter, Additive, Wavetable). Chaos Timbre at 1/8T,
+# amount 100 (up to 4 parameters across the layers: detune, cutoff, stretch,
+# tilt, odd/even, position); Length 1/8.
+unit beats
+tempo 100
+0    glitch on on
+0    glitch prob 40
+0    glitch rate 1/8t
+0    glitch buffer off
+0    glitch chaos timbre
+0    glitch length 1/8
+0    glitch amount 100
+0    note D3,A3,F4 100 6
+6.5  note Bb2,F3,D4 100 6
+13   end

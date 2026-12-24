@@ -1,0 +1,9 @@
+[Unit]
+Description=ORIGENESIS: CPU governor performance while og_zero runs
+Documentation=file:///usr/local/lib/origenesis/origenesis-governor
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/lib/origenesis/origenesis-governor start
+ExecStop=/usr/local/lib/origenesis/origenesis-governor stop

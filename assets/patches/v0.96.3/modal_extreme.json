@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "name": "MODAL extreme",
+  "voice": {"voices": 1, "mono_mode": "retrigger"},
+  "gain_db": -3,
+  "channels": [
+    {
+      "mode": "modal",
+      "params": {"material": "plate", "structure": 0.6, "exciter": "noise", "hardness": 0.8, "decay_ms": 1500, "damp": 0.15,
+                 "bright": 0.9, "position": 0.2, "modes": "32", "space": 0.5, "exc_level": 1.0},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.2, "env": {"template": "adsr", "a": 1, "d": 200, "s": 1.0, "r": 400}}
+    }
+  ],
+  "lfos": [{"wave": "triangle", "rate_hz": 0.2, "poly": false, "key_restart": false}],
+  "matrix": [{"src": "lfo1", "dest": "a_mode1", "amount": 0.3}, {"src": "lfo1", "dest": "a_mode4", "amount": -0.4}],
+  "fx": {"drive": {"drive": 0.7, "tone": 0.6, "mix": 0.8}, "delay": {"sync": 1, "beats": 0.75, "feedback": 0.3, "mix": 0.15}}
+}

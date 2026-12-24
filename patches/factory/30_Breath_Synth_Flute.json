@@ -1,0 +1,110 @@
+{
+  "format": 3,
+  "name": "30 Breath Synth Flute",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000029",
+    "category": "WIND",
+    "tags": ["woodwind", "flute", "airy", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": -3.5,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "sine",
+        "config": "fm",
+        "mod_wave": "sine",
+        "mod_ratio": 1,
+        "mod_level": 0.015625
+      },
+      "level": 0.625,
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [[0, 0], [80, 1, 0.5], [180, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "tube",
+        "exciter": "noise",
+        "hardness": 0.5,
+        "decay_ms": 300,
+        "bright": 0.75
+      },
+      "level": 0.25,
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [1, 1], [100, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "noise_pink"
+      },
+      "level": 0.125,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "bp12",
+            "cutoff": 1500,
+            "reso": 0.25,
+            "keytrack": 1
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "points": [[0, 0], [30, 1, 0.5], [200, 0.6, 0.5], [150, 0, 0.5]],
+          "sustain": 2
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 1], [60, 0, 0.5]],
+      "sustain": -1
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 5,
+      "fade_ms": 400
+    }
+  ],
+  "matrix": [
+    {"src": "lfo1", "dest": "pitch", "amount": 0.00390625},
+    {"src": "lfo1", "dest": "a_level", "amount": 0.0625},
+    {"src": "env1", "dest": "pitch", "amount": -0.0078125},
+    {"src": "velocity", "dest": "a_mode2", "amount": 0.0625},
+    {"src": "modwheel", "dest": "a_mode2", "amount": 0.0625},
+    {"src": "modwheel", "dest": "c_level", "amount": 0.25},
+    {"src": "imu_tilt_x", "dest": "c_slot1_p1", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "lfo1_rate", "amount": 0.125}
+  ],
+  "fx": {
+    "reverb": {
+      "size": 0.625,
+      "mix": 0.25
+    }
+  }
+}

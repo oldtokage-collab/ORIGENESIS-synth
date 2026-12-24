@@ -1,0 +1,66 @@
+{
+  "format": 2,
+  "name": "src voice",
+  "gain_db": 10,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 2,
+        "unison_detune": 8
+      },
+      "slots": [
+        {
+          "type": "formant",
+          "params": {
+            "vowel": 0.0,
+            "shift": 2,
+            "reso": 0.7,
+            "mix": 1.0
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 40,
+          "d": 200,
+          "s": 0.9,
+          "r": 250
+        }
+      }
+    }
+  ],
+  "voice": {
+    "voices": 1,
+    "mono_mode": "legato"
+  },
+  "lfos": [
+    {
+      "wave": "triangle",
+      "rate_hz": 0.9,
+      "poly": false,
+      "key_restart": true
+    },
+    {
+      "wave": "sine",
+      "rate_hz": 5.5,
+      "poly": true,
+      "fade_ms": 300
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_slot1_p1",
+      "amount": 0.5
+    },
+    {
+      "src": "lfo2",
+      "dest": "pitch",
+      "amount": 0.006
+    }
+  ]
+}

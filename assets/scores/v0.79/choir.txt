@@ -1,0 +1,4 @@
+# Choir: two chords.
+0   note C3,E3,G3,C4 90 4.2
+4.6 note A2,E3,A3,C4 90 4.2
+9.6 end

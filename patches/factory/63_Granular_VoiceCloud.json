@@ -1,0 +1,57 @@
+{
+  "format": 3,
+  "name": "63 Granular VoiceCloud",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000063",
+    "category": "TEXTURE",
+    "tags": ["granular", "voice", "cloud", "texture", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "samples": [{"source": "Samples/voice_phrase.wav", "root": 57}],
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": 2.5,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "granular",
+      "params": {
+        "source": "sample",
+        "sample": 1,
+        "position": 0.25,
+        "speed": 0.0625,
+        "jitter": 0.375,
+        "size_ms": 140,
+        "density": 45,
+        "pitch_jitter": 0.125,
+        "spread": 1,
+        "window": "hann"
+      },
+      "level": 0.8,
+      "amp": {
+        "vel_sens": 0,
+        "env": {"points": [[0, 0], [400, 1, 0.375], [1500, 0, 0.5]], "sustain": 1}
+      }
+    }
+  ],
+  "lfos": [
+    {"wave": "smooth_random", "rate_hz": 0.375, "poly": true}
+  ],
+  "matrix": [
+    {"src": "lfo1", "dest": "a_mode1", "amount": 0.125},
+    {"src": "modwheel", "dest": "a_mode3", "amount": 0.375},
+    {"src": "modwheel", "dest": "a_mode8", "amount": 0.5},
+    {"src": "imu_tilt_x", "dest": "a_mode1", "amount": 0.375},
+    {"src": "imu_tilt_y", "dest": "a_mode7", "amount": 0.25},
+    {"src": "mic_level", "dest": "a_mode4", "amount": 1.0},
+    {"src": "mic_level", "dest": "a_mode3", "amount": -0.5},
+    {"src": "mic_level", "dest": "a_mode7", "amount": 0.5},
+    {"src": "mic_level", "dest": "a_mode8", "amount": 0.5}
+  ],
+  "fx": {
+    "reverb": {"size": 0.875, "damping": 0.25, "mix": 0.375}
+  }
+}

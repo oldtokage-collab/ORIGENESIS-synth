@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "name": "06 Voice Steal",
+  "voice": {"voices": 4},
+  "channels": [
+    {"mode": "va", "level": 0.8,
+     "amp": {"vel_sens": 0.4, "env": {"template": "perc", "a": 2, "d": 2500}}}
+  ]
+}

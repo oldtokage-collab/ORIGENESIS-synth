@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "name": "02 VA Acid Bass",
+  "meta": {"id": "5f0044eb-6297-4e65-a3d0-eda707d72176", "category": "BASS", "tags": ["acid", "analog"], "author": "ORIGENESIS", "app_version": "0.95", "factory": true},
+  "voice": {
+    "voices": 1,
+    "mono_mode": "legato"
+  },
+  "gain_db": -3.5,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw"
+      },
+      "level": 0.8,
+      "amp": {
+        "vel_sens": 0.4,
+        "env": {
+          "template": "adsr",
+          "a": 2,
+          "d": 300,
+          "s": 0.6,
+          "r": 80
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "ladder24",
+            "cutoff": 200,
+            "reso": 0.75,
+            "keytrack": 0.3
+          }
+        }
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2,
+          "v": 1
+        },
+        {
+          "t": 250,
+          "v": 0.1,
+          "slope": 0.7
+        }
+      ],
+      "sustain": 2
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "a_slot1_p1",
+      "amount": 0.55
+    },
+    {
+      "src": "velocity",
+      "dest": "a_slot1_p1",
+      "amount": 0.2
+    }
+  ],
+  "fx": {
+    "drive": {
+      "drive": 0.5,
+      "tone": 0.6,
+      "mix": 0.6
+    },
+    "delay": {
+      "sync": 1,
+      "beats": 0.75,
+      "feedback": 0.3,
+      "mix": 0.15
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# a short sung phrase (mono legato)
+0.0 porta legato 90
+0.0 on A3 100
+0.8 on C4 100
+0.82 off A3
+1.6 on E4 100
+1.62 off C4
+2.4 on D4 100
+2.42 off E4
+3.2 off D4
+3.6 end

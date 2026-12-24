@@ -1,0 +1,17 @@
+# The proposal 16: a slow melody of bells, soft and hard, a chord at the end
+0.1  note A3 70 0.5
+1.2  note E4 100 0.5
+2.4  note C4 60 0.5
+3.6  note A4 120 0.5
+5.0  note G4 80 0.5
+6.0  note E4 110 0.5
+7.0  note D4 50 0.5
+8.0  note A3 127 0.8
+10.0 note A2,E3,A3,C4,E4 100 1.5
+10.0 cc 1 0
+12.0 cc 1 60
+13.0 cc 1 127
+14.0 note A3 100 0.5
+15.0 note E4 100 0.5
+16.0 cc 1 0
+22   end

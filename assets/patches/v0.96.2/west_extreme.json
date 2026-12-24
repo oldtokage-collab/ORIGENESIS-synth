@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "name": "WEST extreme",
+  "voice": {"voices": 1, "mono_mode": "retrigger"},
+  "gain_db": -4,
+  "channels": [
+    {
+      "mode": "west",
+      "params": {"shape": 0.6, "mod_wave": "square", "mod_track": "ratio", "mod_ratio": 1.41, "fm": 0.6, "am": 0.5,
+                 "fold": 0.85, "symmetry": 0.5, "stages": 6, "lpg_mode": "both", "strike": 1.0, "decay_ms": 250, "open": 0.25},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.3, "env": {"template": "adsr", "a": 1, "d": 200, "s": 1.0, "r": 150}}
+    }
+  ],
+  "lfos": [{"wave": "triangle", "rate_hz": 0.15, "poly": false, "key_restart": false}],
+  "matrix": [{"src": "lfo1", "dest": "a_mode4", "amount": 0.3}, {"src": "lfo1", "dest": "a_mode2", "amount": -0.5}],
+  "fx": {"drive": {"drive": 0.7, "tone": 0.6, "mix": 0.8}, "delay": {"sync": 1, "beats": 0.75, "feedback": 0.3, "mix": 0.15}}
+}

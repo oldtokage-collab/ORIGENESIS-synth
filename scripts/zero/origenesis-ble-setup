@@ -1,0 +1,77 @@
+#!/bin/sh
+# BlueZ settings BLE-MIDI needs (v0.98.6.3.1, SPEC 15). Optional: only for
+# those who use BLE-MIDI; nothing changes for those who do not.
+#
+#   sudo sh ~/ORIGENESIS/bin/origenesis-ble-setup install   change the two settings, restart bluetoothd
+#   sudo sh ~/ORIGENESIS/bin/origenesis-ble-setup remove    put both back, restart bluetoothd
+#   sh ~/ORIGENESIS/bin/origenesis-ble-setup status         what is set now (no sudo)
+#
+# 1. bluetoothd without its MIDI plugin (--noplugin=midi, a systemd drop-in;
+#    bluetooth.service itself is not edited). The plugin connects to a
+#    phone's own BLE-MIDI service as a central, is refused, asks for
+#    stronger pairing and drops the link after 30 s.
+# 2. /etc/bluetooth/main.conf: ReverseServiceDiscovery = false. BlueZ
+#    otherwise reads the services of a phone that connects to us (its
+#    battery level), which asks the phone to pair.
+# 3. origenesis-ble-conn (a small root service, /usr/local/sbin and
+#    /etc/systemd/system): asks each BLE connection for a 15 ms interval
+#    (an iPhone asks for 7.5 ms, which this chip does not hold for long).
+# Restarting bluetoothd drops Bluetooth links that are up (headphones too).
+
+DROPIN_DIR=/etc/systemd/system/bluetooth.service.d
+DROPIN=$DROPIN_DIR/origenesis-no-midi-plugin.conf
+CONF=/etc/bluetooth/main.conf
+HERE=$(cd "$(dirname "$0")" && pwd)
+
+status() {
+  if [ -f "$DROPIN" ]; then echo "MIDI plugin: off ($DROPIN)"; else echo "MIDI plugin: on (as delivered)"; fi
+  if grep -q '^ReverseServiceDiscovery *= *false' "$CONF" 2>/dev/null; then
+    echo "ReverseServiceDiscovery: false"
+  else
+    echo "ReverseServiceDiscovery: as delivered (true)"
+  fi
+  printf 'origenesis-ble-conn: %s\n' "$(systemctl is-active origenesis-ble-conn 2>/dev/null)"
+  printf 'bluetoothd: %s\n' "$(ps -o args= -C bluetoothd 2>/dev/null | head -n 1)"
+}
+
+need_root() {
+  [ "$(id -u)" = 0 ] || { echo "run it with sudo" >&2; exit 1; }
+}
+
+case "$1" in
+  install)
+    need_root
+    mkdir -p "$DROPIN_DIR"
+    printf '[Service]\nExecStart=\nExecStart=/usr/libexec/bluetooth/bluetoothd --noplugin=midi\n' > "$DROPIN"
+    if grep -q '^#*ReverseServiceDiscovery *=' "$CONF"; then
+      sed -i 's/^#*ReverseServiceDiscovery *=.*/ReverseServiceDiscovery = false/' "$CONF"
+    else
+      sed -i 's/^\[General\]$/[General]\nReverseServiceDiscovery = false/' "$CONF"
+    fi
+    install -o root -g root -m 755 "$HERE/origenesis-ble-conn" /usr/local/sbin/
+    install -o root -g root -m 644 "$HERE/origenesis-ble-conn.service" /etc/systemd/system/
+    systemctl daemon-reload
+    systemctl enable origenesis-ble-conn > /dev/null 2>&1
+    systemctl restart bluetooth
+    systemctl restart origenesis-ble-conn
+    status
+    ;;
+  remove)
+    need_root
+    systemctl disable --now origenesis-ble-conn > /dev/null 2>&1
+    rm -f /etc/systemd/system/origenesis-ble-conn.service /usr/local/sbin/origenesis-ble-conn
+    rm -f "$DROPIN"
+    rmdir "$DROPIN_DIR" 2>/dev/null
+    sed -i 's/^ReverseServiceDiscovery *= *false$/#ReverseServiceDiscovery = true/' "$CONF"
+    systemctl daemon-reload
+    systemctl restart bluetooth
+    status
+    ;;
+  status | "")
+    status
+    ;;
+  *)
+    echo "usage: origenesis-ble-setup install | remove | status" >&2
+    exit 2
+    ;;
+esac

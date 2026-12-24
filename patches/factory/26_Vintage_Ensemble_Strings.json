@@ -1,0 +1,102 @@
+{
+  "format": 3,
+  "name": "26 Vintage Ensemble Strings",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000025",
+    "category": "STRINGS",
+    "tags": ["strings", "vintage", "analog", "warm", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 2,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw"
+      },
+      "level": 0.5,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 2500,
+            "keytrack": 0.5
+          }
+        },
+        {
+          "type": "formant",
+          "params": {
+            "vowel": 0,
+            "mix": 0.25
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [90, 1, 0.375], [900, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "pulse",
+        "main_pw": 0.25
+      },
+      "level": 0.25,
+      "transpose": 12,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 3500,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [90, 1, 0.375], [900, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "matrix": [
+    {"src": "modwheel", "dest": "b_level", "amount": 0.375},
+    {"src": "modwheel", "dest": "fx_chorus_p2", "amount": 0.25},
+    {"src": "imu_tilt_x", "dest": "a_slot1_p1", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "fx_tape_p1", "amount": 0.25}
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 1.0,
+      "depth": 0.625,
+      "mix": 0.5
+    },
+    "tape": {
+      "wow": 0.125,
+      "flutter": 0.125,
+      "saturation": 0.25,
+      "hiss": 0,
+      "age": 0.25,
+      "mix": 1.0
+    },
+    "reverb": {
+      "size": 0.5,
+      "mix": 0.1875
+    }
+  }
+}

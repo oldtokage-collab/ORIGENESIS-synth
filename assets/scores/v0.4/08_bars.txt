@@ -1,0 +1,5 @@
+# A supersaw pad through the image filter, one picture per bar (sync, 4 beats).
+unit beats
+tempo 120
+0 note C3,G3,D4 100 8
+8 note A2,E3,C4 100 6

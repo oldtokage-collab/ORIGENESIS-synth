@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "name": "WEST chords",
+  "voice": {"voices": 8},
+  "gain_db": -2,
+  "channels": [
+    {
+      "mode": "west",
+      "params": {"shape": 0.25, "mod_ratio": 2.0, "fm": 0.0, "am": 0.0, "fold": 0.3, "symmetry": 0.15, "stages": 4,
+                 "lpg_mode": "both", "strike": 0.6, "decay_ms": 1400, "open": 0.35},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.3, "env": {"template": "adsr", "a": 5, "d": 600, "s": 1.0, "r": 1400}}
+    }
+  ],
+  "lfos": [{"wave": "sine", "rate_hz": 0.2, "poly": true, "key_restart": false}],
+  "matrix": [{"src": "lfo1", "dest": "a_mode1", "amount": 0.12}],
+  "fx": {"chorus": {"rate": 0.3, "depth": 0.4, "mix": 0.25}, "reverb": {"size": 0.75, "damping": 0.5, "predelay_ms": 20, "mix": 0.25}}
+}

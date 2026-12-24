@@ -1,0 +1,88 @@
+{
+  "format": 3,
+  "name": "16 Finger Electric Bass",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000015",
+    "category": "BASS",
+    "tags": ["bass", "electric", "warm", "mono", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 1,
+    "mono_mode": "retrigger"
+  },
+  "gain_db": -10,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "exciter": "noise",
+        "hardness": 0.5,
+        "decay_ms": 6000,
+        "damp": 0.25,
+        "bright": 0.625,
+        "position": 0.125,
+        "space": 0
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 2500,
+            "reso": 0.125,
+            "keytrack": 0.5
+          }
+        },
+        {
+          "type": "shaper",
+          "params": {
+            "drive": 0.0
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [1, 1], [80, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "algorithm": 0,
+        "op2_level": 0.375,
+        "op2_vel": 0.5,
+        "op2_env": 1
+      },
+      "level": 0.375,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "points": [[0, 0], [1, 1], [600, 0.5, 0.375], [4000, 0, 0.375], [80, 0, 0.5]],
+          "sustain": 3
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 0], [1, 1], [400, 0.25, 0.5]],
+      "sustain": 2
+    }
+  ],
+  "matrix": [
+    {"src": "modwheel", "dest": "a_slot1_p1", "amount": 0.25},
+    {"src": "imu_tilt_x", "dest": "a_mode4", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "a_slot2_p1", "amount": 0.375},
+    {"src": "velocity", "dest": "a_slot2_p1", "amount": 0.1875}
+  ]
+}

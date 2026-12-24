@@ -1,0 +1,4 @@
+# Frozen position, half the grains reversed, an octave up; a slow LFO moves
+# the frozen point.
+0.0 note A2 100 4.0
+2.0 note E3 100 3.0

@@ -1,0 +1,205 @@
+{
+  "format": 3,
+  "name": "64 Camera Light Drone",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000064",
+    "category": "DRONE",
+    "tags": [
+      "camera",
+      "drone",
+      "texture",
+      "modal",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "tables": [
+    {
+      "source": "builtin:harmonics"
+    }
+  ],
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": 6,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "glass",
+        "modes": "16",
+        "exciter": "bow",
+        "bow_pressure": 0.375,
+        "decay_ms": 6000,
+        "damp": 0.25,
+        "bright": 0.25,
+        "position": 0.25
+      },
+      "level": 0.25,
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              2000,
+              1,
+              0.375
+            ],
+            [
+              4000,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "wavetable",
+      "params": {
+        "table": 1,
+        "position": 0.125
+      },
+      "level": 0.125,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 400,
+            "reso": 0.25,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              3000,
+              1,
+              0.375
+            ],
+            [
+              4000,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "triangle",
+      "rate_hz": 0.046875,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {
+      "src": "cam_brightness",
+      "dest": "b_mode1",
+      "amount": 0.5
+    },
+    {
+      "src": "cam_brightness",
+      "dest": "a_mode2",
+      "amount": 0.375
+    },
+    {
+      "src": "modwheel",
+      "dest": "b_mode1",
+      "amount": 0.5
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_mode2",
+      "amount": 0.375
+    },
+    {
+      "src": "cam_motion",
+      "dest": "fx_multicomb_p4",
+      "amount": 0.75
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "fx_multicomb_p4",
+      "amount": 0.75
+    },
+    {
+      "src": "lfo1",
+      "dest": "b_mode1",
+      "amount": 0.125
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "b_slot1_p1",
+      "amount": 0.5
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "a_mode2",
+      "amount": 0.5
+    },
+    {
+      "src": "cam_hue",
+      "dest": "b_slot1_p1",
+      "amount": 1
+    },
+    {
+      "src": "cam_hue",
+      "via": "cam_hue",
+      "dest": "b_slot1_p1",
+      "amount": -1
+    },
+    {
+      "src": "cam_hue",
+      "dest": "b_slot1_p1",
+      "amount": 1
+    },
+    {
+      "src": "cam_hue",
+      "via": "cam_hue",
+      "dest": "b_slot1_p1",
+      "amount": -1
+    },
+    {
+      "src": "cam_hue",
+      "dest": "a_mode2",
+      "amount": 1
+    },
+    {
+      "src": "cam_hue",
+      "via": "cam_hue",
+      "dest": "a_mode2",
+      "amount": -1
+    }
+  ],
+  "fx": {
+    "multicomb": {
+      "freq": 440,
+      "mix": 0.125
+    },
+    "reverb": {
+      "size": 0.9375,
+      "mix": 0.375
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "format": 2,
+  "name": "WEST mockup",
+  "voice": {"voices": 4},
+  "gain_db": -2,
+  "channels": [
+    {
+      "mode": "west",
+      "params": {"shape": 0.0, "mod_wave": "sine", "mod_track": "ratio", "mod_ratio": 2.0, "fm": 0.25, "am": 0.0,
+                 "fold": 0.55, "symmetry": 0.15, "stages": 4, "lpg_mode": "both", "strike": 0.5, "decay_ms": 400, "open": 0.5},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.3, "env": {"template": "adsr", "a": 2, "d": 300, "s": 1.0, "r": 400}}
+    }
+  ]
+}

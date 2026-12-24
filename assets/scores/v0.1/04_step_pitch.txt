@@ -1,0 +1,19 @@
+unit beats
+tempo 120
+# One held key: envelope 1 (step curve, tempo-synced loop) plays the arpeggio
+# through the modulation matrix.
+0  note C3 100 6
+# Mod wheel fades in channel B (one octave up) through the matrix.
+1   cc 1 20
+1.5 cc 1 40
+2   cc 1 60
+2.5 cc 1 80
+3   cc 1 100
+3.5 cc 1 127
+5   bend 0.5
+5.5 bend 1
+6   bend 0
+# Each new note gets its own random pan.
+7  note E3 90 1.5
+9  note G3 90 1.5
+11 note C4 90 1.5

@@ -1,0 +1,4 @@
+# The sweeps picture rendered to a 4 s sample when the patch loads, then
+# played polyphonically by the Sampler (looped).
+0.0 note C3,G3,D4 100 3.0
+3.2 note F3,C4,A4 100 3.0

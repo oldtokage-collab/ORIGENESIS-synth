@@ -1,0 +1,118 @@
+{
+  "format": 3,
+  "name": "07 Overdrive Rock Organ",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000006",
+    "category": "ORGAN",
+    "tags": ["organ", "tonewheel", "rock", "drive"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -12,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "algorithm": 7,
+        "op1_ratio": 0.5,
+        "op1_level": 0.75,
+        "op2_level": 0.75,
+        "op3_ratio": 1.5,
+        "op3_level": 0.625,
+        "op4_ratio": 2.0,
+        "op4_level": 0.5
+      },
+      "level": 0.625,
+      "slots": [
+        {
+          "type": "shaper",
+          "params": {
+            "drive": 0.5,
+            "mix": 0.75
+          }
+        },
+        {
+          "type": "imagefilter",
+          "params": {
+            "source": "curve"
+          },
+          "curve": [[0, -24], [0.25, 0], [0.625, 4.5], [1, -24]]
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.125,
+        "env": {
+          "points": [[0, 0], [3, 1], [70, 0]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "noise_pink"
+      },
+      "level": 0.25,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "bp12",
+            "cutoff": 3000
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.75,
+        "env": {
+          "points": [[0, 0], [1, 1], [22, 0, 0.5]],
+          "sustain": -1
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 0.8125,
+      "key_restart": false,
+      "poly": false
+    },
+    {
+      "rate_hz": 0.6875,
+      "key_restart": false,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {"src": "modwheel", "dest": "lfo1_rate", "amount": 1.0},
+    {"src": "modwheel", "dest": "lfo2_rate", "amount": 1.0},
+    {"src": "modwheel", "dest": "fx_chorus_p1", "amount": 0.75},
+    {"src": "lfo1", "dest": "pan", "amount": 0.375},
+    {"src": "lfo1", "dest": "a_slot2_p3", "amount": 0.125},
+    {"src": "lfo2", "dest": "level", "amount": 0.1875},
+    {"src": "imu_tilt_x", "dest": "fx_drive_p1", "amount": 0.375},
+    {"src": "imu_tilt_y", "dest": "a_slot2_p3", "amount": 0.25},
+    {"src": "aftertouch", "dest": "fx_drive_p1", "amount": 0.375}
+  ],
+  "fx": {
+    "drive": {
+      "drive": 0.5,
+      "mix": 0.5
+    },
+    "chorus": {
+      "rate": 0.625,
+      "depth": 0.375,
+      "mix": 0.375
+    },
+    "reverb": {
+      "size": 0.375,
+      "mix": 0.125
+    }
+  }
+}

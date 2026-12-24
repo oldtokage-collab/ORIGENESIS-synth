@@ -1,0 +1,141 @@
+{
+  "format": 3,
+  "name": "58 Warm Wood Marimba",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000058",
+    "category": "BELL",
+    "tags": [
+      "mallet",
+      "marimba",
+      "modal",
+      "wood",
+      "west",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 4,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "bar",
+        "modes": "16",
+        "exciter": "mallet",
+        "hardness": 0.375,
+        "decay_ms": 1500,
+        "damp": 0.5,
+        "bright": 0.4375,
+        "position": 0.25,
+        "space": 0.25
+      },
+      "level": 0.8,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 4000,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.1875,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1000,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "west",
+      "params": {
+        "shape": 0.125,
+        "fold": 0.125,
+        "stages": 3,
+        "lpg_mode": "both",
+        "strike": 1.0,
+        "decay_ms": 150,
+        "open": 0.0
+      },
+      "level": 0.75,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              300,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "matrix": [
+    {
+      "src": "velocity",
+      "dest": "a_mode5",
+      "amount": 0.25
+    },
+    {
+      "src": "velocity",
+      "dest": "a_slot1_p1",
+      "amount": 0.25
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_mode6",
+      "amount": 0.375
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "a_mode4",
+      "amount": 0.375
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "a_mode3",
+      "amount": -0.25
+    }
+  ],
+  "fx": {
+    "reverb": {
+      "size": 0.5,
+      "damping": 0.5,
+      "mix": 0.1875
+    }
+  }
+}

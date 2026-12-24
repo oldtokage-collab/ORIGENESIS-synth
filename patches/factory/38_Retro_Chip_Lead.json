@@ -1,0 +1,83 @@
+{
+  "format": 3,
+  "name": "38 Retro Chip Lead",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000037",
+    "category": "LEAD",
+    "tags": ["lead", "chiptune", "lofi", "mono", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 1,
+    "mono_mode": "retrigger"
+  },
+  "gain_db": -3.5,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "pulse",
+        "main_pw": 0.25
+      },
+      "level": 0.625,
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [2, 1, 0.5], [60, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "op2_ratio": 1,
+        "op2_level": 0.25,
+        "pitch_env": 1,
+        "pitch_env_depth": 12
+      },
+      "level": 0.375,
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [1, 1, 0.5], [80, 0, 0.5]],
+          "sustain": -1
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 1], [40, 0, 0.5]],
+      "sustain": -1
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 6,
+      "key_restart": false,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {"src": "lfo1", "dest": "pitch", "via": "modwheel", "amount": 0.015625},
+    {"src": "imu_tilt_x", "dest": "fx_crush_p1", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "a_mode1", "amount": 0.25}
+  ],
+  "fx": {
+    "crush": {
+      "bits": 6,
+      "downsample": 4,
+      "mix": 0.5
+    },
+    "delay": {
+      "time_ms": 375,
+      "feedback": 0.375,
+      "mix": 0.25
+    }
+  }
+}

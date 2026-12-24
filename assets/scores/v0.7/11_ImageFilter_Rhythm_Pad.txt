@@ -1,0 +1,5 @@
+unit beats
+tempo 120
+0 note C3,G3,D4 100 8
+8 note Bb2,F3,C4 100 7
+15.5 end

@@ -1,0 +1,70 @@
+{
+  "format": 2,
+  "name": "07 Granular Freeze Reverse",
+  "channels": [
+    {
+      "mode": "granular",
+      "params": {
+        "source": "sample",
+        "sample": 1,
+        "position": 0.55,
+        "jitter": 0.05,
+        "size_ms": 260,
+        "density": 25,
+        "pitch": 12,
+        "pitch_jitter": 0.0,
+        "key_track": 1,
+        "spread": 0.8,
+        "window": "tukey",
+        "reverse_prob": 0.5,
+        "freeze": 1
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 6000,
+            "reso": 0.1
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 300,
+          "d": 500,
+          "s": 0.9,
+          "r": 1500
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source": "../../samples/voice_phrase.wav",
+      "root": 57
+    }
+  ],
+  "voice": {
+    "voices": 4
+  },
+  "gain_db": 10,
+  "lfos": [
+    {
+      "wave": "triangle",
+      "rate_hz": 0.12,
+      "poly": false,
+      "key_restart": true,
+      "phase": 0.0
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_mode1",
+      "amount": 0.2
+    }
+  ]
+}

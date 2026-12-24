@@ -1,0 +1,19 @@
+{
+  "format": 3,
+  "name": "19 Vocoder Mic Talk",
+  "meta": {"id": "48536aa0-9387-4108-8f89-c92ed1754608", "category": "VOICE", "tags": ["vocoder", "mic", "talk"], "author": "ORIGENESIS", "app_version": "0.96.5", "factory": true},
+  "voice": {"voices": 6},
+  "gain_db": 10,
+  "channels": [
+    {
+      "mode": "vocoder",
+      "params": {"source": "mic", "input_gain": 6, "gate": 0.55, "bands": "16", "range_lo": 120, "range_hi": 8000, "q": 0.5,
+                 "attack_ms": 4, "release_ms": 60, "formant": 0, "tilt": 0.15, "unvoiced": 0.6,
+                 "wave": "saw", "shape": 0.5, "unison": 3, "detune": 18, "noise_mix": 0.03},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.2, "env": {"template": "adsr", "a": 8, "d": 100, "s": 1.0, "r": 250}}
+    }
+  ],
+  "matrix": [{"src": "imu_tilt_y", "dest": "a_mode1", "amount": 0.5}],
+  "fx": {"chorus": {"mix": 0.25}, "reverb": {"size": 0.5, "damping": 0.5, "predelay_ms": 10, "mix": 0.14}}
+}

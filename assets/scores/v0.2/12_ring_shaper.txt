@@ -1,0 +1,3 @@
+# Ring modulator at 1.5 x the pitch, then a wave folder whose drive rises and falls.
+0.0 note A2 100 3.0
+3.2 note D3 100 1.2

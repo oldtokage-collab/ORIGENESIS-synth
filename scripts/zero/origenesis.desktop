@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=ORIGENESIS
+Exec=@BIN@/launch.sh
+Terminal=false
+Icon=share/images/origenesis_100.png
+Type=Application

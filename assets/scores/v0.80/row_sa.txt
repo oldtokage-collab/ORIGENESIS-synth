@@ -1,0 +1,8 @@
+# Row: sa shi su se so (one syllable per note, C3, 0.6 s each)
+lyrics sa shi su se so
+0.05 note C3 100 0.6
+0.8 note C3 100 0.6
+1.55 note C3 100 0.6
+2.3 note C3 100 0.6
+3.05 note C3 100 0.6
+4.2 end

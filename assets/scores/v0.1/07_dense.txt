@@ -1,0 +1,5 @@
+# 10 notes at velocity 127 on 3 channels (30 oscillators): the output
+# limiter has to work hard. It must lower the gain without bending the
+# waveform, and the hold keeps the gain from wobbling with the beats.
+0.0 note C2,G2,C3,E3,G3,B3,D4,F4,A4,C5 127 3.0
+3.5 note D2,A2,D3,F3,A3,C4,E4,G4 127 1.5

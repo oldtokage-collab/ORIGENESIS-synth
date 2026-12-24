@@ -1,0 +1,70 @@
+{
+  "format": 2,
+  "name": "09 Wavetable Basic Sweep",
+  "channels": [
+    {
+      "mode": "wavetable",
+      "params": {
+        "table": 1,
+        "position": 0.0
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 9000,
+            "reso": 0.1
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.3,
+        "env": {
+          "template": "adsr",
+          "a": 10,
+          "d": 500,
+          "s": 0.8,
+          "r": 600
+        }
+      }
+    }
+  ],
+  "tables": [
+    {
+      "source": "builtin:basic"
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2500,
+          "v": 1,
+          "slope": -0.2
+        },
+        {
+          "t": 800,
+          "v": 0.3,
+          "slope": 0.3
+        }
+      ],
+      "sustain": 1
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "a_mode1",
+      "amount": 1.0
+    }
+  ],
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": -2
+}

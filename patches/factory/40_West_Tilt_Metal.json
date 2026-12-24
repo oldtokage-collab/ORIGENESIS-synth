@@ -1,0 +1,77 @@
+{
+  "format": 3,
+  "name": "40 West Tilt Metal",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000039",
+    "category": "LEAD",
+    "tags": ["lead", "west", "metal", "mono", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 1,
+    "mono_mode": "retrigger"
+  },
+  "gain_db": 6.5,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "west",
+      "params": {
+        "mod_ratio": 2.75,
+        "fm": 0.3125,
+        "am": 0.1875,
+        "fold": 0.4375,
+        "symmetry": 0.1875,
+        "stages": 5,
+        "strike": 0.6875,
+        "decay_ms": 900,
+        "open": 0.3125
+      },
+      "level": 0.8125,
+      "amp": {
+        "vel_sens": 0.3125,
+        "env": {
+          "points": [[0, 0], [2, 1, 0.5], [900, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 0.125,
+      "key_restart": false,
+      "poly": false
+    },
+    {
+      "rate_hz": 5.5,
+      "key_restart": false,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {"src": "imu_tilt_y", "dest": "a_mode1", "amount": 0.625},
+    {"src": "imu_tilt_x", "dest": "a_mode3", "amount": 0.375},
+    {"src": "lfo1", "dest": "a_mode2", "amount": 0.25},
+    {"src": "velocity", "dest": "a_mode1", "amount": 0.1875},
+    {"src": "lfo2", "dest": "pitch", "via": "modwheel", "amount": 0.015625},
+    {"src": "pitchbend", "via": "pitchbend", "dest": "a_mode1", "amount": 0.5},
+    {"src": "aftertouch", "dest": "a_mode1", "amount": 0.375}
+  ],
+  "fx": {
+    "delay": {
+      "sync": true,
+      "beats": 0.75,
+      "feedback": 0.3125,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "size": 0.6875,
+      "damping": 0.5,
+      "predelay_ms": 15,
+      "mix": 0.21875
+    }
+  }
+}

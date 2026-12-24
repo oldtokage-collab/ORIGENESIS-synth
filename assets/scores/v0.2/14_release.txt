@@ -1,0 +1,6 @@
+unit beats
+tempo 120
+# The amp envelope loops "always"; key-up must still end the note: the loop
+# is left and the sound fades out (300 ms x master ADSR release).
+0 note C3,G3 100 2.6
+4 note D3 100 1.3

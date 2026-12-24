@@ -1,0 +1,16 @@
+# One key per chord into the ARP (UP, 1/16, 2 octaves) (v0.98.4).
+unit beats
+tempo 110
+0  arp on on
+0  arp octave 2
+0  arp rate 1/16
+0  arp gate 60
+0  on C4 100
+4  off C4
+4  on A3 100
+8  off A3
+8  on F3 100
+12 off F3
+12 on G3 100
+16 off G3
+17 end

@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "name": "01 Init Chords",
+  "voice": {"voices": 8},
+  "channels": [
+    {"mode": "va", "level": 0.8,
+     "amp": {"vel_sens": 0.5, "env": {"template": "adsr", "a": 8, "d": 400, "s": 0.6, "r": 500}}}
+  ]
+}

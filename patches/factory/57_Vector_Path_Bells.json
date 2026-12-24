@@ -1,0 +1,50 @@
+{
+  "format": 3,
+  "name": "57 Vector Path Bells",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000056",
+    "category": "BELL",
+    "tags": ["bell", "vector", "path", "bright", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -2,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "vector",
+      "params": {
+        "a_wave": "sine", "a_tune": 24, "a_fine": 7,
+        "b_wave": "triangle", "b_tune": 19,
+        "c_wave": "sine", "c_shape": 0.1875, "c_tune": 12,
+        "d_wave": "sine",
+        "path": true, "path_points": 3, "path_loop": false,
+        "p1_x": -0.875, "p1_y": 0.875, "p1_time_ms": 90,
+        "p2_x": 0.6875, "p2_y": 0.5, "p2_time_ms": 900,
+        "p3_x": 0.875, "p3_y": -0.875, "p3_time_ms": 1000
+      },
+      "level": 0.8,
+      "amp": {
+        "vel_sens": 0.625,
+        "env": {
+          "points": [[0, 0], [2, 1], [2200, 0, 0.625], [1800, 0, 0.5]],
+          "sustain": 2
+        }
+      }
+    }
+  ],
+  "matrix": [
+    {"src": "velocity", "dest": "a_mode3", "amount": 0.375},
+    {"src": "modwheel", "dest": "a_mode4", "amount": 0.25},
+    {"src": "imu_tilt_x", "dest": "a_mode1", "amount": 0.375},
+    {"src": "imu_tilt_y", "dest": "a_mode2", "amount": 0.375}
+  ],
+  "fx": {
+    "delay": {"sync": true, "beats": 0.75, "feedback": 0.375, "mix": 0.1875},
+    "reverb": {"size": 0.875, "damping": 0.375, "predelay_ms": 20, "mix": 0.3125}
+  }
+}

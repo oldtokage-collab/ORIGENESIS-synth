@@ -1,0 +1,14 @@
+# v0.99.10 A/B: SOURCE MIC (the live input ring, --input: the VOICE phrase)
+# with held chords, and a Tape Stop SPINBACK over the end.
+unit beats
+tempo 80
+0     tape mode spinback
+0     tape stop_ms 2000
+0     tape start_ms 1000
+0     tape curve 50
+0     note C3,G3,C4,E4 100 3.9
+4     note A2,E3,A3,C4 100 3.9
+8     note F2,C3,F3,A3 100 3.9
+10    tapestop on
+11.5  tapestop off
+12.5  end

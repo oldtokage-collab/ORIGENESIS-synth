@@ -1,0 +1,109 @@
+{
+  "format": 3,
+  "name": "02 Upright Felt Piano",
+  "meta": {
+    "id": "a1f0b102-4c2e-4a12-9e02-7c3d1a000002",
+    "category": "KEYS",
+    "tags": ["piano", "felt", "warm", "lofi", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.15",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 4.25,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "algorithm": 4,
+        "op2_level": 0.3125,
+        "op2_vel": 0.75,
+        "op2_keyscale": 0.375,
+        "op2_env": 1,
+        "op3_detune": 4.0,
+        "op3_level": 0.75,
+        "op4_ratio": 2.0,
+        "op4_level": 0.25,
+        "op4_vel": 0.875,
+        "op4_keyscale": 0.5,
+        "op4_env": 2,
+        "feedback": 0.03125
+      },
+      "level": 0.625,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 1400.0,
+            "reso": 0.0625,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.6875,
+        "env": {
+          "points": [[0, 0], [5, 1], [1400, 0.375, 0.375], [7500, 0, 0.375], [360, 0, 0.5]],
+          "sustain": 3
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "hardness": 0.25,
+        "decay_ms": 7000.0,
+        "damp": 0.5,
+        "bright": 0.375,
+        "position": 0.25,
+        "modes": "8"
+      },
+      "level": 0.875,
+      "amp": {
+        "vel_sens": 0.6875,
+        "env": {
+          "points": [[0, 0], [3, 1], [1, 1], [360, 0, 0.5]],
+          "sustain": 2
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 0], [4, 1], [4000, 0, 0.375]],
+      "sustain": -1
+    },
+    {
+      "points": [[0, 0], [2, 1], [600, 0, 0.5]],
+      "sustain": -1
+    }
+  ],
+  "matrix": [
+    {"src": "velocity", "dest": "a_slot1_p1", "amount": 0.375},
+    {"src": "velocity", "dest": "b_mode5", "amount": 0.3125},
+    {"src": "modwheel", "dest": "a_slot1_p1", "amount": 0.4375},
+    {"src": "modwheel", "dest": "fx_tape_p4", "amount": -0.25},
+    {"src": "imu_tilt_y", "dest": "a_slot1_p1", "amount": 0.3125},
+    {"src": "imu_tilt_x", "dest": "fx_tape_p1", "amount": 0.3125}
+  ],
+  "fx": {
+    "tape": {
+      "wow": 0.125,
+      "flutter": 0.0625,
+      "tone": 0.5,
+      "hiss": 0.0,
+      "mix": 0.375
+    },
+    "reverb": {
+      "size": 0.375,
+      "damping": 0.625,
+      "mix": 0.1875
+    }
+  }
+}

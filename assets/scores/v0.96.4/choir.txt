@@ -1,0 +1,17 @@
+# "o ri je ne shi su" twice as chords (80 BPM): B (VOICE) sings, A (VOCODER) speaks the same words on saws
+unit beats
+tempo 80
+0     note C3,E3,G3 100 0.9
+0.005 note C2 100 0.9
+1     note A2,C3,E3 100 0.9
+2     note F2,A2,C3 100 0.9
+3     note G2,B2,D3 100 0.9
+4     note E2,G2,C3 100 0.9
+5     note C2,E2,G2,C3 100 2.5
+8     note E3,G3,C4 105 0.9
+9     note C3,E3,A3 100 0.9
+10    note A2,C3,F3 100 0.9
+11    note B2,D3,G3 100 0.9
+12    note G2,C3,E3 100 0.9
+13    note C2,G2,C3,E3 100 3
+17 end

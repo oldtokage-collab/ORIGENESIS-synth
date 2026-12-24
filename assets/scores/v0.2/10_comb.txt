@@ -1,0 +1,6 @@
+# Pink noise through a key-tracked comb: plucked, pitched noise.
+0.0 note C3 100 0.3
+0.5 note G3 100 0.3
+1.0 note C4 100 0.3
+1.5 note Eb4 100 0.3
+2.0 note C3,G3,Eb4 110 1.0

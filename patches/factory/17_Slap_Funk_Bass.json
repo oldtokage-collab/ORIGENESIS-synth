@@ -1,0 +1,116 @@
+{
+  "format": 3,
+  "name": "17 Slap Funk Bass",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000016",
+    "category": "BASS",
+    "tags": ["bass", "slap", "funk", "mono", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 1,
+    "mono_mode": "retrigger"
+  },
+  "gain_db": -11.25,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "exciter": "noise",
+        "hardness": 0.875,
+        "decay_ms": 3000,
+        "damp": 0.125,
+        "bright": 0.875,
+        "position": 0.1875,
+        "space": 0
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "shaper",
+          "params": {
+            "drive": 0.25
+          }
+        },
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "notch12",
+            "cutoff": 197.9262,
+            "reso": 0
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [1, 1], [60, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "algorithm": 0,
+        "op2_level": 0.5,
+        "op2_vel": 0.75,
+        "op2_env": 1,
+        "pitch_env": 2,
+        "pitch_env_depth": 1
+      },
+      "level": 0.4375,
+      "amp": {
+        "vel_sens": 0.75,
+        "env": {
+          "points": [[0, 0], [1, 1], [300, 0.375, 0.375], [2500, 0, 0.375], [60, 0, 0.5]],
+          "sustain": 3
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "west",
+      "params": {
+        "mod_ratio": 2.0,
+        "fm": 0.25,
+        "fold": 0.5,
+        "stages": 2,
+        "strike": 1.0,
+        "decay_ms": 120,
+        "open": 0
+      },
+      "level": 0.375,
+      "vel_low": 96,
+      "vel_fade_lo": 16,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "points": [[0, 0], [1, 1], [60, 0]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 0], [1, 1], [120, 0, 0.5]],
+      "sustain": -1
+    },
+    {
+      "points": [[0, 1], [40, 0, 0.5]],
+      "sustain": -1
+    }
+  ],
+  "matrix": [
+    {"src": "modwheel", "dest": "a_slot1_p1", "amount": 0.375},
+    {"src": "imu_tilt_x", "dest": "a_slot2_p1", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "c_mode1", "amount": 0.5},
+    {"src": "velocity", "dest": "a_slot2_p1", "amount": 0.25}
+  ]
+}

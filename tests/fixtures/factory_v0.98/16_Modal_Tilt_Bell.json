@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "name": "16 Modal Tilt Bell",
+  "meta": {"id": "441a8d9f-16c1-41c2-871b-76ec4bda702b", "category": "BELL", "tags": ["modal", "bell", "tilt"], "author": "ORIGENESIS", "app_version": "0.96.4", "factory": true},
+  "voice": {"voices": 8},
+  "gain_db": 2,
+  "channels": [
+    {
+      "mode": "modal",
+      "params": {"material": "bell", "structure": 0.5, "exciter": "mallet", "hardness": 0.55, "decay_ms": 5000, "damp": 0.3,
+                 "bright": 0.6, "position": 0.3, "modes": "24", "space": 0.4, "exc_level": 0.8},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.2, "env": {"template": "adsr", "a": 1, "d": 300, "s": 1.0, "r": 4000}}
+    }
+  ],
+  "matrix": [
+    {"src": "imu_tilt_x", "dest": "a_mode4", "amount": 0.5},
+    {"src": "velocity", "dest": "a_mode2", "amount": 0.25},
+    {"src": "modwheel", "dest": "a_mode1", "amount": 0.3}
+  ],
+  "fx": {"reverb": {"size": 0.75, "damping": 0.4, "predelay_ms": 20, "mix": 0.22}}
+}

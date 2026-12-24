@@ -1,0 +1,33 @@
+# STEP pattern (16 steps: chord tone, octave, velocity, gate). Steps 5 and 6
+# ask for more notes than a triad has: Chord Wrap "octave" plays them an
+# octave up; at beat 8 a 4-note chord fills them; at beat 12 wrap = "rest".
+unit beats
+tempo 116
+0    arp on on
+0    arp pattern step
+0    arp length 16
+0    arp wrap octave
+0    step 1 1 0 120 80
+0    step 2 3 0 80 60
+0    step 3 2 1 100 60
+0    step 4 4 0 70 40
+0    step 5 1 1 110 80
+0    step 6 0 0 100 80
+0    step 7 3 0 90 60
+0    step 8 5 0 80 50
+0    step 9 1 0 127 80
+0    step 10 2 0 70 40
+0    step 11 3 1 100 60
+0    step 12 4 1 80 40
+0    step 13 6 0 90 120
+0    step 14 0 0 100 80
+0    step 15 2 -1 110 60
+0    step 16 3 0 90 60
+0    on A3,C4,E4 100
+8    off A3,C4,E4
+8    on F3,A3,C4,E4 100
+12   arp wrap rest
+12   off F3,A3,C4,E4
+12   on D3,F3,A3 100
+16   alloff
+17   end

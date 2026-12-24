@@ -1,0 +1,8 @@
+# Factory proposal 19 (SOURCE MIC): held chords while the "microphone" (--input: the VOICE phrase) speaks
+unit beats
+tempo 80
+0     note C3,G3,C4,E4 100 3.9
+4     note A2,E3,A3,C4 100 3.9
+8     note F2,C3,F3,A3 100 3.9
+12    note G2,D3,G3,B3 100 4.5
+17 end

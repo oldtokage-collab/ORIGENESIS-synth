@@ -1,0 +1,181 @@
+{
+  "format": 3,
+  "name": "56 FM Glass Bells",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000055",
+    "category": "BELL",
+    "tags": [
+      "bell",
+      "fm",
+      "glass",
+      "bright",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 2.25,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "algorithm": 14,
+        "op1_level": 0.875,
+        "op1_env": 1,
+        "op2_ratio": 3.5,
+        "op2_level": 0.625,
+        "op2_vel": 0.75,
+        "op2_env": 2,
+        "op3_ratio": 2.0,
+        "op3_level": 0.625,
+        "op3_detune": -3.0,
+        "op3_env": 1,
+        "op4_ratio": 5.0,
+        "op4_level": 0.2375,
+        "op4_vel": 0.875,
+        "op4_env": 2,
+        "op5_ratio": 4.0,
+        "op5_level": 0.375,
+        "op5_env": 3,
+        "op6_ratio": 1.40625,
+        "op6_level": 0.375,
+        "op6_env": 3
+      },
+      "level": 0.8125,
+      "amp": {
+        "vel_sens": 0.625,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              4000,
+              0,
+              0.625
+            ],
+            [
+              1500,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 2
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4500,
+          0,
+          0.8125
+        ]
+      ],
+      "sustain": -1
+    },
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1500,
+          0,
+          0.8125
+        ]
+      ],
+      "sustain": -1
+    },
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          600,
+          0,
+          0.625
+        ]
+      ],
+      "sustain": -1
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_level",
+      "via": "modwheel",
+      "amount": 0.375
+    },
+    {
+      "src": "modwheel",
+      "dest": "fx_delay_p4",
+      "amount": 0.125
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "a_mode4",
+      "amount": 0.375
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "a_mode6",
+      "amount": 0.25
+    },
+    {
+      "src": "velocity",
+      "dest": "a_mode4",
+      "amount": 0.25
+    }
+  ],
+  "fx": {
+    "delay": {
+      "sync": true,
+      "beats": 0.5,
+      "feedback": 0.4375,
+      "pingpong": true,
+      "mix": 0.25
+    },
+    "reverb": {
+      "size": 0.8125,
+      "mix": 0.3125
+    }
+  },
+  "lfos": [
+    {
+      "rate_hz": 5.5,
+      "poly": false
+    }
+  ]
+}

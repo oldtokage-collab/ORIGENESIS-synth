@@ -1,0 +1,15 @@
+# Every ARP note is one note-on: the lyrics advance with the pattern.
+unit beats
+tempo 120
+0    arp on on
+0    arp octave 2
+0    arp rate 1/8
+0    arp gate 60
+0    on C3 100
+0    on Eb3 90
+0    on G3 95
+8    arp pattern updown
+16   off C3
+16   off Eb3
+16   off G3
+17.5 end

@@ -1,0 +1,6 @@
+# Single bells (velocity 100), then a C4 chord.
+0    note C5 100 0.4
+1    note G5 100 0.4
+2    note C4 100 0.4
+3.5  note C4,E4,G4 100 0.6
+8.5  end

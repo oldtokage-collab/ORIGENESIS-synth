@@ -1,0 +1,181 @@
+{
+  "format": 3,
+  "name": "53 Xfade Pad to Bells",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000052",
+    "category": "PAD",
+    "tags": [
+      "split",
+      "pad",
+      "bell",
+      "crossfade",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 2,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 5,
+        "unison_detune": 18,
+        "unison_spread": 0.625,
+        "drift": 0.3125
+      },
+      "level": 0.75,
+      "key_high": 65,
+      "key_fade_hi": 6,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 900,
+            "reso": 0.25,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.3125,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              1,
+              0.375
+            ],
+            [
+              1500,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "op2_ratio": 3.5,
+        "op2_level": 0.5,
+        "op2_vel": 0.5,
+        "op2_env": 1
+      },
+      "level": 0.5625,
+      "key_low": 60,
+      "key_fade_lo": 6,
+      "amp": {
+        "vel_sens": 0.4375,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              4000,
+              0,
+              0.75
+            ],
+            [
+              1500,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 2
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1500,
+          0.125,
+          0.625
+        ]
+      ],
+      "sustain": 2
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 0.15,
+      "key_restart": false,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_slot1_p1",
+      "amount": 0.1875
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_slot1_p1",
+      "amount": 0.25
+    },
+    {
+      "src": "modwheel",
+      "dest": "b_mode2",
+      "amount": 0.25
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "a_slot1_p1",
+      "amount": 0.25
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "b_mode2",
+      "amount": 0.25
+    }
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 0.3,
+      "depth": 0.5,
+      "mix": 0.3125
+    },
+    "delay": {
+      "sync": true,
+      "beats": 0.75,
+      "feedback": 0.375,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "size": 0.8,
+      "mix": 0.3
+    }
+  }
+}

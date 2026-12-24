@@ -1,0 +1,29 @@
+{
+  "format": 2,
+  "name": "12 Vector Tilt Pad",
+  "meta": {"category": "PAD", "tags": ["vector", "tilt", "motion"], "author": "ORIGENESIS", "app_version": "0.96.1"},
+  "voice": {"voices": 8},
+  "gain_db": -10,
+  "channels": [
+    {
+      "mode": "vector",
+      "params": {"a_wave": "saw", "b_wave": "pulse", "b_shape": 0.35, "c_wave": "triangle", "c_tune": -12,
+                 "d_wave": "sine", "d_tune": 12, "d_shape": 0.25, "spread": 10},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.3, "env": {"template": "adsr", "a": 500, "d": 800, "s": 0.85, "r": 1600}},
+      "slots": [{"type": "filter", "params": {"filter_type": "lp24", "cutoff": 2600, "reso": 0.15, "keytrack": 0.4}}]
+    }
+  ],
+  "lfos": [
+    {"wave": "sine", "rate_hz": 0.11, "poly": false, "key_restart": false, "phase": 0.0},
+    {"wave": "sine", "rate_hz": 0.07, "poly": false, "key_restart": false, "phase": 0.25}
+  ],
+  "matrix": [
+    {"src": "imu_tilt_x", "dest": "a_mode1", "amount": 1.0},
+    {"src": "imu_tilt_y", "dest": "a_mode2", "amount": 1.0},
+    {"src": "lfo1", "dest": "a_mode1", "amount": 0.45},
+    {"src": "lfo2", "dest": "a_mode2", "amount": 0.45},
+    {"src": "modwheel", "dest": "a_mode4", "amount": 0.3}
+  ],
+  "fx": {"chorus": {"rate": 0.25, "depth": 0.5, "mix": 0.35}, "reverb": {"size": 0.8, "damping": 0.5, "predelay_ms": 25, "mix": 0.3}}
+}

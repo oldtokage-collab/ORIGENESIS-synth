@@ -1,0 +1,12 @@
+[Unit]
+Description=ORIGENESIS: keep BLE-MIDI connections at 15 ms
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+ExecStart=/bin/sh /usr/local/sbin/origenesis-ble-conn
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=bluetooth.service

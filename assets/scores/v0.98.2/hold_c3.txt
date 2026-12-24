@@ -1,0 +1,3 @@
+# v0.98.2: one held note for a VOCODER on the microphone (og_render --input).
+0 note C3 100 7.5
+8 end

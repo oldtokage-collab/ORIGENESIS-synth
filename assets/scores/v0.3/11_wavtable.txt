@@ -1,0 +1,8 @@
+unit beats
+tempo 110
+0  note C2 110 1.5
+2  note C2 100 0.75
+3  note Eb2 110 0.75
+4  note G2 110 1.5
+6  note F2 100 1.5
+8  note C3,G3,Eb4 100 3

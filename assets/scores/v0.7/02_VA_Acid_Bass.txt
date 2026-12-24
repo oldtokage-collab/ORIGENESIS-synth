@@ -1,0 +1,19 @@
+unit beats
+tempo 128
+0.0 note C2 110 0.4
+0.5 note C2 80 0.4
+1.0 note C3 120 0.4
+1.5 note C2 80 0.4
+2.0 note Eb2 110 0.4
+2.5 note C2 80 0.4
+3.0 note G2 120 0.4
+3.5 note Bb1 90 0.4
+4.0 note C2 110 0.4
+4.5 note C2 80 0.4
+5.0 note C3 120 0.4
+5.5 note C2 80 0.4
+6.0 note Eb2 110 0.4
+6.5 note C2 80 0.4
+7.0 note G2 120 0.4
+7.5 note Bb1 90 0.4
+8.5 end

@@ -1,0 +1,160 @@
+{
+  "format": 3,
+  "name": "11 Steel Acoustic Gtr",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000010",
+    "category": "PLUCK",
+    "tags": [
+      "guitar",
+      "acoustic",
+      "bright",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -5,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "exciter": "noise",
+        "hardness": 0.75,
+        "decay_ms": 9000,
+        "damp": 0.1875,
+        "bright": 0.55,
+        "position": 0.125,
+        "space": 0.125
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "source": "curve"
+          },
+          "curve": [
+            [
+              0,
+              -24
+            ],
+            [
+              0.25,
+              6
+            ],
+            [
+              0.375,
+              0
+            ],
+            [
+              0.75,
+              4.5
+            ],
+            [
+              1,
+              -6
+            ]
+          ]
+        }
+      ],
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              150,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "noise_white"
+      },
+      "level": 0.1875,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "bp12",
+            "cutoff": 3000
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.75,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              10,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": -1
+        }
+      }
+    }
+  ],
+  "matrix": [
+    {
+      "src": "modwheel",
+      "dest": "a_mode4",
+      "amount": 0.375
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "a_slot1_p3",
+      "amount": 0.25
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "a_mode2",
+      "amount": 0.25
+    },
+    {
+      "src": "velocity",
+      "dest": "a_mode2",
+      "amount": 0.25
+    }
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 0.375,
+      "depth": 0.25,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "size": 0.375,
+      "mix": 0.1875
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "format": 2,
+  "name": "05 Wavetable Motion Pad",
+  "meta": {"id": "9e91812b-6b23-43be-a521-91f7843b4e48", "category": "PAD", "tags": ["motion", "evolving"], "author": "ORIGENESIS", "app_version": "0.95", "factory": true},
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -1.5,
+  "channels": [
+    {
+      "mode": "wavetable",
+      "params": {
+        "table": 1,
+        "position": 0.3
+      },
+      "level": 0.7,
+      "amp": {
+        "vel_sens": 0.2,
+        "env": {
+          "template": "adsr",
+          "a": 400,
+          "d": 600,
+          "s": 0.8,
+          "r": 1200
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 3000,
+            "reso": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "mode": "wavetable",
+      "params": {
+        "table": 1,
+        "position": 0.7
+      },
+      "level": 0.5,
+      "transpose": 12,
+      "fine": 7,
+      "amp": {
+        "vel_sens": 0.2,
+        "env": {
+          "template": "adsr",
+          "a": 700,
+          "d": 600,
+          "s": 0.7,
+          "r": 1200
+        }
+      }
+    }
+  ],
+  "tables": [
+    {
+      "source": "builtin:harmonics"
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "triangle",
+      "rate_hz": 0.2,
+      "poly": false,
+      "key_restart": false
+    },
+    {
+      "wave": "sine",
+      "rate_hz": 0.05,
+      "poly": false,
+      "key_restart": false
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_mode1",
+      "amount": 0.3
+    },
+    {
+      "src": "lfo1",
+      "dest": "b_mode1",
+      "amount": -0.3
+    },
+    {
+      "src": "lfo2",
+      "dest": "lfo1_rate",
+      "amount": 0.5
+    }
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 0.2,
+      "depth": 0.6,
+      "mix": 0.3
+    },
+    "reverb": {
+      "size": 0.75,
+      "mix": 0.3
+    }
+  }
+}

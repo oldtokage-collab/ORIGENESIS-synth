@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "name": "SHAPE sweep saw",
+  "voice": {"voices": 4, "mono_mode": "legato"},
+  "gain_db": -9,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {"main_wave": "saw", "main_pw": 0.5},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.3, "env": {"template": "adsr", "a": 20, "d": 200, "s": 1.0, "r": 400}}
+    }
+  ],
+  "lfos": [{"wave": "triangle", "rate_hz": 0.125, "poly": false, "key_restart": false, "phase": 0.75}],
+  "matrix": [{"src": "lfo1", "dest": "a_mode1", "amount": 1.0}]
+}

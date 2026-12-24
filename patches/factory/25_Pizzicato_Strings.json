@@ -1,0 +1,75 @@
+{
+  "format": 3,
+  "name": "25 Pizzicato Strings",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000024",
+    "category": "STRINGS",
+    "tags": ["strings", "pluck", "acoustic", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -1.5,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "exciter": "noise",
+        "hardness": 0.5,
+        "decay_ms": 2500,
+        "damp": 0.375,
+        "bright": 0.5,
+        "position": 0.25,
+        "space": 0.25
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "source": "curve"
+          },
+          "curve": [[0, -24], [0.25, 6], [0.375, 0], [0.625, 3], [1, -12]]
+        }
+      ],
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [1, 1], [200, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "triangle"
+      },
+      "level": 0.25,
+      "amp": {
+        "vel_sens": 0.75,
+        "env": {
+          "points": [[0, 0], [2, 1], [180, 0, 0.375]],
+          "sustain": -1
+        }
+      }
+    }
+  ],
+  "matrix": [
+    {"src": "modwheel", "dest": "a_mode4", "amount": 0.375},
+    {"src": "imu_tilt_x", "dest": "a_mode6", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "fx_reverb_p3", "amount": 0.25}
+  ],
+  "fx": {
+    "reverb": {
+      "size": 0.625,
+      "mix": 0.25
+    }
+  }
+}

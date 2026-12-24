@@ -1,0 +1,78 @@
+{
+  "format": 3,
+  "name": "22 Rubber Vowel Bass",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000021",
+    "category": "BASS",
+    "tags": ["bass", "analog", "drive", "mono", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 1,
+    "mono_mode": "retrigger"
+  },
+  "gain_db": 2.25,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "config": "double",
+        "mod_wave": "pulse",
+        "mod_detune": 6,
+        "mod_level": 0.75
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "ladder24",
+            "cutoff": 320,
+            "reso": 0.5,
+            "keytrack": 0.375
+          }
+        },
+        {
+          "type": "formant",
+          "params": {
+            "vowel": 1.0,
+            "mix": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [[0, 0], [2, 1], [250, 0.75, 0.5], [60, 0, 0.5]],
+          "sustain": 2
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 0], [1, 1], [180, 0, 0.625]],
+      "sustain": -1
+    }
+  ],
+  "matrix": [
+    {"src": "env1", "dest": "a_slot1_p1", "amount": 0.4375},
+    {"src": "env1", "dest": "a_slot2_p1", "amount": -0.25},
+    {"src": "velocity", "dest": "a_slot1_p1", "amount": 0.125},
+    {"src": "modwheel", "dest": "a_slot1_p2", "amount": 0.25},
+    {"src": "modwheel", "dest": "a_slot2_p4", "amount": 0.375},
+    {"src": "imu_tilt_x", "dest": "a_slot1_p1", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "fx_drive_p1", "amount": 0.25}
+  ],
+  "fx": {
+    "drive": {
+      "drive": 0.375,
+      "tone": 0.5,
+      "mix": 0.5
+    }
+  }
+}

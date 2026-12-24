@@ -1,0 +1,84 @@
+{
+  "format": 3,
+  "name": "18 Upright Wood Bass",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000017",
+    "category": "BASS",
+    "tags": ["bass", "upright", "acoustic", "mono", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 1,
+    "mono_mode": "retrigger"
+  },
+  "gain_db": -2.5,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "exciter": "noise",
+        "hardness": 0.5,
+        "decay_ms": 3500,
+        "damp": 0.25,
+        "bright": 0.75,
+        "position": 0.25,
+        "space": 0
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "source": "curve",
+            "bands": 16
+          },
+          "curve": [[0, -24], [0.125, -6], [0.25, 3], [0.4375, 4.5], [0.625, 0], [0.875, -12], [1, -24]]
+        }
+      ],
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [1, 1], [90, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "triangle"
+      },
+      "level": 0.1875,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "points": [[0, 0], [2, 1], [1500, 0, 0.375], [90, 0, 0.5]],
+          "sustain": 2
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 1], [80, 0, 0.5]],
+      "sustain": -1
+    }
+  ],
+  "matrix": [
+    {"src": "env1", "dest": "pitch", "amount": 0.0078125},
+    {"src": "modwheel", "dest": "a_mode4", "amount": -0.25},
+    {"src": "imu_tilt_x", "dest": "a_slot1_p3", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "fx_reverb_p3", "amount": 0.25}
+  ],
+  "fx": {
+    "reverb": {
+      "size": 0.25,
+      "mix": 0.125
+    }
+  }
+}

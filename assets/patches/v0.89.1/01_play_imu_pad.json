@@ -1,0 +1,14 @@
+{
+  "format": 3,
+  "name": "PLAY IMU test",
+  "voice": {"voices": 6},
+  "channels": [
+    {"mode": "fm", "params": {"algorithm": 4, "op2_level": 0.6}},
+    {"enabled": true, "mode": "tape", "params": {"age": 0.4}},
+    {"enabled": true, "mode": "va", "params": {"main_wave": 1}}
+  ],
+  "matrix": [
+    {"src": "imu_tilt_x", "dest": "a_mode1", "amount": 0.5},
+    {"src": "imu_tilt_y", "dest": "b_mode4", "amount": 0.5}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format": 2,
+  "name": "VECTOR extreme",
+  "voice": {"voices": 4, "mono_mode": "legato"},
+  "gain_db": -12,
+  "channels": [
+    {
+      "mode": "vector",
+      "params": {"a_wave": "saw", "a_shape": 0.1, "b_wave": "noise_white", "b_level": 0.7, "c_wave": "pulse", "c_shape": 0.12, "c_tune": -12,
+                 "d_wave": "sine", "d_shape": 0.05, "d_tune": 19, "spread": 60,
+                 "path": 1, "path_points": 4, "path_loop": 1, "path_sync": 1, "path_rate": 1.0,
+                 "p1_x": -1, "p1_y": 1, "p1_beats": 0.25,
+                 "p2_x": 1, "p2_y": -1, "p2_beats": 0.25,
+                 "p3_x": -1, "p3_y": -1, "p3_beats": 0.5,
+                 "p4_x": 1, "p4_y": 1, "p4_beats": 0.25},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.3, "env": {"template": "adsr", "a": 2, "d": 300, "s": 0.9, "r": 200}}
+    }
+  ],
+  "lfos": [{"wave": "triangle", "rate_hz": 0.1, "poly": false, "key_restart": false}],
+  "matrix": [{"src": "lfo1", "dest": "a_mode3", "amount": 1.0}],
+  "fx": {"drive": {"drive": 0.7, "tone": 0.6, "mix": 0.8}, "delay": {"sync": 1, "beats": 0.75, "feedback": 0.3, "mix": 0.15}}
+}

@@ -1,0 +1,59 @@
+{
+  "format": 2,
+  "name": "04 Tape Strings",
+  "channels": [
+    {
+      "mode": "tape",
+      "params": {
+        "group": 0,
+        "tape_length": 8,
+        "key_var": 0.35,
+        "wow": 0.35,
+        "flutter": 0.3,
+        "tone": 0.55,
+        "saturation": 0.35,
+        "hiss": 0.12,
+        "age": 0.15,
+        "motor": 0.6,
+        "attack_ms": 25,
+        "onset_ms": 8,
+        "release_mode": "stop"
+      },
+      "amp": {
+        "vel_sens": 0.2,
+        "env": {
+          "template": "adsr",
+          "a": 1,
+          "d": 100,
+          "s": 1.0,
+          "r": 60
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source": "../../tapes/strings_c3.wav",
+      "root": 48,
+      "low": 0,
+      "high": 53
+    },
+    {
+      "source": "../../tapes/strings_c4.wav",
+      "root": 60,
+      "low": 54,
+      "high": 65
+    },
+    {
+      "source": "../../tapes/strings_c5.wav",
+      "root": 72,
+      "low": 66,
+      "high": 127
+    }
+  ],
+  "voice": {
+    "voices": 8
+  },
+  "seed": 11,
+  "gain_db": 1
+}

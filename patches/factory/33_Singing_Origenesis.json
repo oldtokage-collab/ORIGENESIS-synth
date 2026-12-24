@@ -1,0 +1,70 @@
+{
+  "format": 3,
+  "name": "33 Singing Origenesis",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000032",
+    "category": "VOICE",
+    "tags": ["voice", "lyrics", "lead", "retro", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 4
+  },
+  "gain_db": 2,
+  "lyrics": {
+    "text": "o ri je ne shi su",
+    "end": "loop"
+  },
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "voice",
+      "params": {
+        "breath": 0.08,
+        "tense": 0.625,
+        "jitter": 0,
+        "vib_rate": 5.5,
+        "vib_depth": 24,
+        "vib_delay": 300
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "bp12",
+            "cutoff": 1500,
+            "reso": 0
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [8, 1, 0.5], [150, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "matrix": [
+    {"src": "modwheel", "dest": "a_mode4", "amount": 0.375},
+    {"src": "modwheel", "dest": "a_slot1_p1", "amount": 0.25},
+    {"src": "imu_tilt_x", "dest": "a_mode2", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "fx_delay_p4", "amount": 0.25}
+  ],
+  "fx": {
+    "delay": {
+      "time_ms": 375,
+      "feedback": 0.3125,
+      "tone": 0.5,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "size": 0.5,
+      "mix": 0.1875
+    }
+  }
+}

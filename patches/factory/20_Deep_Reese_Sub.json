@@ -1,0 +1,90 @@
+{
+  "format": 3,
+  "name": "20 Deep Reese Sub",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000019",
+    "category": "BASS",
+    "tags": ["bass", "reese", "analog", "mono", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 1,
+    "mono_mode": "legato"
+  },
+  "gain_db": -8,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 3,
+        "unison_detune": 25,
+        "drift": 0.125
+      },
+      "level": 0.625,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 1200,
+            "reso": 0.25,
+            "keytrack": 0.5
+          }
+        },
+        {
+          "type": "shaper",
+          "params": {
+            "drive": 0.375
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [5, 1], [150, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "sine"
+      },
+      "level": 0.25,
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [5, 1], [150, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 0.25,
+      "key_restart": false,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {"src": "lfo1", "dest": "a_slot1_p1", "amount": 0.125},
+    {"src": "modwheel", "dest": "a_mode5", "amount": 0.25},
+    {"src": "modwheel", "dest": "a_slot1_p1", "amount": 0.25},
+    {"src": "imu_tilt_x", "dest": "a_slot1_p1", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "fx_drive_p1", "amount": 0.25}
+  ],
+  "fx": {
+    "drive": {
+      "drive": 0.375,
+      "tone": 0.5,
+      "mix": 0.5
+    }
+  }
+}

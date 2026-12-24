@@ -1,0 +1,5 @@
+# A fifth and an octave held: the MOD OSC at 0.17 Hz bends the pitch and the level
+0.05 note C2 100 20.0
+2.0 note G2 100 18.0
+8.0 note C3 90 12.0
+24.0 end

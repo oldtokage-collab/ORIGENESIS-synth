@@ -1,0 +1,42 @@
+# A plain sequence with the GLITCH buffer: Stutter / Reverse / Gate (random
+# type) on a 1/16 grid at 45 %; from beat 8 the GLITCH key is held (Hold%
+# 100) with Length 1/8 and amount 90 (8 pieces).
+unit beats
+tempo 120
+0    glitch on on
+0    glitch prob 45
+0    glitch buffer random
+0    glitch chaos off
+0    glitch length 1/16
+0    glitch amount 40
+0    note C4 100 0.4
+0.5  note Eb4 90 0.4
+1    note G4 100 0.4
+1.5  note Bb4 90 0.4
+2    note C5 100 0.4
+2.5  note G4 90 0.4
+3    note Eb4 100 0.4
+3.5  note D4 90 0.4
+4    note C4 100 0.4
+4.5  note Eb4 90 0.4
+5    note G4 100 0.4
+5.5  note Bb4 90 0.4
+6    note C5 100 0.4
+6.5  note G4 90 0.4
+7    note Eb4 100 0.4
+7.5  note D4 90 0.4
+8    glitch on off
+8    glitchkey on
+8    glitch length 1/8
+8    glitch amount 90
+8    note F4 100 0.4
+8.5  note Ab4 90 0.4
+9    note C5 100 0.4
+9.5  note Eb5 90 0.4
+10   note F5 100 0.4
+10.5 note C5 90 0.4
+11   note Ab4 100 0.4
+11.5 note G4 90 0.4
+12   glitchkey off
+12   note C4,G4,C5 100 2
+15   end

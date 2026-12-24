@@ -1,0 +1,249 @@
+{
+  "format": 3,
+  "name": "55 3-Way Studio Split",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000054",
+    "category": "KEYS",
+    "tags": [
+      "split",
+      "bass",
+      "keys",
+      "lead",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 0,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "triangle"
+      },
+      "level": 0.75,
+      "key_high": 47,
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              400,
+              0.875,
+              0.5
+            ],
+            [
+              150,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 2
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "algorithm": 4,
+        "op2_level": 0.3125,
+        "op2_vel": 0.75,
+        "op2_env": 1,
+        "op3_detune": 3.0,
+        "op3_level": 0.625,
+        "op4_ratio": 3.0,
+        "op4_level": 0.25,
+        "op4_vel": 0.875,
+        "op4_keyscale": 0.5,
+        "op4_env": 2,
+        "feedback": 0.03125
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "shaper",
+          "params": {
+            "drive": 0.25,
+            "bias": 0.125,
+            "mix": 0.5
+          }
+        },
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.6875,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1500,
+              0.4375,
+              0.375
+            ],
+            [
+              8500,
+              0,
+              0.375
+            ],
+            [
+              400,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 3
+        }
+      },
+      "key_low": 48,
+      "key_high": 70,
+      "key_fade_hi": 4
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw"
+      },
+      "level": 0.625,
+      "key_low": 67,
+      "key_fade_lo": 4,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 2500,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              60,
+              1,
+              0.375
+            ],
+            [
+              600,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4800,
+          0,
+          0.375
+        ]
+      ],
+      "sustain": -1
+    },
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          900,
+          0,
+          0.5
+        ]
+      ],
+      "sustain": -1
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 5.5,
+      "fade_ms": 500
+    }
+  ],
+  "matrix": [
+    {
+      "src": "velocity",
+      "dest": "b_slot1_p1",
+      "amount": 0.375
+    },
+    {
+      "src": "lfo1",
+      "dest": "c_pitch",
+      "amount": 0.00390625
+    },
+    {
+      "src": "lfo1",
+      "dest": "c_pitch",
+      "via": "modwheel",
+      "amount": 0.0078125
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "b_slot1_p1",
+      "amount": 0.375
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "c_slot1_p1",
+      "amount": 0.25
+    }
+  ],
+  "fx": {
+    "reverb": {
+      "size": 0.5,
+      "mix": 0.1875
+    }
+  }
+}

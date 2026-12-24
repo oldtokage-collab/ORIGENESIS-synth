@@ -1,0 +1,19 @@
+# GLITCH with TYPE TAPE STOP (v0.98.5): always on, PROB 30 %, RATE 1/8,
+# LENGTH 1/8 (half a beat: 250 ms at 120 BPM), Chaos off; the
+# ARP line (UP 1/16, 2 octaves). Each event stops the tape over its length and
+# comes back at once.
+unit seconds
+tempo 120
+0    arp on on
+0    arp octave 2
+0    arp rate 1/16
+0    arp gate 50
+0    glitch buffer tapestop
+0    glitch chaos off
+0    glitch rate 1/8
+0    glitch length 1/8
+0    glitch prob 30
+0    glitch on on
+0    on C3,G3,A#3 100
+10   off C3,G3,A#3
+11   end

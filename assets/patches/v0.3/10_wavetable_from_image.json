@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "name": "10 Wavetable From Image",
+  "channels": [
+    {
+      "mode": "wavetable",
+      "params": {
+        "table": 1,
+        "position": 0.0
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 7000,
+            "reso": 0.1
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.2,
+        "env": {
+          "template": "adsr",
+          "a": 30,
+          "d": 500,
+          "s": 0.85,
+          "r": 900
+        }
+      }
+    },
+    {
+      "mode": "wavetable",
+      "params": {
+        "table": 1,
+        "position": 0.5
+      },
+      "level": 0.5,
+      "transpose": -12,
+      "fine": 5,
+      "amp": {
+        "vel_sens": 0.2,
+        "env": {
+          "template": "adsr",
+          "a": 30,
+          "d": 500,
+          "s": 0.85,
+          "r": 900
+        }
+      }
+    }
+  ],
+  "tables": [
+    {
+      "source": "../../images/landscape.png",
+      "rows": 64,
+      "dc_remove": true,
+      "normalize": "row"
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "triangle",
+      "rate_hz": 0.15,
+      "poly": false,
+      "key_restart": true,
+      "phase": 0.75
+    },
+    {
+      "wave": "sine",
+      "rate_hz": 0.11,
+      "poly": false,
+      "key_restart": true,
+      "phase": 0.25
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_mode1",
+      "amount": 1.0
+    },
+    {
+      "src": "lfo2",
+      "dest": "b_mode1",
+      "amount": 0.5
+    }
+  ],
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": -1
+}

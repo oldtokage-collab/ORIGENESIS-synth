@@ -1,0 +1,219 @@
+{
+  "format": 3,
+  "name": "49 Living Formant Cave",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000048",
+    "category": "TEXTURE",
+    "tags": [
+      "evolving",
+      "texture",
+      "dark",
+      "vocal",
+      "layer"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": 7,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "wavetable",
+      "params": {
+        "table": 1,
+        "position": 0.0625
+      },
+      "level": 0.5,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 800
+          }
+        }
+      ],
+      "amp": {
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              2500,
+              0.875,
+              -0.25
+            ],
+            [
+              8000,
+              0.5
+            ],
+            [
+              6000,
+              0
+            ]
+          ],
+          "sustain": 2
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 3
+      },
+      "level": 1.0,
+      "slots": [
+        {
+          "type": "formant",
+          "params": {
+            "vowel": 0.25
+          }
+        }
+      ],
+      "amp": {
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              3000,
+              0
+            ],
+            [
+              3000,
+              0.75
+            ],
+            [
+              5000,
+              0.375
+            ],
+            [
+              5000,
+              0.75
+            ],
+            [
+              7000,
+              0
+            ]
+          ],
+          "loop_mode": "held",
+          "loop_start": 2,
+          "loop_end": 4
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "plate",
+        "exciter": "bow",
+        "bow_pressure": 0.5,
+        "damp": 0.5,
+        "bright": 0.25,
+        "modes": "8",
+        "exc_level": 0.5
+      },
+      "level": 0.375,
+      "transpose": -12,
+      "slots": [
+        {
+          "type": "comb",
+          "params": {
+            "freq": 130.81
+          }
+        }
+      ],
+      "amp": {
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              6000,
+              0.6875
+            ],
+            [
+              7000,
+              0.125
+            ],
+            [
+              6000,
+              0.6875
+            ],
+            [
+              9000,
+              0
+            ]
+          ],
+          "loop_mode": "held",
+          "loop_start": 1,
+          "loop_end": 3
+        }
+      }
+    }
+  ],
+  "tables": [
+    {
+      "source": "builtin:formant"
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_mode1",
+      "amount": 0.375
+    },
+    {
+      "src": "lfo2",
+      "dest": "b_slot1_p1",
+      "amount": 0.75
+    },
+    {
+      "src": "lfo1",
+      "dest": "c_slot1_p2",
+      "amount": 0.125
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_slot1_p1",
+      "amount": 0.375
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "b_slot1_p1",
+      "amount": 0.5
+    }
+  ],
+  "fx": {
+    "reverb": {
+      "size": 0.9375,
+      "damping": 0.75,
+      "mix": 0.375
+    }
+  },
+  "lfos": [
+    {
+      "wave": "triangle",
+      "rate_hz": 0.109375,
+      "poly": true
+    },
+    {
+      "wave": "triangle",
+      "rate_hz": 0.078125,
+      "poly": true
+    }
+  ]
+}

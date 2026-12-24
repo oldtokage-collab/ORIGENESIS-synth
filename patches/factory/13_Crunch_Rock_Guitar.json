@@ -1,0 +1,115 @@
+{
+  "format": 3,
+  "name": "13 Crunch Rock Guitar",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000012",
+    "category": "PLUCK",
+    "tags": ["guitar", "rock", "drive", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -18,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "exciter": "noise",
+        "hardness": 0.75,
+        "decay_ms": 8000,
+        "damp": 0.25,
+        "bright": 0.75,
+        "position": 0.125,
+        "space": 0
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "source": "curve"
+          },
+          "curve": [[0, -24], [0.25, -12], [0.375, 0], [0.5625, 6], [0.75, 0], [1, -12]]
+        },
+        {
+          "type": "shaper",
+          "params": {
+            "drive": 0.25
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [1, 1], [90, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "sine"
+      },
+      "level": 0.0625,
+      "transpose": 12,
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [1200, 1, 0.5], [120, 0]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 1], [60, 0, 0.5]],
+      "sustain": -1
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 5.5
+    }
+  ],
+  "matrix": [
+    {"src": "modwheel", "dest": "b_level", "amount": 0.4375},
+    {"src": "random", "dest": "a_fine", "amount": 0.0625},
+    {"src": "env1", "dest": "a_pitch", "amount": 0.005859375},
+    {"src": "lfo1", "dest": "pitch", "via": "modwheel", "amount": 0.015625},
+    {"src": "velocity", "dest": "a_slot2_p1", "amount": 0.125},
+    {"src": "imu_tilt_x", "dest": "a_slot1_p3", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "fx_drive_p1", "amount": 0.25}
+  ],
+  "fx": {
+    "drive": {
+      "drive": 1.0,
+      "tone": 0.25,
+      "mix": 1.0
+    },
+    "tape": {
+      "wow": 0,
+      "flutter": 0,
+      "tone": 0.25,
+      "saturation": 0,
+      "hiss": 0,
+      "age": 0,
+      "mix": 1.0
+    },
+    "delay": {
+      "feedback": 0.25,
+      "mix": 0.125
+    },
+    "reverb": {
+      "size": 0.25,
+      "mix": 0.125
+    }
+  }
+}

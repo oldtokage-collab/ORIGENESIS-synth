@@ -1,0 +1,242 @@
+{
+  "format": 3,
+  "name": "50 Curve Rhythm Pulse",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000049",
+    "category": "TEXTURE",
+    "tags": [
+      "evolving",
+      "texture",
+      "rhythmic",
+      "tempo",
+      "layer"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": -4.25,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 3
+      },
+      "level": 1.0,
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "source": "curve",
+            "bands": 16
+          },
+          "curve": [
+            [
+              0,
+              -24
+            ],
+            [
+              0.4375,
+              -12
+            ],
+            [
+              0.5,
+              9
+            ],
+            [
+              1,
+              -24
+            ]
+          ]
+        }
+      ],
+      "amp": {
+        "env": {
+          "unit": "beats",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.03125,
+              1
+            ],
+            [
+              0.5,
+              0.125
+            ],
+            [
+              0.21875,
+              0
+            ]
+          ],
+          "loop_mode": "held",
+          "loop_start": 0,
+          "loop_end": 3
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "wavetable",
+      "params": {
+        "table": 1,
+        "position": 0.5
+      },
+      "level": 0,
+      "transpose": 12,
+      "amp": {
+        "env": {
+          "unit": "beats",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0625,
+              0.75
+            ],
+            [
+              0.6875,
+              0.25
+            ],
+            [
+              0.25,
+              0
+            ]
+          ],
+          "loop_mode": "held",
+          "loop_start": 0,
+          "loop_end": 3
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "additive",
+      "params": {
+        "partials": 16,
+        "shape_a": "triangle",
+        "shape_b": "saw"
+      },
+      "level": 0.3125,
+      "transpose": -12,
+      "amp": {
+        "env": {
+          "unit": "beats",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.125,
+              0.875
+            ],
+            [
+              1,
+              0.375
+            ],
+            [
+              0.125,
+              0
+            ],
+            [
+              3,
+              0.5
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "loop_mode": "held",
+          "loop_start": 0,
+          "loop_end": 3
+        }
+      }
+    }
+  ],
+  "tables": [
+    {
+      "source": "builtin:basic"
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          20000,
+          1
+        ],
+        [
+          6000,
+          0
+        ]
+      ],
+      "sustain": 1
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "sample_hold",
+      "sync": true,
+      "sync_beats": 1,
+      "poly": false,
+      "key_restart": false
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_slot1_p3",
+      "amount": 0.375
+    },
+    {
+      "src": "env1",
+      "dest": "a_slot1_p3",
+      "amount": 0.5
+    },
+    {
+      "src": "env1",
+      "dest": "b_level",
+      "amount": 0.625
+    },
+    {
+      "src": "env1",
+      "dest": "c_mode1",
+      "amount": 1.0
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_slot1_p4",
+      "amount": 0.5
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "a_slot1_p3",
+      "amount": 0.5
+    }
+  ],
+  "fx": {
+    "delay": {
+      "sync": true,
+      "beats": 0.75,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "mix": 0.25
+    }
+  }
+}

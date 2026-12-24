@@ -1,0 +1,17 @@
+# GLITCH Chaos on FM: Ratio (operator ratios jump), then Timbre (+ feedback),
+# then Wild (+ algorithm). Each event lasts 1/16 and returns at once.
+unit beats
+tempo 120
+0    arp on on
+0    arp rate 1/8
+0    arp octave 2
+0    glitch on on
+0    glitch prob 50
+0    glitch buffer off
+0    glitch chaos ratio
+0    glitch amount 70
+0    on C2,G2 100
+5    glitch chaos timbre
+10   glitch chaos wild
+15   alloff
+15.5 end

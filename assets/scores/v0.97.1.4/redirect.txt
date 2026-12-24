@@ -1,0 +1,5 @@
+# 01 VA Warm Pad -> Morph VA Bright (4 s); at half way another pad: -> Morph VA Dark (4 s), from the sound as it is
+0    on 48,55,60,64 90
+2    patch ../../patches/v0.97.1.4/va_bright.json 4000
+4    patch ../../patches/v0.97.1.4/va_dark.json 4000
+11   off 48,55,60,64

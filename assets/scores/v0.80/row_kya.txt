@@ -1,0 +1,14 @@
+# Row: kya kyu kyo sha shu sho cha chu cho nya ryo (one syllable per note, C3, 0.6 s each)
+lyrics kya kyu kyo sha shu sho cha chu cho nya ryo
+0.05 note C3 100 0.6
+0.8 note C3 100 0.6
+1.55 note C3 100 0.6
+2.3 note C3 100 0.6
+3.05 note C3 100 0.6
+3.8 note C3 100 0.6
+4.55 note C3 100 0.6
+5.3 note C3 100 0.6
+6.05 note C3 100 0.6
+6.8 note C3 100 0.6
+7.55 note C3 100 0.6
+8.7 end

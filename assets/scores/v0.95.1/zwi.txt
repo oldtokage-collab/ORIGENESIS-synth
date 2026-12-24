@@ -1,0 +1,7 @@
+# zwi (zu-i), alternating with ji
+lyrics ji zwi ji zwi
+0.05 note C3 100 0.6
+0.80 note C3 100 0.6
+1.55 note C3 100 0.6
+2.30 note C3 100 0.6
+3.45 end

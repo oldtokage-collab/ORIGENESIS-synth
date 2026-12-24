@@ -1,0 +1,58 @@
+{
+  "format": 2,
+  "name": "06 Granular Voice Cloud",
+  "channels": [
+    {
+      "mode": "granular",
+      "params": {
+        "source": "sample",
+        "sample": 1,
+        "position": 0.25,
+        "jitter": 0.35,
+        "size_ms": 140,
+        "density": 45,
+        "pitch": 0,
+        "pitch_jitter": 0.15,
+        "key_track": 1,
+        "spread": 1.0,
+        "window": "hann",
+        "reverse_prob": 0.0,
+        "freeze": 0
+      },
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 400,
+          "d": 500,
+          "s": 0.9,
+          "r": 1200
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source": "../../samples/voice_phrase.wav",
+      "root": 57
+    }
+  ],
+  "voice": {
+    "voices": 4
+  },
+  "gain_db": 12,
+  "lfos": [
+    {
+      "wave": "smooth_random",
+      "rate_hz": 0.4,
+      "poly": true
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_mode1",
+      "amount": 0.15
+    }
+  ]
+}

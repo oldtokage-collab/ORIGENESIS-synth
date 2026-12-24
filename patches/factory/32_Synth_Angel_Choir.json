@@ -1,0 +1,145 @@
+{
+  "format": 3,
+  "name": "32 Synth Angel Choir",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000031",
+    "category": "VOICE",
+    "tags": [
+      "choir",
+      "pad",
+      "ambient",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -4,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "voice",
+      "params": {
+        "vowel": 2,
+        "breath": 0.25,
+        "tense": 0.3,
+        "jitter": 0.2,
+        "vib_rate": 5.25,
+        "vib_depth": 16,
+        "vib_delay": 400
+      },
+      "level": 0.5,
+      "fine": -8,
+      "pan": -0.375,
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              300,
+              1,
+              0.375
+            ],
+            [
+              1200,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "config": "double",
+        "mod_detune": 10
+      },
+      "level": 0.5,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 2000,
+            "keytrack": 0.5
+          }
+        },
+        {
+          "type": "formant",
+          "params": {
+            "vowel": 0,
+            "mix": 0.75
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              1,
+              0.375
+            ],
+            [
+              1200,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      },
+      "pan": 0.375,
+      "fine": 8
+    }
+  ],
+  "matrix": [
+    {
+      "src": "modwheel",
+      "dest": "a_mode1",
+      "amount": 0.5
+    },
+    {
+      "src": "modwheel",
+      "dest": "b_slot1_p1",
+      "amount": 0.25
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "b_slot2_p1",
+      "amount": 0.25
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "a_mode3",
+      "amount": 0.25
+    }
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 0.375,
+      "depth": 0.5,
+      "mix": 0.3125
+    },
+    "reverb": {
+      "size": 0.875,
+      "mix": 0.3125
+    }
+  }
+}

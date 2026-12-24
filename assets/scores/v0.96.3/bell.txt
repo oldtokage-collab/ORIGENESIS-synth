@@ -1,0 +1,24 @@
+# A bell struck every 1.5 s for 32 s while POSITION and HARDNESS move (one slow triangle, 0 -> 1 -> 0)
+unit seconds
+0.10 note A3 100 0.4
+1.60 note E4 100 0.4
+3.10 note A3 100 0.4
+4.60 note C4 100 0.4
+6.10 note A3 100 0.4
+7.60 note E4 100 0.4
+9.10 note A3 100 0.4
+10.60 note G3 100 0.4
+12.10 note A3 100 0.4
+13.60 note E4 100 0.4
+15.10 note A3 100 0.4
+16.60 note C4 100 0.4
+18.10 note A3 100 0.4
+19.60 note E4 100 0.4
+21.10 note A3 100 0.4
+22.60 note G3 100 0.4
+24.10 note A3 100 0.4
+25.60 note E4 100 0.4
+27.10 note A3 100 0.4
+28.60 note C4 100 0.4
+30.10 note A3 100 0.4
+38 end

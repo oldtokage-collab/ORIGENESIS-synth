@@ -1,0 +1,110 @@
+{
+  "format": 3,
+  "name": "36 Formant Talk Lead",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000035",
+    "category": "VOICE",
+    "tags": ["lead", "talkbox", "mono", "drive", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 1,
+    "mono_mode": "legato"
+  },
+  "gain_db": 0,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "config": "double",
+        "mod_wave": "saw",
+        "sync": true,
+        "mod_ratio": 1.5,
+        "mod_level": 0.75
+      },
+      "level": 0.625,
+      "slots": [
+        {
+          "type": "formant",
+          "params": {
+            "vowel": 0.75,
+            "reso": 0.625,
+            "mix": 1.0
+          }
+        },
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 5000
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [[0, 0], [5, 1, 0.5], [200, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "west",
+      "params": {
+        "fold": 0.375,
+        "stages": 2,
+        "lpg_mode": "vca",
+        "open": 1.0
+      },
+      "level": 0.25,
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [[0, 0], [5, 1, 0.5], [200, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 0], [120, 1, 0.5], [400, 0.375, 0.5], [200, 0, 0.5]],
+      "sustain": 2
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 5.5,
+      "fade_ms": 500
+    }
+  ],
+  "matrix": [
+    {"src": "env1", "dest": "a_slot1_p1", "amount": -0.625},
+    {"src": "lfo1", "dest": "pitch", "amount": 0.00390625},
+    {"src": "modwheel", "dest": "a_mode3", "amount": 0.25},
+    {"src": "modwheel", "dest": "b_mode1", "amount": 0.25},
+    {"src": "imu_tilt_x", "dest": "a_slot1_p1", "amount": 0.5},
+    {"src": "imu_tilt_y", "dest": "a_slot1_p2", "amount": 0.25}
+  ],
+  "fx": {
+    "drive": {
+      "drive": 0.375,
+      "tone": 0.5,
+      "mix": 0.5
+    },
+    "delay": {
+      "time_ms": 375,
+      "feedback": 0.3125,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "size": 0.5,
+      "mix": 0.125
+    }
+  }
+}

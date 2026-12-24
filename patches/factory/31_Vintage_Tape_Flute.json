@@ -1,0 +1,120 @@
+{
+  "format": 3,
+  "name": "31 Vintage Tape Flute",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000030",
+    "category": "WIND",
+    "tags": [
+      "flute",
+      "tape",
+      "vintage",
+      "lofi",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "channels": [
+    {
+      "mode": "tape",
+      "params": {
+        "group": 0,
+        "tape_length": 8,
+        "key_var": 0.4,
+        "wow": 0.3,
+        "flutter": 0.25,
+        "tone": 0.35,
+        "saturation": 0.25,
+        "hiss": 0.22,
+        "age": 0.4,
+        "motor": 0.6,
+        "attack_ms": 30,
+        "onset_ms": 10,
+        "release_mode": "stop",
+        "rewind": 16
+      },
+      "amp": {
+        "vel_sens": 0.15,
+        "env": {
+          "template": "adsr",
+          "a": 1,
+          "d": 100,
+          "s": 1.0,
+          "r": 90
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source": "Tapes/flute_043.wav",
+      "root": 43,
+      "low": 0,
+      "high": 46
+    },
+    {
+      "source": "Tapes/flute_049.wav",
+      "root": 49,
+      "low": 47,
+      "high": 52
+    },
+    {
+      "source": "Tapes/flute_055.wav",
+      "root": 55,
+      "low": 53,
+      "high": 58
+    },
+    {
+      "source": "Tapes/flute_061.wav",
+      "root": 61,
+      "low": 59,
+      "high": 64
+    },
+    {
+      "source": "Tapes/flute_067.wav",
+      "root": 67,
+      "low": 65,
+      "high": 70
+    },
+    {
+      "source": "Tapes/flute_073.wav",
+      "root": 73,
+      "low": 71,
+      "high": 127
+    }
+  ],
+  "voice": {
+    "voices": 10
+  },
+  "seed": 9,
+  "gain_db": -7,
+  "fx": {
+    "reverb": {
+      "size": 0.6,
+      "mix": 0.22
+    }
+  },
+  "matrix": [
+    {
+      "src": "modwheel",
+      "dest": "a_mode3",
+      "amount": 0.25
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_mode1",
+      "amount": 0.25
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "a_mode4",
+      "amount": 0.375
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "a_mode2",
+      "amount": 0.25
+    }
+  ]
+}

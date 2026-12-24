@@ -1,0 +1,11 @@
+# Scripts that run on Linux (WSL, the device) keep LF line endings on every checkout.
+scripts/zero/*.sh text eol=lf
+scripts/zero/origenesis-usb-midi text eol=lf
+scripts/zero/origenesis-usb-midi.service text eol=lf
+scripts/zero/*.py text eol=lf
+scripts/zero/origenesis-governor text eol=lf
+scripts/zero/origenesis-perf.service text eol=lf
+tests/*.sh text eol=lf
+scripts/zero/og_camera_vc4.yaml text eol=lf
+scripts/store/* text eol=lf
+scripts/store/licenses/* text eol=lf

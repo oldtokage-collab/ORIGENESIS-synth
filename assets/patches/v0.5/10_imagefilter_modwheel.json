@@ -1,0 +1,74 @@
+{
+  "format": 2,
+  "name": "10 Image Filter Mod Wheel",
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 5,
+        "unison_detune": 25,
+        "unison_spread": 0.8
+      },
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "image": 1,
+            "bands": 48,
+            "low_hz": 80,
+            "high_hz": 10000,
+            "time_mode": "free",
+            "beats": 4,
+            "q": 0.6,
+            "gamma": 1.0,
+            "mix": 0.0,
+            "stereo": "rgb",
+            "duration": 16
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 20,
+          "d": 300,
+          "s": 1.0,
+          "r": 800
+        }
+      }
+    }
+  ],
+  "images": [
+    "../../images/filter_bars.png"
+  ],
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": -1,
+  "lfos": [
+    {
+      "wave": "sine",
+      "rate_hz": 0.25,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {
+      "src": "modwheel",
+      "dest": "a_slot1_p1",
+      "amount": 1.0
+    },
+    {
+      "src": "lfo1",
+      "dest": "a_slot1_p3",
+      "amount": 0.15
+    },
+    {
+      "src": "velocity",
+      "dest": "a_slot1_p2",
+      "amount": 1.0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# A riff (120 BPM) on a noise-struck plate with Drive, GLITCH: buffer stutter and Chaos wild
+unit beats
+tempo 120
+0    glitch on on
+0    glitch prob 45
+0    glitch buffer stutter
+0    glitch chaos wild
+0    glitch amount 80
+0.1  note C2 120 0.9
+1.0  note C2 100 0.4
+1.5  note D#2 115 0.4
+2.0  note G2 100 0.9
+3.0  note F2 115 0.4
+3.5  note A#1 100 0.4
+4.0  note C2 120 0.9
+5.0  note C3 100 0.4
+5.5  note D#2 115 0.4
+6.0  note G1 110 0.9
+7.0  note F2 115 0.4
+7.5  note A#2 100 0.4
+8.0  note C2 120 0.9
+9.0  note C2 100 0.4
+9.5  note D#3 115 0.4
+10.0 note G2 100 0.9
+11.0 note F2 115 0.4
+11.5 note A#1 100 0.4
+12.0 note C2 120 3.5
+18   end

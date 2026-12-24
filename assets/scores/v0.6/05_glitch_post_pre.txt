@@ -1,0 +1,30 @@
+# The same phrase twice with the same GLITCH settings (stutter / reverse at
+# 60 %, delay and reverb on). First half: GLITCH post (after Reverb): the
+# repeats cut the echoes and the reverb (dry pieces). Second half (beat 8):
+# GLITCH pre (before Delay): the pieces are echoed and reverberated.
+unit beats
+tempo 120
+0 glitch on on
+0 glitch prob 60
+0 glitch buffer random
+0 glitch chaos off
+0 glitch amount 50
+0 glitch position post
+0.0 note C4 100 0.3
+0.5 note Eb4 100 0.3
+1.0 note G4 100 0.3
+1.5 note Bb4 100 0.3
+2.0 note C5 100 0.3
+2.5 note G4 100 0.3
+3.0 note Eb4 100 0.3
+3.5 note D4 100 0.3
+7.9 glitch position pre
+8.0 note C4 100 0.3
+8.5 note Eb4 100 0.3
+9.0 note G4 100 0.3
+9.5 note Bb4 100 0.3
+10.0 note C5 100 0.3
+10.5 note G4 100 0.3
+11.0 note Eb4 100 0.3
+11.5 note D4 100 0.3
+16 end

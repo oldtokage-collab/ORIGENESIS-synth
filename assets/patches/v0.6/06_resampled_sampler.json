@@ -1,0 +1,34 @@
+{
+  "format": 2,
+  "name": "06 Resampled Stretch",
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": 0,
+  "channels": [
+    {
+      "mode": "sampler",
+      "params": {
+        "play_mode": "oneshot"
+      },
+      "amp": {
+        "vel_sens": 0.2,
+        "env": {
+          "template": "adsr",
+          "a": 5,
+          "d": 500,
+          "s": 1.0,
+          "r": 600
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source": "resampled_stretch.wav",
+      "root": 60,
+      "low": 0,
+      "high": 127
+    }
+  ]
+}

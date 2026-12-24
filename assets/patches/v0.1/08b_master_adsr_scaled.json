@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "name": "08b Master ADSR scaled",
+  "voice": {
+    "voices": 4
+  },
+  "channels": [
+    {
+      "mode": "va",
+      "level": 0.8,
+      "amp": {
+        "vel_sens": 0.3,
+        "env": {
+          "sustain": 4,
+          "points": [
+            {
+              "t": 0,
+              "v": 0
+            },
+            {
+              "t": 40,
+              "v": 1.0,
+              "slope": 0.2,
+              "group": "a"
+            },
+            {
+              "t": 150,
+              "v": 0.5,
+              "slope": 0.6,
+              "group": "d"
+            },
+            {
+              "t": 300,
+              "v": 0.8,
+              "slope": -0.3,
+              "group": "d"
+            },
+            {
+              "t": 400,
+              "v": 0.6,
+              "slope": 0.4,
+              "group": "s"
+            },
+            {
+              "t": 300,
+              "v": 0.2,
+              "slope": 0.5,
+              "group": "r"
+            },
+            {
+              "t": 300,
+              "v": 0.0,
+              "slope": 0.5,
+              "group": "r"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "master_adsr": {
+    "a": 6.0,
+    "d": 2.0,
+    "s": 0.5,
+    "r": 3.0
+  }
+}

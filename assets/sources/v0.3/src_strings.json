@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "name": "src strings",
+  "gain_db": 3,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 5,
+        "unison_detune": 18,
+        "unison_spread": 0.0,
+        "drift": 0.4
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 2600,
+            "reso": 0.15,
+            "keytrack": 0.3
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 250,
+          "d": 1000,
+          "s": 0.85,
+          "r": 400
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "sine",
+      "rate_hz": 5.0,
+      "poly": true,
+      "fade_ms": 900
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "pitch",
+      "amount": 0.004
+    }
+  ]
+}

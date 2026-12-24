@@ -1,0 +1,14 @@
+# Robot voice with Drive, delay and GLITCH (buffer and Chaos: vowel / shift jump).
+unit beats
+tempo 120
+0  glitch on on
+0  glitch prob 55
+0  glitch buffer random
+0  glitch chaos wild
+0  glitch amount 80
+0  glitch rate 1/16
+0  note C2 110 3
+4  note G2 110 3
+8  note C3 110 3
+12 note A#2 110 3.5
+17 end

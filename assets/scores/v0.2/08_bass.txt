@@ -1,0 +1,16 @@
+# Mono bass; overlapping notes glide (portamento is a performance setting).
+0.0 porta legato 80
+0.00 on  A1 110
+0.40 off A1
+0.50 on  A1 90
+0.75 on  C2 110
+0.80 off A1
+1.00 on  E2 110
+1.05 off C2
+1.25 off E2
+1.50 note G1 120 0.25
+1.75 note A1 100 0.6
+2.5 cc 1 127
+2.5 note A1 127 0.3
+3.0 note C2 127 0.3
+3.5 note A1 127 0.6

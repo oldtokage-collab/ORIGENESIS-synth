@@ -1,0 +1,39 @@
+{
+  "format": 3,
+  "name": "Develop base (Image Synth, landscape)",
+  "channels": [
+    {
+      "mode": "imagesynth",
+      "params": {
+        "image": 1,
+        "rows": "128",
+        "mapping": "continuous",
+        "low_hz": 80,
+        "high_hz": 6000,
+        "base_key": 60,
+        "duration": 2.5,
+        "loop": 0,
+        "gamma": 2.0,
+        "threshold": 0.02,
+        "stereo": "rgb"
+      },
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 20,
+          "d": 100,
+          "s": 1.0,
+          "r": 150
+        }
+      }
+    }
+  ],
+  "images": [
+    "Images/landscape.png"
+  ],
+  "voice": {
+    "voices": 1
+  },
+  "gain_db": 6
+}

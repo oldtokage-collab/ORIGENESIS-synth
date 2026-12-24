@@ -1,0 +1,20 @@
+# Overlapping notes glide (legato), detached notes do not.
+0.00 on  E4 100
+0.40 on  G4 100
+0.45 off E4
+0.80 on  A4 100
+0.85 off G4
+1.20 off A4
+1.40 note C5 100 0.3
+1.80 note A4 100 0.3
+2.20 on  G4 90
+2.60 on  E4 90
+2.65 off G4
+3.00 on  D4 90
+3.05 off E4
+3.40 on  C4 80
+3.45 off D4
+3.40 bend 0
+3.80 bend 0.5
+4.20 bend 0
+4.80 off C4

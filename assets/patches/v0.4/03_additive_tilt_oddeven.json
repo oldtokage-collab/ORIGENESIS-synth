@@ -1,0 +1,66 @@
+{
+  "format": 2,
+  "name": "03 Additive Tilt OddEven",
+  "channels": [
+    {
+      "mode": "additive",
+      "params": {
+        "partials": 40,
+        "shape_a": "saw",
+        "shape_b": "saw",
+        "tilt": -0.2
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 9000,
+            "reso": 0.1
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.2,
+        "env": {
+          "template": "adsr",
+          "a": 60,
+          "d": 400,
+          "s": 0.9,
+          "r": 700
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "triangle",
+      "rate_hz": 0.35,
+      "poly": false,
+      "key_restart": true
+    },
+    {
+      "wave": "sine",
+      "rate_hz": 0.13,
+      "poly": false,
+      "key_restart": true,
+      "phase": 0.25
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_mode3",
+      "amount": 0.9
+    },
+    {
+      "src": "lfo2",
+      "dest": "a_mode2",
+      "amount": 0.5
+    }
+  ],
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": -3
+}

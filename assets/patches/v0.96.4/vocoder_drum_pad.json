@@ -1,0 +1,24 @@
+{
+  "format": 3,
+  "name": "VOCODER drum pad",
+  "voice": {"voices": 12},
+  "gain_db": 3,
+  "channels": [
+    {
+      "mode": "vocoder",
+      "params": {"source": "ch_b", "input_gain": 0, "gate": 0.0, "bands": "16", "range_lo": 80, "range_hi": 8000, "q": 0.7,
+                 "attack_ms": 2, "release_ms": 350, "formant": 0, "tilt": 0.0, "unvoiced": 0.0,
+                 "wave": "saw", "shape": 0.5, "unison": 3, "detune": 22, "noise_mix": 0.05},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 2, "d": 200, "s": 1.0, "r": 700}}
+    },
+    {
+      "mode": "modal",
+      "params": {"material": "drum", "exciter": "mallet", "hardness": 0.6, "decay_ms": 500, "damp": 0.35,
+                 "bright": 0.75, "position": 0.25, "modes": "16", "space": 0.0, "exc_level": 1.0},
+      "level": 0.25, "transpose": -12,
+      "amp": {"vel_sens": 0.3, "env": {"template": "adsr", "a": 1, "d": 300, "s": 1.0, "r": 600}}
+    }
+  ],
+  "fx": {"chorus": {"mix": 0.25}, "reverb": {"size": 0.7, "damping": 0.4, "predelay_ms": 15, "mix": 0.2}}
+}

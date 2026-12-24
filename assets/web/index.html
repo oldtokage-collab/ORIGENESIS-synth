@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ORIGENESIS Web Editor</title>
+  <meta name="og-assets" content="__OG_ASSETS__">
+  <link rel="stylesheet" href="/style.css?v=__OG_ASSETS__">
+</head>
+<body>
+  <!-- The logo (v0.99.36): the author's drawing. The zero is two thin rings (one ring with a gap in the master), so it needs no ground colour. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ogLogo" viewBox="-14 -11 465 70">
+      <g fill="none" stroke="#E8343A" class="logo-zero"><ellipse cx="18" cy="24" rx="18.325" ry="24.825"/><ellipse cx="18" cy="24" rx="14.675" ry="21.175"/></g>
+      <ellipse class="logo-orbit" cx="18" cy="24" rx="31" ry="8" transform="rotate(-58 18 24)" fill="none" stroke="currentColor"/>
+      <circle cx="35" cy="-1" r="2.9" fill="currentColor"/>
+      <g class="logo-word" fill="none" stroke="currentColor" stroke-miterlimit="20" stroke-linecap="square">
+        <path transform="translate(57 0)" d="M0 48V0H30Q36 0 36 6V18Q36 24 30 24H0M20 24L36 48"/>
+        <path transform="translate(111 0)" d="M0 0V48"/>
+        <path transform="translate(129 0)" d="M36 6Q36 0 30 0H6Q0 0 0 6V42Q0 48 6 48H30Q36 48 36 42V26H20"/>
+        <path transform="translate(183 0)" d="M36 0H0V48H36M0 24H24"/>
+        <path transform="translate(235 0)" d="M0 48V-8L36 56V0"/>
+        <path transform="translate(289 0)" d="M36 0H0V48H36M0 24H24"/>
+        <path transform="translate(341 0)" d="M36 0H6Q0 0 0 6V18Q0 24 6 24H30Q36 24 36 30V42Q36 48 30 48H0"/>
+        <path transform="translate(395 0)" d="M0 0V48"/>
+        <path transform="translate(413 0)" d="M36 0H6Q0 0 0 6V18Q0 24 6 24H30Q36 24 36 30V42Q36 48 30 48H0"/>
+      </g>
+    </symbol>
+  </svg>
+  <!-- PIN Login Gate -->
+  <div id="loginView" class="login-view hidden">
+    <div class="login-card">
+      <div class="logo login-logo"><svg viewBox="0 0 465 70" role="img" aria-label="ORIGENESIS"><use href="#ogLogo"/></svg></div>
+      <div id="loginDevice" class="login-sub">Cardputer Zero · Web Editor</div>
+      <div class="login-sep"></div>
+      <p id="loginPrompt" class="login-prompt"></p>
+      <div id="pinBoxes" class="pin-boxes" role="group" aria-label="6-digit PIN">
+        <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" data-i="0">
+        <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-i="1">
+        <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-i="2">
+        <span class="pin-dot">·</span>
+        <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-i="3">
+        <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-i="4">
+        <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-i="5">
+      </div>
+      <div id="loginError" class="login-error hidden"></div>
+      <button id="loginBtn" class="btn pri login-btn" type="button"></button>
+      <div class="login-foot">
+        <span id="loginHint"></span>
+        <div class="login-foot-sels">
+          <select id="loginThemeSel" class="lang-sel theme-sel" aria-label="Colour theme">
+            <option value="auto">As device</option>
+            <option value="glow">GLOW</option>
+            <option value="offwhite">OFF-WHITE</option>
+            <option value="cud">CUD</option>
+            <option value="high_contrast">HI-CONT</option>
+          </select>
+          <select id="loginLangSel" class="lang-sel" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh-Hans">简体中文</option>
+            <option value="zh-Hant">繁體中文</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="appShell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo top-logo"><svg viewBox="0 0 465 70" role="img" aria-label="ORIGENESIS"><use href="#ogLogo"/></svg></span>
+        <span class="conn-badge">
+          <span id="deviceName" class="dev-name">Cardputer Zero</span>
+          <span class="conn-sep">·</span>
+          <span id="connStatus" class="conn-dot ok">● Connected</span>
+        </span>
+      </div>
+
+      <div class="patch-ctrl">
+        <button id="prevPatchBtn" class="icon-btn" type="button" title="Previous Patch">◀</button>
+        <button id="curPatchBtn" class="cur-patch-name cur-patch-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <span id="curPatchText">INIT</span><span id="curPatchStar" class="star-mark hidden">*</span><span class="patch-chev">▾</span>
+        </button>
+        <button id="nextPatchBtn" class="icon-btn" type="button" title="Next Patch">▶</button>
+        <button id="missingBtn" class="missing-chip hidden" type="button"></button>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="saveTopBtn" class="btn pri btn-sm" type="button">SAVE</button>
+        <button id="newTopBtn" class="btn btn-sm" type="button">+ NEW</button>
+        <button id="randTopBtn" class="btn btn-sm" type="button" title="Random Patch">RAND</button>
+        <button id="undoRandTopBtn" class="icon-btn" type="button" title="Previous Random" disabled>↶</button>
+      </div>
+
+      <div class="topbar-meters">
+        <div class="tempo-wrap">
+          <button id="statTempo" class="tempo-btn" type="button" title="Click to edit BPM or TAP tempo">♩120.0</button>
+          <div id="tempoPopover" class="tempo-popover hidden" role="dialog" aria-label="Tempo">
+            <div class="tempo-pop-row">
+              <button id="tempoMinusBtn" class="btn btn-sm" type="button">−1</button>
+              <input id="tempoInput" class="tempo-num-in" type="number" min="40" max="300" step="0.5" value="120.0" />
+              <button id="tempoPlusBtn" class="btn btn-sm" type="button">+1</button>
+            </div>
+            <div class="tempo-pop-row">
+              <button id="tempoTapBtn" class="btn btn-sm tempo-tap-btn" type="button">TAP</button>
+              <button id="tempoApplyBtn" class="btn pri btn-sm" type="button">OK</button>
+            </div>
+          </div>
+        </div>
+        <span id="statVoices">VOICE 0/16</span>
+        <span id="statCpu">CPU --%</span>
+        <div class="meter-track" aria-label="Output level">
+          <div id="meterFill" class="meter-fill"></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <select id="themeSel" class="lang-sel theme-sel" aria-label="Colour theme">
+          <option value="auto">As device</option>
+          <option value="glow">GLOW</option>
+          <option value="offwhite">OFF-WHITE</option>
+          <option value="cud">CUD</option>
+          <option value="high_contrast">HI-CONT</option>
+        </select>
+        <select id="langSel" class="lang-sel" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="zh-Hant">繁體中文</option>
+        </select>
+        <button id="logoutBtn" class="btn btn-sm btn-ghost" type="button" title="Sign out">⎋</button>
+      </div>
+    </header>
+
+    <!-- Phone secondary patch strip -->
+    <div class="phone-strip">
+      <button id="phonePrevBtn" class="icon-btn" type="button">◀</button>
+      <button id="phonePatchBtn" class="cur-patch-name cur-patch-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+        <span id="phonePatchText">INIT</span><span id="phonePatchStar" class="star-mark hidden">*</span><span class="patch-chev">▾</span>
+      </button>
+      <button id="phoneNextBtn" class="icon-btn" type="button">▶</button>
+      <button id="phoneMissingBtn" class="missing-chip hidden" type="button"></button>
+      <button id="phoneTempoBtn" class="tempo-btn phone-tempo-btn" type="button">♩120</button>
+      <span id="phoneCpu" class="phone-cpu">CPU --%</span>
+      <button id="phoneKeysBtn" class="phone-keys-btn" type="button" aria-pressed="false" title="Keyboard">⌨</button>
+    </div>
+
+    <!-- Phone Top Nav (directly below current patch strip, avoiding Safari bottom bar) -->
+    <nav id="phoneNav" class="phone-nav" aria-label="Mobile navigation">
+      <button class="pnav-btn active" data-tab="panel" type="button">KNOBS<span class="pbar"></span></button>
+      <button class="pnav-btn" data-tab="waves" type="button">WAVES<span class="pbar"></span></button>
+      <button class="pnav-btn" data-tab="env" type="button">ENV<span class="pbar"></span></button>
+      <button class="pnav-btn" data-tab="paint" type="button">PAINT<span class="pbar"></span></button>
+      <button class="pnav-btn" data-tab="files" type="button">FILES<span class="pbar"></span></button>
+      <button class="pnav-btn" data-tab="patches" type="button">PATCHES<span class="pbar"></span></button>
+    </nav>
+
+    <div class="workspace-row">
+      <!-- PC Left Nav (6 items) -->
+      <nav id="pcNav" class="pc-nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-tab="panel" type="button">PANEL</button>
+        <button class="nav-btn" data-tab="waves" type="button">WAVES</button>
+        <button class="nav-btn" data-tab="env" type="button">ENV</button>
+        <button class="nav-btn" data-tab="paint" type="button">PAINT</button>
+        <button class="nav-btn" data-tab="files" type="button">FILES</button>
+        <button class="nav-btn" data-tab="patches" type="button">PATCHES</button>
+        <button id="pcKeysBtn" class="nav-btn nav-keys-btn" type="button" aria-pressed="true">⌨<span>KEYS</span></button>
+        <div id="navFoot" class="nav-foot">LAN ONLY</div>
+      </nav>
+
+      <!-- PANEL / KNOBS Workspace (v0.99.1) -->
+      <main id="viewPanel" class="panel-view">
+        <!-- PC 1-screen Synth Panel (>= 1024px) -->
+        <div id="panelPc" class="panel-pc">
+          <div id="panelChannels" class="panel-channels"></div>
+          <section id="panelSplitCard" class="pcard pcard-split"></section>
+          <div id="panelBottom" class="panel-bottom">
+            <section id="panelModCard" class="pcard pcard-mod"></section>
+            <section id="panelPerfCard" class="pcard pcard-perf"></section>
+            <section id="panelFxCard" class="pcard pcard-fx"></section>
+          </div>
+        </div>
+
+        <!-- Smartphone KNOBS View (< 1024px) -->
+        <div id="panelMobile" class="panel-mobile">
+          <div class="knobs-bar-row">
+            <div id="knobsSecWrap" class="hscroll-wrap knobs-sec-wrap">
+              <div id="knobsSecPills" class="knobs-pills" role="tablist"></div>
+            </div>
+            <button id="knobsFineBtn" class="fine-btn" type="button" aria-pressed="false">FINE</button>
+          </div>
+          <div id="knobsSubWrap" class="hscroll-wrap knobs-sub-wrap">
+            <div id="knobsSubPills" class="knobs-pills" role="tablist"></div>
+          </div>
+          <div id="knobsHeaderBar" class="knobs-head-bar"></div>
+          <div id="knobsBody" class="knobs-body"></div>
+        </div>
+      </main>
+
+      <!-- WAVES Workspace (v0.99.2: User Waves 1-8, Table/Wave Maker, Sample Edit) -->
+      <main id="viewWaves" class="waves-view hidden">
+        <div class="waves-mode-bar">
+          <div id="wavesModePills" class="waves-mode-pills hscroll-x" role="tablist">
+            <button class="waves-mode-btn active" data-wmode="draw" type="button">USER WAVES 1–8</button>
+            <button class="waves-mode-btn" data-wmode="table" type="button">TABLE / WAVE MAKER</button>
+            <button class="waves-mode-btn" data-wmode="sample" type="button">SAMPLE EDIT</button>
+          </div>
+          <span id="waveSyncStatus" class="wave-sync-status">● Synced</span>
+        </div>
+
+        <!-- Sub-Mode 1: USER WAVES 1..8 (Drawing + Harmonics + PLAY C4 + Import/Assign) -->
+        <section id="wavesPanelDraw" class="waves-panel">
+          <div id="waveSlotsRow" class="wave-slots-row"></div>
+          <div class="wave-work-grid">
+            <div class="wave-main-col">
+              <div id="waveDrawWrap" class="wave-canvas-wrap">
+                <canvas id="waveDrawCanvas" class="wave-draw-canvas"></canvas>
+                <button id="waveMiniSwap" class="wave-mini-swap" type="button"></button>
+              </div>
+              <div class="wave-meta-row">
+                <span id="waveMetaLeft" class="wave-meta-left">WAVE 1 · 2048 samples · 1 cycle</span>
+                <span id="waveUsedBy" class="wave-used-by">UNUSED</span>
+              </div>
+              <div id="waveSeamWarn" class="wave-seam-warn hidden">
+                <span id="waveSeamWarnText"></span>
+                <button id="waveSeamFixBtn" class="btn btn-sm" type="button">端をつなぐ</button>
+              </div>
+              <div id="waveToolBar" class="wave-toolbar hscroll-x">
+                <button class="wtool-btn active" data-wtool="pen" type="button" id="wToolPen">✎ Pen</button>
+                <button class="wtool-btn" data-wtool="line" type="button" id="wToolLine">╱ Line</button>
+                <button class="wtool-btn" data-wop="smooth" type="button" id="wOpSmooth">〜 Smooth</button>
+                <button class="wtool-btn" data-wop="seamless" type="button" id="wOpSeamless">∞ Seamless</button>
+                <button class="wtool-btn" data-wop="flip_x" type="button" id="wOpFlipX">⇄ Flip H</button>
+                <button class="wtool-btn" data-wop="flip_y" type="button" id="wOpFlipY">⇅ Flip V</button>
+                <button class="wtool-btn" data-wop="normalize" type="button" id="wOpNorm">↕ Normalize</button>
+                <button class="wtool-btn" data-wop="dc" type="button" id="wOpDc">DC</button>
+                <button class="wtool-btn" id="wOpUndo" type="button">↶ Undo</button>
+                <button class="wtool-btn" id="wOpSaveWav" type="button">Save WAV</button>
+                <button class="wtool-btn warn" id="wOpClear" type="button">Clear</button>
+              </div>
+            </div>
+
+            <aside class="wave-side-col">
+              <div id="waveHarmCard" class="wave-harm-card">
+                <div class="wave-harm-head">
+                  <span id="waveHarmTitle" class="wave-harm-title">Harmonics (drag to edit)</span>
+                  <div class="wave-harm-range">
+                    <button class="mini-pill active" data-hcount="24" type="button">1–24</button>
+                    <button class="mini-pill" data-hcount="64" type="button">1–64</button>
+                  </div>
+                </div>
+                <div class="wave-harm-canvas-wrap">
+                  <canvas id="waveHarmCanvas" class="wave-harm-canvas"></canvas>
+                </div>
+                <button id="harmMiniSwap" class="wave-mini-swap" type="button"></button>
+              </div>
+
+              <button id="wavePlayBtn" class="btn pri wave-play-btn" type="button">▶ PLAY C4</button>
+              <button id="waveMobHarmToggle" class="btn wave-mob-harm-btn phone-only" type="button">Edit Harmonics</button>
+
+              <div class="wave-assign-card">
+                <div class="wave-assign-row">
+                  <span id="waveLblBuiltin" class="wave-assign-lbl">Built-in</span>
+                  <select id="waveBuiltinSel" class="pfield-sel"></select>
+                  <button id="waveBuiltinApply" class="btn btn-sm" type="button">Apply</button>
+                </div>
+                <div class="wave-assign-row">
+                  <span id="waveLblImage" class="wave-assign-lbl">Image Row</span>
+                  <select id="waveImgSlotSel" class="pfield-sel wave-img-sel"></select>
+                  <input id="waveImgRowIn" class="wave-row-slider" type="range" min="1" max="128" value="64">
+                  <span id="waveImgRowVal" class="wave-row-val">R64</span>
+                  <button id="waveImgApply" class="btn btn-sm" type="button">Apply</button>
+                </div>
+                <button id="waveImportWavBtn" class="btn wave-import-btn" type="button">Import from WAV…</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Sub-Mode 2: TABLE / 1 WAVE MAKER (SMP > TABLE) -->
+        <section id="wavesPanelTable" class="waves-panel hidden">
+          <div class="wave-file-bar">
+            <button id="tblPickWavBtn" class="btn pri btn-sm" type="button">Choose WAV…</button>
+            <button id="tblAudBtn" class="zone-play-btn hidden" type="button">▶</button>
+            <span id="tblSrcPath" class="wave-file-path">—</span>
+            <span id="tblPitchBadge" class="wave-pitch-badge hidden">PITCH: —</span>
+          </div>
+          <div id="tblEmptyMsg" class="wave-empty-box">Choose a WAV sample to build a wavetable or extract 1 cycle.</div>
+          <div id="tblWork" class="wave-tool-work hidden">
+            <div class="tbl-viz-grid">
+              <div class="wave-subcard">
+                <div class="wave-subcard-head">
+                  <span class="wave-subcard-title">SOURCE &amp; CUT POINTS</span>
+                  <span id="tblRangeLbl" class="wave-subcard-meta">S 0.00s – E 1.00s</span>
+                </div>
+                <canvas id="tblWaveCanvas" class="wave-range-canvas"></canvas>
+              </div>
+              <div class="wave-subcard">
+                <div class="wave-subcard-head">
+                  <span class="wave-subcard-title">WAVETABLE FRAMES</span>
+                  <span id="tblFramesLbl" class="wave-subcard-meta">16 frames</span>
+                </div>
+                <canvas id="tblFramesCanvas" class="wave-frames-canvas"></canvas>
+              </div>
+            </div>
+            <div class="wave-controls-card">
+              <div class="wave-ctrl-grid">
+                <div class="pfield">
+                  <span id="tblLblFrames" class="pfield-lbl">FRAMES</span>
+                  <div class="tbl-frames-row">
+                    <input id="tblFramesIn" class="pfield-num" type="number" min="1" max="64" value="16">
+                    <button class="mini-pill tbl-fp" data-f="4" type="button">4</button>
+                    <button class="mini-pill tbl-fp" data-f="8" type="button">8</button>
+                    <button class="mini-pill tbl-fp active" data-f="16" type="button">16</button>
+                    <button class="mini-pill tbl-fp" data-f="32" type="button">32</button>
+                    <button class="mini-pill tbl-fp" data-f="64" type="button">64</button>
+                  </div>
+                </div>
+                <div class="pfield">
+                  <span id="tblLblPitch" class="pfield-lbl">PITCH</span>
+                  <select id="tblPitchSel" class="pfield-sel"></select>
+                </div>
+                <div class="pfield">
+                  <span id="tblLblCycles" class="pfield-lbl">CYCLES</span>
+                  <select id="tblCyclesSel" class="pfield-sel">
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
+                <div class="pfield">
+                  <span id="tblLblAlign" class="pfield-lbl">PHASE ALIGN</span>
+                  <button id="tblAlignBtn" class="btn btn-sm pri" type="button">ON</button>
+                </div>
+              </div>
+              <div class="wave-save-row">
+                <input id="tblOutName" class="text-in" type="text" maxlength="24" autocomplete="off" placeholder="table_name">
+                <select id="tblAssignSlot" class="pfield-sel wave-assign-sel">
+                  <option value="-1">Tables/ のみ保存</option>
+                  <option value="0">→ TABLE 1</option>
+                  <option value="1">→ TABLE 2</option>
+                  <option value="2">→ TABLE 3</option>
+                  <option value="3">→ TABLE 4</option>
+                </select>
+                <button id="tblSaveBtn" class="btn pri" type="button">Save Table</button>
+                <button id="tblSaveWaveBtn" class="btn" type="button">Extract 1 WAVE</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sub-Mode 3: SAMPLE EDIT (SMP > EDIT Non-Destructive) -->
+        <section id="wavesPanelSample" class="waves-panel hidden">
+          <div class="wave-file-bar">
+            <button id="smpPickWavBtn" class="btn pri btn-sm" type="button">Choose WAV…</button>
+            <button id="smpAudBtn" class="zone-play-btn hidden" type="button">▶</button>
+            <span id="smpSrcPath" class="wave-file-path">—</span>
+            <span id="smpInfoBadge" class="wave-pitch-badge hidden">—</span>
+          </div>
+          <div id="smpEmptyMsg" class="wave-empty-box">Choose a WAV sample to trim or process non-destructively.</div>
+          <div id="smpWork" class="wave-tool-work hidden">
+            <div class="wave-subcard">
+              <div class="wave-subcard-head">
+                <span class="wave-subcard-title">WAVEFORM &amp; S / E RANGE</span>
+                <span id="smpRangeLbl" class="wave-subcard-meta">S 0.00s – E 1.00s</span>
+              </div>
+              <canvas id="smpEditCanvas" class="wave-range-canvas smp-tall"></canvas>
+            </div>
+            <div class="wave-controls-card">
+              <div id="smpKindPills" class="smp-kind-pills hscroll-x"></div>
+              <div id="smpParamGrid" class="wave-ctrl-grid"></div>
+              <div class="wave-save-row">
+                <span id="smpLblOutName" class="wave-assign-lbl">OUTPUT NAME</span>
+                <input id="smpOutName" class="text-in" type="text" maxlength="24" autocomplete="off">
+                <button id="smpSaveBtn" class="btn pri" type="button">Save Edited Copy</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ENV Workspace (v0.99.3: AMP A-C, Master ADSR, Free Envelopes 1-16) -->
+      <main id="viewEnv" class="env-view hidden">
+        <div id="envStripWrap" class="hscroll-wrap env-strip-wrap">
+          <div id="envStrip" class="env-strip hscroll-x" role="tablist" aria-label="Envelopes"></div>
+        </div>
+
+        <div class="env-work-grid">
+          <div class="env-main-col">
+            <div class="env-head-bar">
+              <div class="env-head-left">
+                <span id="envCurBadge" class="env-cur-badge">AMP A</span>
+                <span id="envCurMeta" class="env-cur-meta">4 PTS · 605 ms</span>
+                <span id="envSyncStatus" class="wave-sync-status">● Synced</span>
+              </div>
+              <button id="envPlayBtn" class="btn pri btn-sm env-play-btn" type="button">▶ HOLD C4</button>
+            </div>
+
+            <div id="envGraphWrap" class="env-graph-wrap">
+              <canvas id="envGraphCanvas" class="env-graph-canvas"></canvas>
+            </div>
+
+            <div id="envGestureHint" class="env-gesture-hint">Drag point · Drag segment curve · Double-tap add · Long-press / Right-click delete</div>
+
+            <div id="envActionBar" class="env-action-bar hscroll-x">
+              <button id="envUndoBtn" class="wtool-btn" type="button" disabled>↶ Undo</button>
+              <button id="envAddPtBtn" class="wtool-btn" type="button">+ Point</button>
+              <button id="envDelPtBtn" class="wtool-btn warn" type="button">− Delete</button>
+              <button id="envSusToggleBtn" class="wtool-btn" type="button">SUS</button>
+              <button id="envLoopStartBtn" class="wtool-btn" type="button">LOOP S</button>
+              <button id="envLoopEndBtn" class="wtool-btn" type="button">LOOP E</button>
+            </div>
+
+            <div class="env-bottom-cards">
+              <section class="env-card env-templates-card">
+                <div class="env-card-head">
+                  <span id="envTmplTitle" class="env-card-title">TEMPLATES</span>
+                </div>
+                <div id="envTmplGrid" class="env-tmpl-grid"></div>
+              </section>
+
+              <section class="env-card env-master-card">
+                <div class="env-card-head">
+                  <span id="envMasterTitle" class="env-card-title">MASTER ADSR (PATCH-WIDE)</span>
+                  <button id="envMasterResetBtn" class="mini-pill" type="button">x1.00</button>
+                </div>
+                <div id="envMasterGrid" class="env-master-grid"></div>
+              </section>
+            </div>
+          </div>
+
+          <aside class="env-side-col">
+            <section class="env-card env-point-card">
+              <div class="env-card-head">
+                <span id="envPtTitle" class="env-card-title">SELECTED POINT</span>
+                <div class="env-pt-nav">
+                  <button id="envPrevPtBtn" class="mini-pill" type="button">◀</button>
+                  <span id="envPtBadge" class="env-pt-badge">PT 1 / 4</span>
+                  <button id="envNextPtBtn" class="mini-pill" type="button">▶</button>
+                </div>
+              </div>
+
+              <div class="env-ctrl-row">
+                <label id="envLblTime" class="env-lbl" for="envPtTimeRange">TIME</label>
+                <input id="envPtTimeRange" class="env-slider" type="range" min="0" max="1000" step="1">
+                <input id="envPtTimeNum" class="env-num-in" type="number" min="0" max="30000" step="1">
+                <span id="envPtTimeUnit" class="env-unit-tag">ms</span>
+              </div>
+
+              <div class="env-ctrl-row">
+                <label id="envLblLevel" class="env-lbl" for="envPtLvlRange">LEVEL</label>
+                <input id="envPtLvlRange" class="env-slider" type="range" min="0" max="100" step="0.5">
+                <input id="envPtLvlNum" class="env-num-in" type="number" min="0" max="100" step="1">
+                <span class="env-unit-tag">%</span>
+              </div>
+
+              <div class="env-ctrl-row">
+                <span id="envLblCurve" class="env-lbl">CURVE</span>
+                <div id="envCurvePills" class="env-seg-pills">
+                  <button class="env-seg-btn active" data-curve="0" type="button">SLOPE</button>
+                  <button class="env-seg-btn" data-curve="1" type="button">STEP</button>
+                  <button class="env-seg-btn" data-curve="2" type="button">QUAD</button>
+                </div>
+              </div>
+
+              <div id="envSlopeRow" class="env-ctrl-row">
+                <label id="envLblSlope" class="env-lbl" for="envPtSlopeRange">SLOPE</label>
+                <input id="envPtSlopeRange" class="env-slider" type="range" min="-1" max="1" step="0.01">
+                <span id="envPtSlopeVal" class="env-readout">0.00</span>
+              </div>
+
+              <div class="env-ctrl-row">
+                <label id="envLblGroup" class="env-lbl" for="envPtGroupSel">GROUP</label>
+                <select id="envPtGroupSel" class="pfield-sel env-sel">
+                  <option value="0">NONE</option>
+                  <option value="1">ATTACK</option>
+                  <option value="2">DECAY</option>
+                  <option value="3">SUSTAIN</option>
+                  <option value="4">RELEASE</option>
+                </select>
+              </div>
+
+              <div class="env-ctrl-row">
+                <label id="envLblVelT" class="env-lbl" for="envPtVelTRange">VEL TIME</label>
+                <input id="envPtVelTRange" class="env-slider" type="range" min="-1" max="1" step="0.02">
+                <span id="envPtVelTVal" class="env-readout">0%</span>
+              </div>
+
+              <div class="env-ctrl-row">
+                <label id="envLblVelL" class="env-lbl" for="envPtVelLRange">VEL LVL</label>
+                <input id="envPtVelLRange" class="env-slider" type="range" min="-1" max="1" step="0.02">
+                <span id="envPtVelLVal" class="env-readout">0%</span>
+              </div>
+            </section>
+
+            <section class="env-card env-settings-card">
+              <div class="env-card-head">
+                <span id="envSetTitle" class="env-card-title">ENVELOPE &amp; LOOP</span>
+              </div>
+
+              <div class="env-ctrl-row">
+                <span id="envLblUnit" class="env-lbl">UNIT</span>
+                <div class="env-seg-pills">
+                  <button id="envUnitMsBtn" class="env-seg-btn active" type="button">MS</button>
+                  <button id="envUnitBeatsBtn" class="env-seg-btn" type="button">BEATS</button>
+                </div>
+              </div>
+
+              <div class="env-ctrl-row">
+                <span id="envLblBipolar" class="env-lbl">RANGE</span>
+                <div class="env-seg-pills">
+                  <button id="envRangeUniBtn" class="env-seg-btn active" type="button">UNI (0..1)</button>
+                  <button id="envRangeBiBtn" class="env-seg-btn" type="button">BI (−1..+1)</button>
+                </div>
+              </div>
+
+              <div class="env-ctrl-row">
+                <label id="envLblSustain" class="env-lbl" for="envSusSel">SUSTAIN</label>
+                <select id="envSusSel" class="pfield-sel env-sel"></select>
+              </div>
+
+              <div class="env-ctrl-row">
+                <span id="envLblLoopMode" class="env-lbl">LOOP</span>
+                <div id="envLoopPills" class="env-seg-pills">
+                  <button class="env-seg-btn active" data-loop="0" type="button">OFF</button>
+                  <button class="env-seg-btn" data-loop="1" type="button">HELD</button>
+                  <button class="env-seg-btn" data-loop="2" type="button">ALWAYS</button>
+                </div>
+              </div>
+
+              <div id="envLoopPtsRow" class="env-loop-pts">
+                <div class="env-loop-field">
+                  <label id="envLblLoopS" class="env-lbl-sm" for="envLoopStartSel">START</label>
+                  <select id="envLoopStartSel" class="pfield-sel env-sel"></select>
+                </div>
+                <div class="env-loop-field">
+                  <label id="envLblLoopE" class="env-lbl-sm" for="envLoopEndSel">END</label>
+                  <select id="envLoopEndSel" class="pfield-sel env-sel"></select>
+                </div>
+              </div>
+            </section>
+
+            <section class="env-card env-uses-card">
+              <div class="env-card-head">
+                <span id="envUsesTitle" class="env-card-title">ROUTING / USES</span>
+              </div>
+              <div id="envUsesList" class="env-uses-list"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <!-- PAINT Workspace (v0.99.4: paint and develop the Image Synth / Image Filter pictures) -->
+      <main id="viewPaint" class="paint-view hidden">
+        <div id="paintSlotTop" class="paint-slot-top"></div>
+        <div class="paint-work-grid">
+          <div class="paint-main-col">
+            <div class="env-head-bar paint-head-bar">
+              <div class="env-head-left">
+                <span id="paintSlotBadge" class="env-cur-badge paint-badge">image:1</span>
+                <span id="paintMeta" class="env-cur-meta">—</span>
+                <span id="paintStatus" class="paint-status ok">●</span>
+              </div>
+              <div id="paintModeSeg" class="env-seg-pills paint-mode-seg">
+                <button class="env-seg-btn active" data-mode="paint" type="button">PAINT</button>
+                <button class="env-seg-btn" data-mode="develop" type="button">DEVELOP</button>
+              </div>
+            </div>
+            <div id="paintToolBar" class="env-action-bar paint-tool-bar hscroll-x"></div>
+            <div class="paint-canvas-box">
+              <div id="paintCanvasWrap" class="paint-canvas-wrap">
+                <canvas id="paintCanvas" class="paint-canvas"></canvas>
+              </div>
+              <div id="paintZoomCtl" class="paint-zoom-ctl"></div>
+              <div id="paintStretchTag" class="paint-stretch-tag" hidden></div>
+            </div>
+            <div id="paintCaption" class="env-gesture-hint paint-caption"></div>
+          </div>
+          <aside id="paintSide" class="env-side-col paint-side-col"></aside>
+        </div>
+      </main>
+
+      <!-- PATCHES Workspace -->
+      <main id="viewPatches" class="patches-view hidden">
+        <aside id="catRail" class="cat-rail"></aside>
+
+        <section class="patch-center">
+          <div class="search-row">
+            <div class="search-box">
+              <span class="search-slash">/</span>
+              <input id="searchInput" type="search" autocomplete="off" spellcheck="false">
+              <span id="countBadge" class="count-badge">0 / 0</span>
+            </div>
+            <select id="sortSel" class="sort-sel">
+              <option value="name">Name</option>
+              <option value="newest">Newest</option>
+              <option value="category">Category</option>
+            </select>
+            <button id="phoneNewBtn" class="btn btn-sm phone-only" type="button">+ NEW</button>
+            <button id="phoneRandBtn" class="btn btn-sm phone-only" type="button">RAND</button>
+            <button id="phoneUndoRandBtn" class="icon-btn phone-only" type="button" title="Previous Random" disabled>↶</button>
+          </div>
+
+          <div id="catPillsMobile" class="cat-pills-mobile"></div>
+
+          <div class="filter-row">
+            <select id="filterMode" class="chip-sel"></select>
+            <select id="filterPoly" class="chip-sel"></select>
+            <select id="filterMat" class="chip-sel"></select>
+            <select id="filterSensor" class="chip-sel"></select>
+            <select id="filterTag" class="chip-sel"></select>
+            <button id="clearFiltersBtn" class="chip-btn hidden" type="button">×</button>
+          </div>
+
+          <div id="patchList" class="patch-list"></div>
+        </section>
+
+        <!-- Right Patch Inspector / Metadata Editor (PC side panel, Mobile sheet) -->
+        <aside id="patchInspector" class="inspector hidden-mobile">
+          <div class="insp-head">
+            <span id="inspTitle" class="insp-kicker">SELECTED PATCH</span>
+            <button id="inspFavBtn" class="fav-toggle" type="button">☆</button>
+            <button id="inspCloseMobile" class="icon-btn phone-only" type="button">✕</button>
+          </div>
+
+          <div class="thumb-box">
+            <img id="inspThumbImg" class="thumb-img hidden" alt="Spectrogram">
+            <div id="inspThumbFallback" class="thumb-fallback"></div>
+            <div class="thumb-caption">C4 · 3.0s</div>
+            <div id="inspFileBadge" class="thumb-file"></div>
+          </div>
+
+          <div class="btn-grid-2">
+            <button id="loadBtn" class="btn pri" type="button"></button>
+            <button id="auditionBtn" class="btn" type="button"></button>
+          </div>
+
+          <div class="insp-form">
+            <div class="field">
+              <div class="field-lbl">
+                <span id="lblName">NAME</span>
+                <span id="nameBytes" class="byte-count">0 / 31 B</span>
+              </div>
+              <input id="editName" class="text-in" type="text" autocomplete="off">
+            </div>
+
+            <div class="btn-grid-2">
+              <div class="field">
+                <div class="field-lbl"><span id="lblCat">CATEGORY</span></div>
+                <select id="editCategory" class="text-in"></select>
+              </div>
+              <div class="field">
+                <div class="field-lbl"><span id="lblAuthor">AUTHOR</span></div>
+                <input id="editAuthor" class="text-in" type="text" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-lbl"><span id="lblTags">TAGS</span><span class="byte-count">a-z 0-9 - (max 8)</span></div>
+              <div id="editTagsWrap" class="tags-wrap"></div>
+              <div class="tag-add-row">
+                <input id="newTagInput" class="text-in tag-in" type="text" maxlength="16" placeholder="new-tag" autocomplete="off">
+                <button id="addTagBtn" class="btn btn-sm" type="button">+</button>
+              </div>
+              <div id="newTagSugg" class="tag-sugg hidden"></div>
+            </div>
+
+            <div id="inspFacts" class="facts-box"></div>
+            <div id="factoryLockNote" class="lock-note hidden"></div>
+          </div>
+
+          <div class="insp-actions">
+            <div class="btn-grid-2">
+              <button id="saveMetaBtn" class="btn ok-btn" type="button"></button>
+              <button id="dupBtn" class="btn" type="button"></button>
+            </div>
+            <div class="btn-grid-2">
+              <button id="dlBtn" class="btn" type="button"></button>
+              <button id="delBtn" class="btn warn" type="button"></button>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- FILES Workspace (v0.99.0.1) -->
+      <main id="viewFiles" class="files-view hidden">
+        <section class="files-main">
+          <div class="files-top-row">
+            <div id="folderPillsWrap" class="hscroll-wrap folder-pills-wrap">
+              <div id="folderPills" class="folder-pills" role="tablist" aria-label="Folders"></div>
+            </div>
+            <div id="storageBadge" class="storage-badge"></div>
+          </div>
+
+          <div id="fileDropZone" class="drop-zone">
+            <input id="fileUploadInput" type="file" multiple class="hidden">
+            <div class="drop-zone-body">
+              <div class="drop-texts">
+                <div id="dropTitle" class="drop-title"></div>
+                <div id="dropSub" class="drop-sub"></div>
+              </div>
+              <button id="filePickBtn" class="btn pri btn-sm drop-pick-pc" type="button"></button>
+            </div>
+            <button id="filePickPhoneBtn" class="drop-pick-phone phone-only" type="button"></button>
+            <div id="uploadSubRow" class="upload-sub-row hidden">
+              <span id="uploadSubLbl" class="upload-sub-lbl"></span>
+              <select id="uploadSubSel" class="chip-sel"></select>
+              <input id="uploadSubNew" class="text-in upload-sub-in" type="text" maxlength="40" autocomplete="off">
+            </div>
+            <div id="uploadProgressWrap" class="upload-prog hidden">
+              <div class="upload-prog-row">
+                <span id="uploadProgText">Uploading…</span>
+                <span id="uploadProgPct">0%</span>
+              </div>
+              <div class="upload-prog-track"><div id="uploadProgBar" class="upload-prog-bar"></div></div>
+            </div>
+          </div>
+
+          <div id="fileInfoBanner" class="file-info-banner hidden"></div>
+
+          <!-- v0.99.8: the folder shown (Samples / Tapes / Tables), new folder, remove an empty one -->
+          <div id="fileCrumbs" class="file-crumbs hidden"></div>
+
+          <div id="filesToolbarWrap" class="hscroll-wrap files-toolbar-wrap">
+            <div id="filesToolbar" class="files-toolbar">
+              <select id="fileSubFilter" class="chip-sel hidden"></select>
+              <div class="search-box files-search-box">
+                <span class="search-slash">/</span>
+                <input id="fileSearchInput" type="search" autocomplete="off" spellcheck="false">
+                <span id="fileCountBadge" class="count-badge">0</span>
+              </div>
+              <button id="fileRefreshBtn" class="icon-btn file-refresh-btn" type="button" title="Refresh">↻</button>
+              <select id="fileSortSel" class="sort-sel">
+                <option value="name">Name</option>
+                <option value="newest">Newest</option>
+                <option value="size">Size</option>
+                <option value="length">Length</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="fileTableHead" class="file-thead">
+            <span id="colName">FILE NAME</span>
+            <span id="colLen">LENGTH</span>
+            <span id="colFmt">FORMAT</span>
+            <span id="colSize">SIZE</span>
+            <span id="colUsed">USED BY</span>
+          </div>
+
+          <div id="fileList" class="file-list"></div>
+        </section>
+
+        <!-- Right File Inspector (PC) -->
+        <aside id="fileInspector" class="inspector file-inspector">
+          <div class="insp-head">
+            <span id="fileInspKicker" class="insp-kicker">FILE INSPECTOR</span>
+          </div>
+          <div id="fileInspPath" class="file-insp-path">—</div>
+
+          <div id="filePreviewBox" class="file-preview-box">
+            <canvas id="fileWaveCanvas" class="file-wave-canvas hidden" width="336" height="108"></canvas>
+            <img id="filePreviewImg" class="file-preview-img hidden" alt="Preview">
+            <div id="filePreviewMeta" class="file-preview-meta hidden"></div>
+          </div>
+
+          <div class="btn-grid-2">
+            <button id="fileDlBtn" class="btn pri" type="button"></button>
+            <button id="fileActionBtn" class="btn" type="button"></button>
+          </div>
+
+          <div id="fileDetailsBox" class="facts-box file-details"></div>
+          <div id="fileUsedBox" class="used-box hidden"></div>
+          <div id="fileLockNote" class="lock-note hidden"></div>
+
+          <div id="fileInspBottom" class="insp-actions">
+            <button id="fileMoveBtn" class="btn file-move-btn hidden" type="button"></button>
+            <div class="btn-grid-2">
+              <button id="fileRenameBtn" class="btn" type="button"></button>
+              <button id="fileDelBtn" class="btn warn" type="button"></button>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+    </div>
+
+    <!-- Keyboard dock (v0.99.6 / v0.99.27): PC 3 octaves, narrow/touch 2 octaves -->
+    <div id="pcKeys" class="pc-keys hidden">
+      <div class="pck-mob-bar">
+        <div class="pck-mob-grp">
+          <button id="mobOctDn" class="pck-mob-btn" type="button" data-k="n" aria-label="Octave down">−</button>
+          <span id="mobOctVal" class="pck-mob-val">OCT 4</span>
+          <button id="mobOctUp" class="pck-mob-btn" type="button" data-k="m" aria-label="Octave up">+</button>
+        </div>
+        <div class="pck-mob-grp">
+          <button id="mobTrDn" class="pck-mob-btn" type="button" data-k="v" aria-label="Transpose down">−</button>
+          <span id="mobTrVal" class="pck-mob-val">TR 0</span>
+          <button id="mobTrUp" class="pck-mob-btn" type="button" data-k="b" aria-label="Transpose up">+</button>
+        </div>
+        <button id="mobSusBtn" class="pck-mob-btn sus" type="button" data-k="space" aria-pressed="false">SUS</button>
+        <button id="mobArpBtn" class="pck-mob-btn arp" type="button" data-k="5" aria-pressed="false">ARP</button>
+        <button id="mobHoldBtn" class="pck-mob-btn" type="button" data-k="7" aria-pressed="false">HOLD</button>
+        <span class="pck-mob-gap"></span>
+        <button id="mobHideBtn" class="pck-mob-btn" type="button" title="Hide keyboard">▾</button>
+      </div>
+      <div class="pck-side">
+        <div class="pck-row">
+          <button class="pck-mini" type="button" data-k="n">N</button><button class="pck-mini" type="button" data-k="m">M</button>
+          <span id="pckOctVal" class="pck-val">OCT 4</span>
+          <span id="pckOctLbl" class="pck-lbl"></span>
+        </div>
+        <div class="pck-row">
+          <button class="pck-mini" type="button" data-k="v">V</button><button class="pck-mini" type="button" data-k="b">B</button>
+          <span id="pckTrVal" class="pck-val">TR 0</span>
+          <span id="pckTrLbl" class="pck-lbl"></span>
+        </div>
+        <div class="pck-row">
+          <button class="pck-mini" type="button" data-k="z">Z</button><button class="pck-mini" type="button" data-k="x">X</button>
+          <span id="pckBendLbl" class="pck-lbl pck-lbl-gap"></span>
+          <button class="pck-mini pck-mini-wide" type="button" data-k="space">SPACE</button>
+          <span id="pckSusLbl" class="pck-lbl"></span>
+        </div>
+        <div class="pck-legend">
+          <span class="pck-sw pck-sw-on"></span><span id="pckLegendOn"></span>
+          <span class="pck-sw pck-sw-sus"></span><span id="pckLegendSus"></span>
+        </div>
+        <div id="pckLatency" class="pck-latency"></div>
+      </div>
+      <div class="pck-board-wrap">
+        <div id="pckBoard" class="pck-board"></div>
+      </div>
+      <div id="pckPerf" class="pck-perf">
+        <button class="pck-soft pck-arp" type="button" data-k="5" aria-pressed="false"><span class="pck-soft-cap">5</span>ARP</button>
+        <button class="pck-soft pck-arp" type="button" data-k="6" aria-pressed="false"><span class="pck-soft-cap">6</span>LATCH</button>
+        <button class="pck-soft pck-hold" type="button" data-k="7" aria-pressed="false"><span class="pck-soft-cap">7</span>HOLD</button>
+        <button class="pck-soft pck-glitch" type="button" data-k="8" aria-pressed="false"><span class="pck-soft-cap">8</span>GLITCH</button>
+      </div>
+      <button id="pckHideBtn" class="icon-btn pck-hide" type="button">▾</button>
+    </div>
+  </div>
+
+  <!-- Save / Save As Modal -->
+  <div id="saveModal" class="modal-bg hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="saveModalTitle">SAVE PATCH</h3>
+        <button id="saveModalClose" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="field">
+        <div class="field-lbl"><span id="saveLblMode">MODE</span></div>
+        <div class="btn-grid-2">
+          <button id="saveModeOver" class="btn" type="button"></button>
+          <button id="saveModeAs" class="btn pri" type="button"></button>
+        </div>
+        <div id="saveModeNote" class="modal-note"></div>
+      </div>
+      <div class="field">
+        <div class="field-lbl"><span id="saveLblName">NAME</span><span id="saveNameBytes" class="byte-count">0 / 31 B</span></div>
+        <input id="saveNameIn" class="text-in" type="text" autocomplete="off">
+      </div>
+      <div class="btn-grid-2">
+        <div class="field">
+          <div class="field-lbl"><span id="saveLblCat">CATEGORY</span></div>
+          <select id="saveCatSel" class="text-in"></select>
+        </div>
+        <div class="field">
+          <div class="field-lbl"><span id="saveLblAuthor">AUTHOR</span></div>
+          <input id="saveAuthorIn" class="text-in" type="text" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-lbl"><span id="saveLblTags">TAGS</span></div>
+        <input id="saveTagsIn" class="text-in" type="text" placeholder="warm, analog" autocomplete="off">
+        <div id="saveTagSugg" class="tag-sugg hidden"></div>
+      </div>
+      <div class="field">
+        <div class="field-lbl"><span id="saveLblFav">FAVORITE</span></div>
+        <button id="saveFavBtn" class="btn save-fav-btn" type="button" aria-pressed="false">☆ Favorite OFF</button>
+      </div>
+      <div id="saveError" class="login-error hidden"></div>
+      <div class="btn-grid-2 modal-foot">
+        <button id="saveCancelBtn" class="btn" type="button"></button>
+        <button id="saveConfirmBtn" class="btn pri" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Move a material file to another folder of its top folder (v0.99.8) -->
+  <div id="moveModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="moveModalTitle">Move</h3>
+        <button id="moveModalClose" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="moveFileName" class="move-file"></div>
+      <div id="movePath" class="move-path"></div>
+      <div id="moveList" class="move-list"></div>
+      <div id="moveError" class="login-error hidden"></div>
+      <div class="btn-grid-2 modal-foot">
+        <button id="moveCancelBtn" class="btn" type="button"></button>
+        <button id="moveOkBtn" class="btn pri" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- The playing patch's material that cannot be found (v0.99.8) -->
+  <div id="missingModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-card missing-card">
+      <div class="modal-head">
+        <h3 id="missingTitle">Missing files</h3>
+        <button id="missingClose" class="icon-btn" type="button">✕</button>
+      </div>
+      <p id="missingNote" class="confirm-body"></p>
+      <div id="missingList" class="missing-list"></div>
+      <div class="modal-foot">
+        <button id="missingDoneBtn" class="btn pri" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Confirmation Modal (Delete / Unsaved / Replace) -->
+  <div id="confirmModal" class="modal-bg hidden">
+    <div class="modal-card modal-sm">
+      <h3 id="confirmTitle">Confirm</h3>
+      <p id="confirmBody" class="confirm-body"></p>
+      <div class="btn-grid-2 modal-foot">
+        <button id="confirmCancelBtn" class="btn" type="button"></button>
+        <button id="confirmOkBtn" class="btn pri" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Way Unsaved Changes Confirmation Modal (v0.99.1.3) -->
+  <div id="unsavedModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <h3 id="unsavedTitle">Unsaved Edits</h3>
+      <p id="unsavedBody" class="confirm-body"></p>
+      <div class="unsaved-actions">
+        <button id="unsavedSaveBtn" class="btn pri" type="button">Save &amp; Switch</button>
+        <button id="unsavedDiscardBtn" class="btn warn" type="button">Switch without saving</button>
+        <button id="unsavedCancelBtn" class="btn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topbar Patch Browser Popover (PC) / Bottom Sheet (Mobile) (v0.99.1.3) -->
+  <div id="patchBrowserBg" class="pb-bg hidden" role="dialog" aria-modal="true">
+    <div id="patchBrowserPanel" class="pb-panel">
+      <div class="pb-handle" aria-hidden="true"><span></span></div>
+      <div class="pb-head">
+        <span id="pbTitle" class="pb-title">PATCHES</span>
+        <span id="pbCount" class="count-badge">0 / 0</span>
+        <button id="pbCloseBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="pbCatsWrap" class="hscroll-wrap pb-cats-wrap">
+        <div id="pbCats" class="pb-cats"></div>
+      </div>
+      <div class="pb-search-wrap">
+        <span class="search-slash">/</span>
+        <input id="pbSearchIn" type="search" autocomplete="off" spellcheck="false" />
+      </div>
+      <div id="pbTagSugg" class="tag-sugg hidden"></div>
+      <div id="pbList" class="pb-list"></div>
+    </div>
+  </div>
+
+  <!-- Material Picker Modal (v0.99.1.3: SAMP/TAPE/GRAN/IMG/WT/VOC/WAVE) -->
+  <div id="matPickerModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-card mat-picker-card">
+      <div class="modal-head">
+        <h3 id="matPickerTitle">Choose Material</h3>
+        <button id="matPickerClose" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="matPickerFolders" class="mat-folders"></div>
+      <div class="mat-toolbar">
+        <select id="matPickerSub" class="sort-sel hidden"></select>
+        <div class="search-box mat-search-box">
+          <span class="search-slash">/</span>
+          <input id="matPickerSearch" type="search" autocomplete="off" spellcheck="false" />
+        </div>
+        <button id="matPickerClearBtn" class="btn btn-sm warn hidden" type="button">CLEAR</button>
+      </div>
+      <div id="matPickerBuiltins" class="mat-builtins hidden"></div>
+      <div id="matPickerList" class="mat-list"></div>
+      <div id="matPickerFoot" class="mat-foot"></div>
+    </div>
+  </div>
+
+  <!-- Rename File Modal -->
+  <div id="renameModal" class="modal-bg hidden">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="renameModalTitle">Rename File</h3>
+        <button id="renameModalClose" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="field">
+        <div class="field-lbl"><span id="renamePromptLbl">New name</span></div>
+        <input id="renameInput" class="text-in" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+      </div>
+      <div id="renameError" class="login-error hidden"></div>
+      <div class="btn-grid-2 modal-foot">
+        <button id="renameCancelBtn" class="btn" type="button"></button>
+        <button id="renameOkBtn" class="btn pri" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel Expand Overlay Modal (v0.99.1; extensible for v0.99.2..4) -->
+  <div id="panelExpandModal" class="modal-bg expand-bg hidden" role="dialog" aria-modal="true">
+    <div class="expand-card">
+      <div class="expand-head">
+        <div id="expandTitle" class="expand-title"></div>
+        <div id="expandHeadTools" class="expand-head-tools"></div>
+        <button id="expandCloseBtn" class="btn btn-sm" type="button">✕ ESC</button>
+      </div>
+      <div id="expandBody" class="expand-body"></div>
+      <div id="expandFoot" class="expand-foot"></div>
+    </div>
+  </div>
+
+  <!-- Shared WAV Overwrite Confirmation Modal (v0.99.2) -->
+  <div id="waveSharedModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <h3 id="waveSharedTitle">Shared Wave File</h3>
+      <p id="waveSharedBody" class="confirm-body"></p>
+      <div class="field">
+        <div class="field-lbl"><span id="waveSharedNameLbl">New file name (Tables/)</span></div>
+        <input id="waveSharedNameIn" class="text-in" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="unsaved-actions">
+        <button id="waveSharedSaveAsBtn" class="btn pri" type="button">Save As New Name</button>
+        <button id="waveSharedOverBtn" class="btn warn" type="button">Overwrite</button>
+        <button id="waveSharedCancelBtn" class="btn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Drag Value HUD (mobile/PC knob feedback) -->
+  <div id="knobDragHud" class="knob-hud hidden" aria-hidden="true"></div>
+
+  <!-- Hidden audio element for browser WAV preview -->
+  <audio id="fileAudio" preload="none"></audio>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+  <!-- v0.99.29: a file is being saved -->
+  <div id="savingNote" class="saving-note hidden" role="status"></div>
+
+  <!-- v0.99.8.1: the device was updated while this page was open -->
+  <div id="updateBanner" class="update-banner hidden" role="alert">
+    <span id="updateText"></span>
+    <button id="updateReloadBtn" class="btn primary" type="button"></button>
+  </div>
+
+  <script src="/theme.js?v=__OG_ASSETS__"></script>
+  <script src="/panel.js?v=__OG_ASSETS__"></script>
+  <script src="/waves.js?v=__OG_ASSETS__"></script>
+  <script src="/env.js?v=__OG_ASSETS__"></script>
+  <script src="/paint.js?v=__OG_ASSETS__"></script>
+  <script src="/keys.js?v=__OG_ASSETS__"></script>
+  <script src="/curve.js?v=__OG_ASSETS__"></script>
+  <script src="/app.js?v=__OG_ASSETS__"></script>
+</body>
+</html>

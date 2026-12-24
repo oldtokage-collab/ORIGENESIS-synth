@@ -1,0 +1,12 @@
+# Five vowels a i u e o, one note each: vowel = 4 x CC20 / 127 (0, 32, 64, 95, 127).
+0 cc 20 0
+0.01 note C4 100 1.2
+1.5 cc 20 32
+1.51 note C4 100 1.2
+3 cc 20 64
+3.01 note C4 100 1.2
+4.5 cc 20 95
+4.51 note C4 100 1.2
+6 cc 20 127
+6.01 note C4 100 1.2
+7.6 end

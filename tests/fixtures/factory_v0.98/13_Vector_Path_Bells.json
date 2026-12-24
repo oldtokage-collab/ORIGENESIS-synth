@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "name": "13 Vector Path Bells",
+  "meta": {"id": "74d57f50-f1ac-448a-bb79-8c155521e45b", "category": "BELL", "tags": ["vector", "path", "bright"], "author": "ORIGENESIS", "app_version": "0.96.2", "factory": true},
+  "voice": {"voices": 8},
+  "gain_db": -1,
+  "channels": [
+    {
+      "mode": "vector",
+      "params": {"a_wave": "sine", "a_tune": 24, "a_fine": 7, "b_wave": "triangle", "b_tune": 19,
+                 "c_wave": "sine", "c_shape": 0.2, "c_tune": 12, "d_wave": "sine",
+                 "path": 1, "path_points": 3, "path_loop": 0,
+                 "p1_x": -0.9, "p1_y": 0.9, "p1_time_ms": 90,
+                 "p2_x": 0.7, "p2_y": 0.5, "p2_time_ms": 900,
+                 "p3_x": 0.9, "p3_y": -0.9, "p3_time_ms": 1000},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.6, "env": {"template": "adsr", "a": 2, "d": 2200, "s": 0.0, "r": 1800}}
+    }
+  ],
+  "matrix": [{"src": "velocity", "dest": "a_mode3", "amount": 0.4}],
+  "fx": {"delay": {"sync": 1, "beats": 0.75, "feedback": 0.35, "mix": 0.2}, "reverb": {"size": 0.85, "damping": 0.4, "predelay_ms": 20, "mix": 0.3}}
+}

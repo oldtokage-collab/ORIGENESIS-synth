@@ -1,0 +1,24 @@
+{
+  "format": 3,
+  "name": "VOCODER robot choir",
+  "voice": {"voices": 6},
+  "gain_db": 3,
+  "lyrics": {"text": "o ri je ne shi su", "end": "loop"},
+  "channels": [
+    {
+      "mode": "vocoder",
+      "params": {"source": "ch_b", "input_gain": 0, "gate": 0.2, "bands": "16", "range_lo": 180, "range_hi": 8000, "q": 0.5,
+                 "attack_ms": 5, "release_ms": 60, "formant": 0, "tilt": 0.0, "unvoiced": 0.5,
+                 "wave": "saw", "shape": 0.5, "unison": 2, "detune": 14, "noise_mix": 0.0},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 5, "d": 100, "s": 1.0, "r": 250}}
+    },
+    {
+      "mode": "voice",
+      "params": {"shift": -2, "breath": 0.08, "tense": 0.55, "jitter": 0.1, "vib_depth": 12, "vib_delay": 400},
+      "level": 0.2,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 3, "d": 100, "s": 0.9, "r": 150}}
+    }
+  ],
+  "fx": {"reverb": {"size": 0.5, "damping": 0.5, "predelay_ms": 10, "mix": 0.12}}
+}

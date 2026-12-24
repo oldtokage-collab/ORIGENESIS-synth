@@ -1,0 +1,17 @@
+# Mono legato bass with 60 ms glide (MORPHASE Glide On / 60 ms / Legato:
+# a performance setting in ORIGENESIS, set by the score).
+unit beats
+tempo 110
+0    porta legato 60
+0    note C2 100 0.45
+0.5  note C2 100 0.45
+1    note Eb2 100 0.6
+1.5  note G2 100 0.45
+2    note C3 100 0.45
+2.5  note Bb2 100 0.45
+3    on G2 100
+3.4  on F2 100
+3.5  off G2
+4    off F2
+4    note C2 100 1.5
+6    end

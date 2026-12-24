@@ -1,0 +1,61 @@
+{
+  "format": 3,
+  "name": "15 West Wood Pong",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000014",
+    "category": "PLUCK",
+    "tags": ["west", "lpg", "wood", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 3.5,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "west",
+      "params": {
+        "shape": 0.15,
+        "mod_ratio": 3.0,
+        "fm": 0.12,
+        "fold": 0.22,
+        "symmetry": 0.1,
+        "stages": 3,
+        "lpg_mode": "both",
+        "strike": 1.0,
+        "decay_ms": 320,
+        "open": 0
+      },
+      "level": 0.875,
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [1, 1], [1500, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "matrix": [
+    {"src": "velocity", "dest": "a_mode1", "amount": 0.25},
+    {"src": "velocity", "dest": "a_mode5", "amount": 0.125},
+    {"src": "modwheel", "dest": "a_mode1", "amount": 0.375},
+    {"src": "imu_tilt_x", "dest": "a_mode4", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "a_mode2", "amount": 0.5}
+  ],
+  "fx": {
+    "delay": {
+      "pingpong": true,
+      "feedback": 0.3125,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "size": 0.5,
+      "damping": 0.625,
+      "mix": 0.1875
+    }
+  }
+}

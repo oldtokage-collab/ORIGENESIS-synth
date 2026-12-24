@@ -1,0 +1,92 @@
+{
+  "format": 3,
+  "name": "10 Vintage Combo Organ",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000009",
+    "category": "ORGAN",
+    "tags": ["organ", "combo", "retro", "lofi", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -1,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "pulse",
+        "main_pw": 0.375,
+        "config": "double",
+        "mod_wave": "pulse",
+        "mod_pw": 0.25,
+        "mod_ratio": 2.0,
+        "mod_level": 0.5
+      },
+      "level": 0.5,
+      "slots": [
+        {
+          "type": "formant",
+          "params": {
+            "vowel": 0.25,
+            "mix": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [2, 1], [50, 0]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "additive",
+      "params": {
+        "partials": 12,
+        "shape_a": "square",
+        "tilt_a": -0.5
+      },
+      "level": 0.3125,
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [2, 1], [50, 0]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 6.0,
+      "key_restart": false,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {"src": "lfo1", "dest": "pitch", "via": "modwheel", "amount": 0.01171875},
+    {"src": "velocity", "dest": "a_slot1_p1", "amount": 0.25},
+    {"src": "imu_tilt_x", "dest": "a_mode1", "amount": 0.5},
+    {"src": "imu_tilt_y", "dest": "a_slot1_p2", "amount": 0.25}
+  ],
+  "fx": {
+    "tape": {
+      "wow": 0.125,
+      "flutter": 0.25,
+      "saturation": 0.375,
+      "hiss": 0.0625,
+      "age": 0.25,
+      "mix": 0.5
+    },
+    "reverb": {
+      "size": 0.25,
+      "mix": 0.125
+    }
+  }
+}

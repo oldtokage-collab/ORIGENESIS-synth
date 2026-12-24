@@ -1,0 +1,20 @@
+{
+  "format": 2,
+  "name": "MODAL mockup",
+  "voice": {"voices": 8},
+  "gain_db": 6,
+  "channels": [
+    {
+      "mode": "modal",
+      "params": {"material": "bell", "structure": 0.5, "exciter": "mallet", "hardness": 0.7, "decay_ms": 4200, "damp": 0.3,
+                 "bright": 0.65, "position": 0.3, "modes": "16", "space": 0.4, "exc_level": 0.8},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.2, "env": {"template": "adsr", "a": 1, "d": 300, "s": 1.0, "r": 4000}}
+    }
+  ],
+  "matrix": [
+    {"src": "velocity", "dest": "a_mode2", "amount": 0.25},
+    {"src": "modwheel", "dest": "a_mode1", "amount": 0.3}
+  ],
+  "fx": {"reverb": {"size": 0.75, "damping": 0.4, "predelay_ms": 20, "mix": 0.22}}
+}

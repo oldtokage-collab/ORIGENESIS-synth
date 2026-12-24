@@ -1,0 +1,22 @@
+# 09 Tape Flute: a slow single line in D dorian (self-made), each key a tape of its own
+unit beats
+tempo 72
+0    note D4 92 0.95
+1    note F4 96 0.95
+2    note A4 100 1.9
+4    note G4 92 0.95
+5    note F4 90 0.95
+6    note E4 94 1.9
+8    note D4 92 0.95
+9    note E4 94 0.95
+10   note F4 96 1.45
+11.5 note G4 92 0.45
+12   note A4 100 2.9
+15   note C5 98 0.95
+16   note B4 94 0.95
+17   note A4 96 0.95
+18   note G4 92 0.95
+19   note F4 94 1.9
+21   note E4 90 0.95
+22   note D4 92 4
+27 end

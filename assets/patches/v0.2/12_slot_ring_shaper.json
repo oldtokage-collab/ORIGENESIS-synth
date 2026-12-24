@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "name": "12 Slot Ring Shaper",
+  "voice": {
+    "voices": 8,
+    "mono_mode": "legato"
+  },
+  "gain_db": 5,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "sine"
+      },
+      "level": 0.7,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "adsr",
+          "a": 5,
+          "d": 800,
+          "s": 0.7,
+          "r": 500
+        }
+      },
+      "slots": [
+        {
+          "type": "ring",
+          "params": {
+            "wave": "sine",
+            "freq_mode": "ratio",
+            "ratio": 1.5,
+            "mix": 0.7
+          }
+        },
+        {
+          "type": "shaper",
+          "params": {
+            "wave": 1,
+            "drive": 0.0,
+            "bias": 0.0,
+            "mix": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 1500,
+          "v": 1,
+          "slope": -0.3
+        },
+        {
+          "t": 1500,
+          "v": 0.2,
+          "slope": 0.3
+        }
+      ],
+      "loop_mode": "held",
+      "loop_start": 0,
+      "loop_end": 2
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "a_slot2_p1",
+      "amount": 0.5
+    }
+  ],
+  "waves": [
+    "builtin:fold",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

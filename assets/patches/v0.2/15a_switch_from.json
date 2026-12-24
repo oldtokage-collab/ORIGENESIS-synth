@@ -1,0 +1,46 @@
+{
+  "format": 2,
+  "name": "15a Switch From",
+  "voice": {
+    "voices": 8,
+    "mono_mode": "legato"
+  },
+  "gain_db": 0,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 5,
+        "unison_detune": 20,
+        "unison_spread": 0.8
+      },
+      "level": 0.8,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "adsr",
+          "a": 20,
+          "d": 500,
+          "s": 0.8,
+          "r": 1500
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 1500,
+            "reso": 0.3,
+            "keytrack": 0,
+            "drive": 0
+          }
+        }
+      ]
+    }
+  ]
+}

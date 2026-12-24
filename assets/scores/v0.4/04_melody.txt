@@ -1,0 +1,6 @@
+# The picture is the score: a piano roll in minor pentatonic, 16 beats.
+# The second note plays the same picture a fifth higher.
+unit beats
+tempo 120
+0  note C4 100 12
+12 note G4 100 4

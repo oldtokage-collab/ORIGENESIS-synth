@@ -1,0 +1,49 @@
+#!/bin/sh
+# The CPU governor "performance" while og_zero runs (v0.98.10, SPEC 19 #139).
+#
+# install.sh copies this file to /usr/local/lib/origenesis/ (owned by root,
+# not writable by the user) and installs origenesis-perf.service, which runs
+#   origenesis-governor start   (ExecStart: remember the governors, set performance)
+#   origenesis-governor stop    (ExecStop: put the remembered governors back)
+# as root. A polkit rule lets the user who installed ORIGENESIS start and
+# stop that one unit without a password; og_session.sh does, around og_zero.
+#
+# The governors before are kept in /run (gone after a reboot, when the
+# kernel's default comes back anyway). Nothing else is changed.
+set -u
+# The two paths can be moved for tests/install_test.sh only; systemd starts
+# the unit with a clean environment, so on the device they are always these.
+SAVED=${OG_GOVERNOR_SAVED:-/run/origenesis-governor}
+CPUFREQ=${OG_GOVERNOR_CPUFREQ:-/sys/devices/system/cpu/cpufreq}
+
+case "${1:-}" in
+  start)
+    # Already started (no stop in between): keep the first saved values.
+    if [ ! -f "$SAVED" ]; then
+      : > "$SAVED.tmp"
+      for p in "$CPUFREQ"/policy*; do
+        [ -f "$p/scaling_governor" ] || continue
+        echo "$(basename "$p") $(cat "$p/scaling_governor")" >> "$SAVED.tmp"
+      done
+      mv "$SAVED.tmp" "$SAVED"
+    fi
+    for p in "$CPUFREQ"/policy*; do
+      [ -w "$p/scaling_governor" ] && echo performance > "$p/scaling_governor"
+    done
+    exit 0
+    ;;
+  stop)
+    [ -f "$SAVED" ] || exit 0
+    while read -r policy gov; do
+      case "$policy" in policy[0-9]*) ;; *) continue ;; esac
+      case "$gov" in *[!a-z]*|'') continue ;; esac
+      [ -w "$CPUFREQ/$policy/scaling_governor" ] && echo "$gov" > "$CPUFREQ/$policy/scaling_governor"
+    done < "$SAVED"
+    rm -f "$SAVED"
+    exit 0
+    ;;
+  *)
+    echo "usage: origenesis-governor start|stop" >&2
+    exit 2
+    ;;
+esac

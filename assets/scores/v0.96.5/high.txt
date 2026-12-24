@@ -1,0 +1,13 @@
+# 09 Tape Flute: the high end (E5 is the highest tape; above it one tape is sped up)
+unit beats
+tempo 72
+0  note A4 96 0.95
+1  note C5 96 0.95
+2  note D5 96 0.95
+3  note E5 96 0.95
+4  note G5 96 1.9
+6  note A5 96 1.9
+8  note E5 96 0.95
+9  note D5 96 0.95
+10 note C5 96 3.8
+15 end

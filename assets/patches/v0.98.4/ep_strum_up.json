@@ -1,0 +1,116 @@
+{
+  "format": 2,
+  "name": "EP STRUM UP",
+  "meta": {
+    "id": "be54c252-e471-4eac-895b-9fd4239f9784",
+    "category": "KEYS",
+    "tags": [
+      "epiano",
+      "soft"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.95",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8,
+    "mono_mode": "legato"
+  },
+  "gain_db": 5.5,
+  "channels": [
+    {
+      "mode": "fm",
+      "params": {
+        "algorithm": 4,
+        "op1_ratio": 1,
+        "op1_level": 1.0,
+        "op1_env": 1,
+        "op1_vel": 0.3,
+        "op2_ratio": 14,
+        "op2_level": 0.36,
+        "op2_env": 2,
+        "op2_vel": 0.8,
+        "op2_keyscale": 0.5,
+        "op3_ratio": 1,
+        "op3_level": 0.8,
+        "op3_env": 1,
+        "op3_detune": 4,
+        "op4_ratio": 1,
+        "op4_level": 0.7,
+        "op4_env": 3,
+        "op4_vel": 0.7,
+        "feedback": 0.025
+      },
+      "level": 0.8,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.6,
+        "env": {
+          "template": "adsr",
+          "a": 2,
+          "d": 2500,
+          "s": 0.0,
+          "r": 500
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2,
+          "v": 1
+        },
+        {
+          "t": 3000,
+          "v": 0.0,
+          "slope": 0.7
+        }
+      ]
+    },
+    {
+      "template": "perc",
+      "a": 1,
+      "d": 120
+    },
+    {
+      "template": "perc",
+      "a": 1,
+      "d": 900
+    }
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 0.8,
+      "depth": 0.4,
+      "mix": 0.35
+    },
+    "reverb": {
+      "size": 0.5,
+      "mix": 0.2
+    }
+  },
+  "perf": {
+    "key": {
+      "lock": 0,
+      "rows": 0,
+      "root": 0,
+      "scale": "Major",
+      "chord": 1,
+      "notes": 4,
+      "chord_type": 0,
+      "voicing": 0,
+      "voice_leading": false,
+      "strum_ms": 60,
+      "strum_dir": 0,
+      "memory": []
+    }
+  }
+}

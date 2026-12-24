@@ -1,0 +1,12 @@
+# 09 Tape Flute: chords (two hands), then one chord held past the 8 s tape length
+unit beats
+tempo 72
+0  note D3,A3,D4,F4 96 1.9
+2  note A#2,F3,A#3,D4 96 1.9
+4  note F3,A3,C4,F4 96 1.9
+6  note C3,G3,C4,E4 96 1.9
+8  note D3,A3,D4,F4,A4 100 3.8
+12 note G3,A#3,D4,G4 96 1.9
+14 note A2,E3,A3,C#4,E4 98 1.9
+16 note D3,A3,D4,F4 96 12
+29 end

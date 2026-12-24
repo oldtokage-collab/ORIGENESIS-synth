@@ -1,0 +1,3 @@
+# 09 Tape Flute: one long note, held past the 8 s of tape
+0 note D4 96 9.5
+10.5 end

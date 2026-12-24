@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "name": "VECTOR path pad",
+  "voice": {"voices": 8},
+  "gain_db": -10,
+  "channels": [
+    {
+      "mode": "vector",
+      "params": {"a_wave": "saw", "b_wave": "pulse", "b_shape": 0.3, "c_wave": "triangle", "c_tune": -12,
+                 "d_wave": "saw", "d_shape": 0.2, "d_tune": 12, "d_level": 0.6, "spread": 14,
+                 "path": 1, "path_points": 4, "path_loop": 1, "path_rate": 1.0,
+                 "p1_x": -0.8, "p1_y": 0.8, "p1_time_ms": 1500,
+                 "p2_x": 0.8, "p2_y": 0.6, "p2_time_ms": 2000,
+                 "p3_x": 0.6, "p3_y": -0.8, "p3_time_ms": 1500,
+                 "p4_x": -0.7, "p4_y": -0.5, "p4_time_ms": 2000},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.3, "env": {"template": "adsr", "a": 700, "d": 800, "s": 0.85, "r": 1800}},
+      "slots": [{"type": "filter", "params": {"filter_type": "lp24", "cutoff": 2200, "reso": 0.2, "keytrack": 0.4}}]
+    }
+  ],
+  "fx": {"chorus": {"rate": 0.3, "depth": 0.5, "mix": 0.35}, "reverb": {"size": 0.8, "damping": 0.5, "predelay_ms": 25, "mix": 0.3}}
+}

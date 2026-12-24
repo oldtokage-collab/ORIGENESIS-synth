@@ -1,0 +1,187 @@
+{
+  "format": 3,
+  "name": "46 Shimmer Comb Pad",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000045",
+    "category": "PAD",
+    "tags": [
+      "pad",
+      "shimmer",
+      "comb",
+      "additive",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -2,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 3,
+        "unison_detune": 12,
+        "drift": 0.25
+      },
+      "level": 0.5625,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 1100,
+            "reso": 0.125,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              700,
+              1,
+              0.375
+            ],
+            [
+              2000,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "additive",
+      "params": {
+        "partials": 24,
+        "shape_a": "saw",
+        "tilt_a": -0.5,
+        "shape_b": "square",
+        "stretch_b": 0.03125,
+        "morph": 0.25
+      },
+      "level": 0.375,
+      "transpose": 12,
+      "slots": [
+        {
+          "type": "comb",
+          "params": {
+            "freq": 523.25,
+            "keytrack": 1.0,
+            "feedback": 0.75,
+            "damping": 0.3125,
+            "mix": 0.375
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1500,
+              1,
+              0.375
+            ],
+            [
+              2500,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 0.09,
+      "key_restart": false,
+      "poly": false
+    },
+    {
+      "wave": "triangle",
+      "rate_hz": 0.04,
+      "key_restart": false,
+      "poly": false,
+      "phase": 0.25
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "b_mode1",
+      "amount": 0.25
+    },
+    {
+      "src": "lfo2",
+      "dest": "fx_multicomb_p1",
+      "amount": 0.125
+    },
+    {
+      "src": "lfo2",
+      "dest": "a_slot1_p1",
+      "amount": 0.125
+    },
+    {
+      "src": "modwheel",
+      "dest": "fx_multicomb_p4",
+      "amount": 0.25
+    },
+    {
+      "src": "modwheel",
+      "dest": "b_level",
+      "amount": 0.25
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "b_mode2",
+      "amount": 0.375
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "fx_multicomb_p1",
+      "amount": 0.25
+    },
+    {
+      "src": "modwheel",
+      "dest": "b_mode2",
+      "amount": 0.375
+    }
+  ],
+  "fx": {
+    "multicomb": {
+      "freq": 1046.5,
+      "feedback": 0.75,
+      "damping": 0.375,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "size": 0.8125,
+      "damping": 0.375,
+      "predelay_ms": 30,
+      "mix": 0.28125,
+      "width": 0.75
+    }
+  }
+}

@@ -1,0 +1,81 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: ORIGENESIS
+Comment: The license texts of the third-party parts are in
+ /usr/share/doc/origenesis/third_party/ and next to the fonts in
+ /usr/share/APPLaunch/share/origenesis/fonts/.
+
+Files: *
+Copyright: 2026 Tokagetchi
+License: Expat
+
+Files: usr/share/APPLaunch/share/origenesis/fonts/JetBrainsMono-*
+Copyright: 2020 The JetBrains Mono Project Authors
+License: OFL-1.1
+ See OFL-JetBrainsMono.txt next to the font.
+
+Files: usr/share/APPLaunch/share/origenesis/fonts/SpaceGrotesk-*
+Copyright: 2020 The Space Grotesk Project Authors
+License: OFL-1.1
+ See OFL-SpaceGrotesk.txt next to the font.
+
+Files: usr/share/APPLaunch/share/origenesis/fonts/NotoSans*
+Copyright: 2014-2021 Adobe
+License: OFL-1.1
+ See OFL-NotoSansJP.txt, OFL-NotoSansSC.txt and OFL-NotoSansTC.txt next to
+ the fonts.
+
+Files: third_party/miniaudio/*
+Copyright: David Reid
+License: Unlicense or MIT-0
+ See third_party/miniaudio.LICENSE.
+
+Files: third_party/nlohmann/*
+Copyright: 2013-2023 Niels Lohmann <https://nlohmann.me>
+License: Expat
+ See third_party/nlohmann.LICENSE.
+
+Files: third_party/qrcodegen/*
+Copyright: Project Nayuki
+License: Expat
+ See third_party/qrcodegen.LICENSE.
+
+Files: third_party/zxing-cpp/*
+Copyright: 2016-2026 Axel Waggershauser and ZXing-C++ contributors
+License: Apache-2.0
+ See third_party/zxing-cpp.LICENSE.
+
+Files: third_party/zxing-cpp/src/Utf.cpp
+Copyright: 2016 Nu-book Inc.
+ 2021 gitlost
+ 2022 Axel Waggershauser
+ 2008-2009 Bjoern Hoehrmann (the UTF-8 decoder)
+License: Apache-2.0 and Expat
+ See third_party/zxing-cpp.LICENSE; the UTF-8 decoder is under the Expat
+ license below.
+
+Files: third_party/stb/*
+Copyright: Sean Barrett
+License: public-domain or Expat
+ See third_party/stb.LICENSE.
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+Comment: og_zero also contains parts of libstdc++ and libgcc (GCC), which are
+ under GPL-3.0-or-later with the GCC Runtime Library Exception 3.1.

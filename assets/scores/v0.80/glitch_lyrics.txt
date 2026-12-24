@@ -1,0 +1,26 @@
+# GLITCH (buffer repeats and reverses) cuts the sung words apart.
+unit beats
+tempo 110
+0    glitch on on
+0    glitch prob 50
+0    glitch buffer random
+0    glitch amount 70
+0    glitch rate 1/16
+0    note C3 105 0.9
+1    note C3 105 0.9
+2    note D#3 105 0.9
+3    note C3 105 0.9
+4    note G3 105 0.9
+5    note F3 105 0.9
+6    note D#3 105 0.9
+7    note C3 105 1.8
+9    lyrics_reset
+9    note C3 105 0.9
+10   note C3 105 0.9
+11   note D#3 105 0.9
+12   note C3 105 0.9
+13   note G3 105 0.9
+14   note F3 105 0.9
+15   note D#3 105 0.9
+16   note C3 105 1.8
+19.5 end

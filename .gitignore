@@ -1,0 +1,15 @@
+/build/
+/build-*/
+*.o
+*.a
+.vscode/
+.idea/
+releases/
+/devdocs/
+/third_party/SDL3/
+/screenshots/
+/scripts/zero/host.local
+/tools/.venv-playwright/
+/scripts/store/maintainer.local
+__pycache__/
+*.pyc

@@ -1,0 +1,43 @@
+{
+  "format": 2,
+  "name": "01 Sampler EPiano Multi",
+  "channels": [
+    {
+      "mode": "sampler",
+      "params": {
+        "play_mode": "oneshot"
+      },
+      "amp": {
+        "vel_sens": 0.6,
+        "env": {
+          "template": "adsr",
+          "a": 1,
+          "d": 3000,
+          "s": 1.0,
+          "r": 250
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source": "../../samples/epiano_c3.wav",
+      "root": 48,
+      "low": 0,
+      "high": 53
+    },
+    {
+      "source": "../../samples/epiano_c4.wav",
+      "root": 60,
+      "low": 54,
+      "high": 65
+    },
+    {
+      "source": "../../samples/epiano_c5.wav",
+      "root": 72,
+      "low": 66,
+      "high": 127
+    }
+  ],
+  "gain_db": 6
+}

@@ -1,0 +1,35 @@
+{
+  "format": 2,
+  "name": "07 Image Synth Export",
+  "channels": [
+    {
+      "mode": "sampler",
+      "params": {
+        "play_mode": "loop",
+        "loop_start": 0.1,
+        "loop_end": 0.9,
+        "loop_xfade_ms": 200
+      },
+      "amp": {
+        "vel_sens": 0.3,
+        "env": {
+          "template": "adsr",
+          "a": 200,
+          "d": 400,
+          "s": 0.9,
+          "r": 900
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source": "imagesynth:../../images/sweeps.png?seconds=4&rows=96&low_hz=100&high_hz=5000&gamma=1.5&loop=0",
+      "root": 60
+    }
+  ],
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -2
+}

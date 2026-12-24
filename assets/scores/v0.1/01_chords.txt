@@ -1,0 +1,6 @@
+# C - Am - F - G, one chord per second, with a velocity accent.
+tempo 120
+0.0 note C3,E4,G4,C5 100 0.9
+1.0 note A2,E4,A4,C5 70 0.9
+2.0 note F2,F4,A4,C5 110 0.9
+3.0 note G2,D4,G4,B4 85 1.6

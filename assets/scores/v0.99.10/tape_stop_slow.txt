@@ -1,0 +1,12 @@
+# v0.99.10 A/B: Tape Stop STOP over 4000 ms (CURVE 0: the pitch falls slowly
+# all the way down), START TIME 2000 ms, on a held pad chord.
+unit seconds
+0    tape mode stop
+0    tape stop_ms 4000
+0    tape start_ms 2000
+0    tape curve 0
+0    on C4,E4,G4,B4 100
+1.5  tapestop on
+6.5  tapestop off
+9.5  off C4,E4,G4,B4
+10   end

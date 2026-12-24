@@ -1,0 +1,6 @@
+# The phrase of 04 resampled (with delay / reverb), stretched x2 (granular,
+# pitch kept), faded, normalized: played by the Sampler at three pitches.
+0 note C4 100 2.8
+3 note G3 100 2.8
+6 note C3,G3 100 3
+9.5 end

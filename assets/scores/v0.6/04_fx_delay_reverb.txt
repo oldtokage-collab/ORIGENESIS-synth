@@ -1,0 +1,26 @@
+# Ping-pong delay (dotted 1/8, synced) and reverb. At beat 4 the Delay and
+# Reverb shortcuts close their inputs: the last notes keep echoing and the
+# tail dies away naturally while new notes sound dry. Back on at beat 10.
+unit beats
+tempo 120
+0.0 note E4 100 0.25
+0.5 note B3 100 0.25
+1.0 note G4 100 0.25
+1.5 note D4 100 0.25
+2.0 note A4 100 0.25
+2.5 note E4 100 0.25
+3.0 note B4 100 0.25
+3.5 note F#4 100 0.25
+4 bypass delay on
+4 bypass reverb on
+4.0 note E4 100 0.25
+4.5 note G4 100 0.25
+5.0 note B4 100 0.25
+5.5 note D5 100 0.25
+10 bypass delay off
+10 bypass reverb off
+10.0 note E4 100 0.25
+10.5 note B3 100 0.25
+11.0 note G4 100 0.25
+11.5 note D4 100 0.25
+16 end

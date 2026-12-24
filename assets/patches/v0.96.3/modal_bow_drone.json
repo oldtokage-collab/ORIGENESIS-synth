@@ -1,0 +1,20 @@
+{
+  "format": 2,
+  "name": "MODAL bow drone",
+  "voice": {"voices": 8},
+  "gain_db": 3,
+  "channels": [
+    {
+      "mode": "modal",
+      "params": {"material": "glass", "exciter": "bow", "hardness": 0.45, "bow_pressure": 0.35, "decay_ms": 2500, "damp": 0.35,
+                 "bright": 0.5, "position": 0.35, "modes": "16", "space": 0.6, "exc_level": 0.7},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 5, "d": 300, "s": 1.0, "r": 4000}}
+    }
+  ],
+  "lfos": [{"wave": "sine", "rate_hz": 0.11, "poly": true, "key_restart": false},
+           {"wave": "sine", "rate_hz": 0.07, "poly": false, "key_restart": false}],
+  "matrix": [{"src": "lfo1", "dest": "a_mode7", "amount": 0.25}, {"src": "lfo2", "dest": "a_mode4", "amount": 0.3},
+             {"src": "modwheel", "dest": "a_mode8", "amount": 0.6}],
+  "fx": {"reverb": {"size": 0.8, "damping": 0.4, "predelay_ms": 20, "mix": 0.25}}
+}

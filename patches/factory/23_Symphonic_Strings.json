@@ -1,0 +1,100 @@
+{
+  "format": 3,
+  "name": "23 Symphonic Strings",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000022",
+    "category": "STRINGS",
+    "tags": ["strings", "warm", "ambient", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -3,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 3,
+        "unison_detune": 12,
+        "drift": 0.25
+      },
+      "level": 0.5,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 3500,
+            "keytrack": 0.5
+          }
+        },
+        {
+          "type": "imagefilter",
+          "params": {
+            "source": "curve",
+            "bands": 16
+          },
+          "curve": [[0, -24], [0.375, 3], [0.75, 3], [1, -18]]
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [[0, 0], [250, 1, 0.375], [600, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "exciter": "bow",
+        "bow_pressure": 0.5,
+        "decay_ms": 4000,
+        "damp": 0.25,
+        "bright": 0.625,
+        "position": 0.125,
+        "space": 0.25
+      },
+      "level": 0.4375,
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [250, 1, 0.375], [600, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 5.5,
+      "fade_ms": 600
+    }
+  ],
+  "matrix": [
+    {"src": "lfo1", "dest": "pitch", "amount": 0.00390625},
+    {"src": "modwheel", "dest": "a_slot1_p1", "amount": 0.25},
+    {"src": "modwheel", "dest": "b_mode8", "amount": 0.375},
+    {"src": "imu_tilt_x", "dest": "fx_chorus_p2", "amount": 0.375},
+    {"src": "imu_tilt_y", "dest": "a_slot2_p3", "amount": 0.25}
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 0.375,
+      "depth": 0.375,
+      "mix": 0.25
+    },
+    "reverb": {
+      "size": 0.75,
+      "mix": 0.25
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "format": 3,
+  "name": "08 Jazz Drawbar Organ",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000007",
+    "category": "ORGAN",
+    "tags": ["organ", "tonewheel", "warm", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 0.5,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "algorithm": 7,
+        "op1_ratio": 0.5,
+        "op1_level": 0.75,
+        "op2_ratio": 1.5,
+        "op2_level": 0.75,
+        "op3_level": 0.75,
+        "op4_ratio": 3.0,
+        "op4_level": 0.75,
+        "op4_vel": 0.375,
+        "op4_env": 1
+      },
+      "level": 0.625,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 4500,
+            "reso": 0
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [3, 1], [60, 0]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "noise_pink"
+      },
+      "level": 0.1875,
+      "amp": {
+        "vel_sens": 0.75,
+        "env": {
+          "points": [[0, 0], [1, 1], [16, 0, 0.5]],
+          "sustain": -1
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 0], [1, 1], [700, 0, 0.625]],
+      "sustain": -1
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 0.75,
+      "key_restart": false,
+      "poly": false
+    },
+    {
+      "rate_hz": 0.625,
+      "key_restart": false,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {"src": "modwheel", "dest": "lfo1_rate", "amount": 1.0},
+    {"src": "modwheel", "dest": "lfo2_rate", "amount": 1.0},
+    {"src": "modwheel", "dest": "fx_chorus_p1", "amount": 0.75},
+    {"src": "lfo1", "dest": "pan", "amount": 0.25},
+    {"src": "lfo1", "dest": "a_slot1_p1", "amount": 0.0625},
+    {"src": "lfo2", "dest": "level", "amount": 0.125},
+    {"src": "imu_tilt_x", "dest": "a_mode4", "amount": 0.5},
+    {"src": "imu_tilt_y", "dest": "a_slot1_p1", "amount": 0.25},
+    {"src": "aftertouch", "dest": "a_mode4", "amount": 0.5}
+  ],
+  "fx": {
+    "drive": {
+      "drive": 0.25,
+      "mix": 0.1875
+    },
+    "chorus": {
+      "rate": 0.625,
+      "depth": 0.25,
+      "mix": 0.3125
+    },
+    "reverb": {
+      "size": 0.5,
+      "mix": 0.1875
+    }
+  }
+}

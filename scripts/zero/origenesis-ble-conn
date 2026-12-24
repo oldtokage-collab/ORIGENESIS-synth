@@ -1,0 +1,66 @@
+#!/bin/sh
+# Keeps a BLE-MIDI connection at a 15 ms interval (v0.98.6.3.1, SPEC 15).
+#
+# An iPhone asks for 7.5 ms once it finds the MIDI service, and the kernel
+# accepts that by itself (as a peripheral it can not refuse a short one). On
+# the Cardputer Zero (Bluetooth and Wi-Fi on one chip) 7.5 ms lost the link
+# after 2 - 21 minutes ("Instant Passed"); 15 ms held and still felt quick.
+# A peripheral asks for another interval with the HCI command LE Connection
+# Update, which needs root (CAP_NET_RAW): so this small service, not og_zero.
+#
+# Every 2 s it lists the connections (hcitool con); 4 s after an LE
+# connection where we are the peripheral appears (after the phone's own
+# request), it asks once for 15 ms. Nothing else is touched.
+#
+# SET > MIDI > BLE > BLE LATENCY (v0.98.6.3.1): og_zero writes "low" or
+# "stable" to $XDG_RUNTIME_DIR/origenesis-ble-latency (/run/user/<uid>, its
+# user's own 0700 folder). This service reads it only when it is a regular
+# file (not a link) owned by the user og_zero runs as, compares the word, and
+# runs nothing from it. LOW: the phone's 7.5 ms is left alone (STABLE again
+# while connected: asked then). No file, or og_zero not running: STABLE.
+#
+# Installed by origenesis-ble-setup install (to /usr/local/sbin, with
+# origenesis-ble-conn.service), removed by origenesis-ble-setup remove.
+
+INTERVAL=12   # 1.25 ms units: 15 ms
+DELAY=4       # s after the connection appears
+SEEN=""       # "handle:first-seen-s" of the connections being watched
+DONE=""       # handles already asked
+
+low_latency() {
+  pid=$(pgrep -x og_zero | head -n 1)
+  [ -n "$pid" ] || return 1
+  uid=$(stat -c %u "/proc/$pid" 2>/dev/null) || return 1
+  f="/run/user/$uid/origenesis-ble-latency"
+  [ -f "$f" ] && [ ! -L "$f" ] || return 1
+  [ "$(stat -c %u "$f" 2>/dev/null)" = "$uid" ] || return 1
+  [ "$(head -c 16 "$f" | head -n 1)" = "low" ]
+}
+
+while true; do
+  now=$(cut -d. -f1 /proc/uptime)
+  if low_latency; then low=1; else low=0; fi
+  handles=$(hcitool con 2>/dev/null | awk '/ LE / && /PERIPHERAL/ { for (i = 1; i <= NF; i++) if ($i == "handle") print $(i + 1) }')
+  seen=""
+  done_now=""
+  for h in $handles; do
+    first=$(printf '%s\n' $SEEN | awk -F: -v h="$h" '$1 == h { print $2 }')
+    [ -n "$first" ] || first=$now
+    seen="$seen $h:$first"
+    if printf '%s\n' $DONE | grep -qx "$h"; then
+      done_now="$done_now $h"
+    elif [ "$low" = 1 ]; then
+      :  # LOW: not asked (and not marked, so STABLE later still asks)
+    elif [ $((now - first)) -ge $DELAY ]; then
+      if hcitool lecup --handle "$h" --min $INTERVAL --max $INTERVAL --latency 0 --timeout 400 > /dev/null 2>&1; then
+        echo "handle $h: asked for 15 ms"
+      else
+        echo "handle $h: lecup failed"
+      fi
+      done_now="$done_now $h"
+    fi
+  done
+  SEEN=$seen
+  DONE=$done_now   # handles that went are forgotten (a new connection may reuse the number)
+  sleep 2
+done

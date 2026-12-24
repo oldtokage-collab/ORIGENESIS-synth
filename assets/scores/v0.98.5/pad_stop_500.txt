@@ -1,0 +1,12 @@
+# Tape Stop on a held pad chord (v0.98.5): STOP TIME 500 ms, START TIME 1000 ms,
+# CURVE 0, MODE stop; pressed at 2 s, let go at 3.5 s.
+unit seconds
+0    tape mode stop
+0    tape stop_ms 500
+0    tape start_ms 1000
+0    tape curve 0
+0    on C4,E4,G4,B4 100
+2   tapestop on
+3.5   tapestop off
+9    off C4,E4,G4,B4
+11   end

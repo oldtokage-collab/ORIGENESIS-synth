@@ -1,0 +1,4 @@
+# The slave (Main) sweeps up two octaves and back while the master stays at
+# the note pitch (envelope 1 -> pitch and -> mod ratio, looping while held).
+0.0 note A2 100 3.0
+3.2 note E3 100 0.8

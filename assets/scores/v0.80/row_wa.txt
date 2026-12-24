@@ -1,0 +1,6 @@
+# Row: wa wo n (one syllable per note, C3, 0.6 s each)
+lyrics wa wo n
+0.05 note C3 100 0.6
+0.8 note C3 100 0.6
+1.55 note C3 100 0.6
+2.7 end

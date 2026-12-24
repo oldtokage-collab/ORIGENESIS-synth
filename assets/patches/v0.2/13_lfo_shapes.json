@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "name": "13 LFO Shapes",
+  "voice": {
+    "voices": 4,
+    "mono_mode": "legato"
+  },
+  "gain_db": 0,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "triangle"
+      },
+      "level": 0.8,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "adsr",
+          "a": 5,
+          "d": 300,
+          "s": 0.8,
+          "r": 300
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 3000,
+            "reso": 0.3,
+            "keytrack": 0,
+            "drive": 0
+          }
+        }
+      ]
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "sample_hold",
+      "sync": true,
+      "sync_beats": 0.25,
+      "poly": true,
+      "key_restart": true
+    },
+    {
+      "wave": "saw",
+      "rate_hz": 0.5,
+      "poly": false,
+      "key_restart": false
+    },
+    {
+      "wave": "square",
+      "sync": true,
+      "sync_beats": 0.5,
+      "poly": false,
+      "key_restart": true
+    },
+    {
+      "wave": "sine",
+      "rate_hz": 5.5,
+      "poly": true,
+      "key_restart": true,
+      "fade_ms": 800
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_slot1_p1",
+      "amount": 0.25
+    },
+    {
+      "src": "lfo2",
+      "dest": "pan",
+      "amount": 0.8
+    },
+    {
+      "src": "lfo3",
+      "dest": "a_level",
+      "amount": 0.25
+    },
+    {
+      "src": "lfo4",
+      "dest": "pitch",
+      "amount": 0.012
+    }
+  ]
+}

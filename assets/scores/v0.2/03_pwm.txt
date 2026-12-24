@@ -1,0 +1,2 @@
+# Two mono LFOs move the pulse widths of channel A and B (an octave down).
+0.0 note C3,G3,D4 100 3.6

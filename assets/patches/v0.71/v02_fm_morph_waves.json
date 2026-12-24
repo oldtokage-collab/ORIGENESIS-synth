@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "name": "09 FM Morph Waves (v0.71 level)",
+  "voice": {
+    "voices": 8,
+    "mono_mode": "legato"
+  },
+  "gain_db": 3,
+  "channels": [
+    {
+      "mode": "fm",
+      "params": {
+        "algorithm": 7,
+        "op1_ratio": 1,
+        "op1_level": 0.9,
+        "op2_ratio": 2,
+        "op2_level": 0.5,
+        "op3_ratio": 3,
+        "op3_level": 0.35,
+        "op4_ratio": 0.5,
+        "op4_level": 0.6,
+        "morph": -0.0
+      },
+      "level": 0.8,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "adsr",
+          "a": 40,
+          "d": 600,
+          "s": 0.85,
+          "r": 800
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 5000,
+            "reso": 0.1,
+            "keytrack": 0,
+            "drive": 0
+          }
+        }
+      ]
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "sine",
+      "rate_hz": 0.25,
+      "poly": false,
+      "key_restart": true,
+      "phase": 0.75
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_mode8",
+      "amount": 0.5
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_mode8",
+      "amount": 0.5
+    }
+  ]
+}

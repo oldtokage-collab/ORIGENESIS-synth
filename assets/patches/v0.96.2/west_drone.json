@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "name": "WEST drone",
+  "voice": {"voices": 4},
+  "gain_db": -9,
+  "channels": [
+    {
+      "mode": "west",
+      "params": {"shape": 0.3, "mod_wave": "triangle", "mod_track": "fixed", "mod_freq": 0.17, "fm": 0.06, "am": 0.7,
+                 "fold": 0.6, "symmetry": 0.35, "stages": 6, "lpg_mode": "lpf", "strike": 0.0, "decay_ms": 1500, "open": 0.7},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 1500, "d": 500, "s": 1.0, "r": 3000}}
+    }
+  ],
+  "lfos": [{"wave": "sine", "rate_hz": 0.05, "poly": false, "key_restart": false}],
+  "matrix": [{"src": "lfo1", "dest": "a_mode2", "amount": 0.4}, {"src": "lfo1", "dest": "a_mode5", "amount": 0.25}],
+  "fx": {"reverb": {"size": 0.85, "damping": 0.4, "predelay_ms": 20, "mix": 0.3}}
+}

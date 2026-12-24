@@ -1,0 +1,117 @@
+{
+  "format": 3,
+  "name": "05 Reed Electric Piano",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000005",
+    "category": "KEYS",
+    "tags": ["ep", "reed", "drive", "retro", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.15",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -1.25,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "sine",
+        "main_pw": 0.3125,
+        "config": "double",
+        "mod_wave": "triangle",
+        "mod_pw": 0.25,
+        "mod_ratio": 2.0,
+        "mod_level": 0.375
+      },
+      "level": 0.6875,
+      "slots": [
+        {
+          "type": "shaper",
+          "params": {
+            "drive": 0.25,
+            "bias": 0.125,
+            "mix": 0.625
+          }
+        },
+        {
+          "type": "formant",
+          "params": {
+            "vowel": 0.125,
+            "shift": 1.5,
+            "mix": 0.25
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.6875,
+        "env": {
+          "points": [[0, 0], [2, 1], [1000, 0.4375, 0.375], [4800, 0, 0.375], [240, 0, 0.5]],
+          "sustain": 3
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "algorithm": 4,
+        "op1_level": 0.875,
+        "op2_level": 0.3125,
+        "op2_vel": 0.875,
+        "op2_env": 1,
+        "op3_detune": -2.5,
+        "op3_level": 0.4375,
+        "op4_ratio": 5.0,
+        "op4_level": 0.3125,
+        "op4_vel": 0.9375,
+        "op4_env": 2,
+        "feedback": 0.0625
+      },
+      "level": 0.375,
+      "amp": {
+        "vel_sens": 0.75,
+        "env": {
+          "points": [[0, 0], [2, 1], [1000, 0.4375, 0.375], [4800, 0, 0.375], [240, 0, 0.5]],
+          "sustain": 3
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 0], [1, 1], [2400, 0, 0.375]],
+      "sustain": -1
+    },
+    {
+      "points": [[0, 0], [1, 1], [140, 0, 0.625]],
+      "sustain": -1
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 5.5,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {"src": "velocity", "dest": "a_slot1_p1", "amount": 0.4375},
+    {"src": "velocity", "dest": "a_mode1", "amount": -0.1875},
+    {"src": "lfo1", "dest": "level", "amount": 0.125},
+    {"src": "lfo1", "dest": "level", "via": "modwheel", "amount": 0.4375},
+    {"src": "imu_tilt_y", "dest": "a_slot2_p2", "amount": 0.375},
+    {"src": "imu_tilt_x", "dest": "lfo1_rate", "amount": 0.5}
+  ],
+  "fx": {
+    "drive": {
+      "drive": 0.25,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "size": 0.375,
+      "mix": 0.125
+    }
+  }
+}

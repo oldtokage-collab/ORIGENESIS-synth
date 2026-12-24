@@ -1,0 +1,67 @@
+{
+  "format": 2,
+  "name": "02 Additive Bells",
+  "channels": [
+    {
+      "mode": "additive",
+      "params": {
+        "partials": 32,
+        "shape_a": "saw",
+        "tilt_a": -0.2,
+        "stretch_a": 0.12,
+        "shape_b": "triangle",
+        "stretch_b": 0.12,
+        "morph": 0.0
+      },
+      "amp": {
+        "vel_sens": 0.4,
+        "env": {
+          "template": "perc",
+          "a": 1,
+          "d": 2800
+        }
+      }
+    },
+    {
+      "mode": "additive",
+      "params": {
+        "partials": 16,
+        "shape_a": "sine",
+        "shape_b": "sine"
+      },
+      "level": 0.5,
+      "transpose": -12,
+      "amp": {
+        "vel_sens": 0.4,
+        "env": {
+          "template": "perc",
+          "a": 2,
+          "d": 3500
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "template": "perc",
+      "a": 1,
+      "d": 900
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "a_mode1",
+      "amount": 1.0
+    },
+    {
+      "src": "velocity",
+      "dest": "a_mode2",
+      "amount": 0.4
+    }
+  ],
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -5
+}

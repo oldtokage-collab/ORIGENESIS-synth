@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "name": "11 Wavetable WAV Table",
+  "channels": [
+    {
+      "mode": "wavetable",
+      "params": {
+        "table": 1,
+        "position": 0.0
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 4000,
+            "reso": 0.3,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.4,
+        "env": {
+          "template": "adsr",
+          "a": 3,
+          "d": 400,
+          "s": 0.7,
+          "r": 300
+        }
+      }
+    }
+  ],
+  "tables": [
+    {
+      "source": "../../tables/sweep_table.wav",
+      "normalize": "row"
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 10,
+          "v": 0.0
+        },
+        {
+          "t": 1500,
+          "v": 1.0,
+          "slope": -0.4
+        }
+      ],
+      "loop_mode": "held",
+      "loop_start": 0,
+      "loop_end": 2
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "a_mode1",
+      "amount": 1.0
+    }
+  ],
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": -1
+}

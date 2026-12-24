@@ -1,0 +1,5 @@
+# the same change without a morph (the usual 15 ms fade and swap), for comparison
+0    on 48,55,60,64 90
+3    patch ../../patches/v0.97.1.4/va_bright.json
+3.1  on 48,55,60,64 90
+11   off 48,55,60,64

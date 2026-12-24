@@ -1,0 +1,46 @@
+{
+  "format": 2,
+  "name": "02 Sampler Loop Xfade",
+  "channels": [
+    {
+      "mode": "sampler",
+      "params": {
+        "play_mode": "loop",
+        "start": 0.0,
+        "loop_start": 0.42,
+        "loop_end": 0.62,
+        "loop_xfade_ms": 120
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 5000,
+            "reso": 0.1
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.2,
+        "env": {
+          "template": "adsr",
+          "a": 5,
+          "d": 500,
+          "s": 1.0,
+          "r": 700
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source": "../../tapes/strings_c4.wav",
+      "root": 60
+    }
+  ],
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": 2
+}

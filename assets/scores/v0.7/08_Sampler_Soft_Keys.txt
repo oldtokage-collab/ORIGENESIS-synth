@@ -1,0 +1,6 @@
+0 note C3 90 0.8
+0.5 note E4 80 0.8
+1 note G4 85 0.8
+1.5 note C5 95 1.5
+3.3 note F3,A4,C5 100 2
+6 end

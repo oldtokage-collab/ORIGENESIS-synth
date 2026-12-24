@@ -1,0 +1,23 @@
+# Factory proposal 18: the lyrics on chords, then a melody over a held chord; the mod wheel sharpens Q at the end
+unit beats
+tempo 84
+0     note C3,E3,G3 100 0.9
+1     note A2,C3,E3 90 0.9
+2     note F2,A2,C3 100 0.9
+3     note G2,B2,D3 90 0.9
+4     note E2,G2,C3 100 0.9
+5     note C2,E2,G2,C3 105 2.6
+8     note G3 110 0.45
+8.5   note A3 90 0.45
+9     note C4 110 0.9
+10    note B3 95 0.45
+10.5  note G3 105 0.45
+11    note E3 100 0.9
+12    cc 1 0
+12    note C3,G3,C4,E4 110 5
+13    cc 1 40
+14    cc 1 80
+15    cc 1 127
+16    cc 1 60
+17    cc 1 0
+18.5 end

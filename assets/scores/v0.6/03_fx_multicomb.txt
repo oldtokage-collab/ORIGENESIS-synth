@@ -1,0 +1,12 @@
+# Short plucks ringing through six parallel combs (110..220 Hz, alternating
+# left / right): metallic resonances.
+unit beats
+tempo 100
+0 note C3 110 0.2
+1 note G3 100 0.2
+2 note Eb4 100 0.2
+3 note C3,G3 110 0.2
+4 note F3 100 0.2
+5 note Ab3 100 0.2
+6 note C4,Eb4 110 0.2
+8 end

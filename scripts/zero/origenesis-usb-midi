@@ -1,0 +1,103 @@
+#!/bin/sh
+# ORIGENESIS as a USB MIDI device (v0.98.6.2, SPEC 15): a USB gadget made with
+# configfs (libcomposite + the MIDI function f_midi), bound to the CM0's USB
+# controller (dwc2, dr_mode otg). With the USB switch on Slave (left / up) and
+# USB-C2 to a PC or an iPhone, the host sees a class-compliant USB MIDI device
+# "ORIGENESIS" (no driver); on Host the gadget waits and nothing changes.
+# Inside the device, og_zero sees it as an ALSA MIDI port (client "f_midi"),
+# shown as "USB (PC)".
+#
+# Run by the system service origenesis-usb-midi.service (root):
+#   origenesis-usb-midi start   make the gadget and bind it (if the controller is free)
+#   origenesis-usb-midi stop    unbind and remove it
+#   origenesis-usb-midi status  what is there now
+#
+# Installed to /usr/local/sbin (root's), never run from ~/ORIGENESIS/bin.
+# M5's ADB (Settings > Developer) uses the same controller: while another
+# gadget holds it, this one is not bound (start says so and exits 0).
+
+G=/sys/kernel/config/usb_gadget/origenesis
+VID=0x1d6b   # Linux Foundation
+PID=0x0104   # Multifunction Composite Gadget (for personal use; a pid.codes id before v1.0)
+
+udc() { ls /sys/class/udc 2>/dev/null | head -n 1; }
+
+serial() {
+  if [ -r /etc/machine-id ]; then
+    printf 'ORIGENESIS-%s' "$(sha256sum < /etc/machine-id | cut -c1-8)"
+  else
+    printf 'ORIGENESIS-0000'
+  fi
+}
+
+setup() {
+  mkdir -p "$G" || return 1
+  echo "$VID" > "$G/idVendor"
+  echo "$PID" > "$G/idProduct"
+  echo 0x0100 > "$G/bcdDevice"
+  echo 0x0200 > "$G/bcdUSB"
+  mkdir -p "$G/strings/0x409"
+  echo "ORIGENESIS" > "$G/strings/0x409/manufacturer"
+  echo "ORIGENESIS" > "$G/strings/0x409/product"
+  serial > "$G/strings/0x409/serialnumber"
+  # One MIDI port each way.
+  mkdir -p "$G/functions/midi.usb0"
+  echo 1 > "$G/functions/midi.usb0/in_ports"
+  echo 1 > "$G/functions/midi.usb0/out_ports"
+  echo "ORIGENESIS" > "$G/functions/midi.usb0/id"
+  mkdir -p "$G/configs/c.1/strings/0x409"
+  echo "MIDI" > "$G/configs/c.1/strings/0x409/configuration"
+  # Self-powered (it has its battery), 2 mA asked: iOS refuses devices that
+  # ask for more than it gives (the device still charges from USB-C2).
+  echo 0xc0 > "$G/configs/c.1/bmAttributes"
+  echo 2 > "$G/configs/c.1/MaxPower"
+  [ -e "$G/configs/c.1/midi.usb0" ] || ln -s "$G/functions/midi.usb0" "$G/configs/c.1/"
+}
+
+start() {
+  U=$(udc)
+  if [ -z "$U" ]; then
+    echo "origenesis-usb-midi: no USB device controller (dtoverlay=dwc2?)"
+    return 0
+  fi
+  modprobe libcomposite 2>/dev/null
+  modprobe usb_f_midi 2>/dev/null
+  for f in /sys/kernel/config/usb_gadget/*/UDC; do
+    [ -f "$f" ] || continue
+    [ "$f" = "$G/UDC" ] && continue
+    if [ -n "$(cat "$f" 2>/dev/null)" ]; then
+      echo "origenesis-usb-midi: $U is used by $(dirname "$f") (M5's ADB?): not bound"
+      return 0
+    fi
+  done
+  [ -d "$G/functions/midi.usb0" ] || setup || { echo "origenesis-usb-midi: configfs refused the gadget"; return 1; }
+  if [ -z "$(cat "$G/UDC" 2>/dev/null)" ]; then
+    echo "$U" > "$G/UDC" || { echo "origenesis-usb-midi: $U refused the gadget"; return 1; }
+  fi
+  echo "origenesis-usb-midi: bound to $U ($(cat "/sys/class/udc/$U/state" 2>/dev/null))"
+}
+
+stop() {
+  [ -d "$G" ] || return 0
+  echo "" > "$G/UDC" 2>/dev/null
+  rm -f "$G/configs/c.1/midi.usb0"
+  rmdir "$G/configs/c.1/strings/0x409" "$G/configs/c.1" "$G/functions/midi.usb0" "$G/strings/0x409" "$G" 2>/dev/null
+  echo "origenesis-usb-midi: removed"
+}
+
+status() {
+  U=$(udc)
+  if [ -d "$G" ]; then
+    echo "gadget: $G, bound to '$(cat "$G/UDC" 2>/dev/null)'"
+  else
+    echo "gadget: none"
+  fi
+  [ -n "$U" ] && echo "controller $U: $(cat "/sys/class/udc/$U/state" 2>/dev/null)"
+}
+
+case "$1" in
+  start) start ;;
+  stop) stop ;;
+  status) status ;;
+  *) echo "usage: $0 start|stop|status" >&2; exit 2 ;;
+esac

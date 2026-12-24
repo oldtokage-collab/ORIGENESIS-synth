@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "name": "15 West Wood Pong",
+  "meta": {"category": "PLUCK", "tags": ["west", "lpg", "wood"], "author": "ORIGENESIS", "app_version": "0.96.2"},
+  "voice": {"voices": 8},
+  "gain_db": 0,
+  "channels": [
+    {
+      "mode": "west",
+      "params": {"shape": 0.15, "mod_ratio": 3.0, "fm": 0.12, "fold": 0.22, "symmetry": 0.1, "stages": 3,
+                 "lpg_mode": "both", "strike": 1.0, "decay_ms": 320, "open": 0.0},
+      "level": 0.9,
+      "amp": {"vel_sens": 0.2, "env": {"template": "adsr", "a": 1, "d": 300, "s": 1.0, "r": 1500}}
+    }
+  ],
+  "matrix": [{"src": "velocity", "dest": "a_mode1", "amount": 0.25}],
+  "fx": {"reverb": {"size": 0.5, "damping": 0.6, "predelay_ms": 10, "mix": 0.18}}
+}

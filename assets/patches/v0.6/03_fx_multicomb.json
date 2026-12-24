@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "name": "03 FX MultiComb",
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 6,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 3,
+        "unison_detune": 12,
+        "unison_spread": 0.6
+      },
+      "level": 0.8,
+      "amp": {
+        "vel_sens": 0.4,
+        "env": {
+          "template": "adsr",
+          "a": 2,
+          "d": 260,
+          "s": 0.25,
+          "r": 180
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 350,
+            "reso": 0.45,
+            "keytrack": 0.5
+          }
+        }
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 3,
+          "v": 1
+        },
+        {
+          "t": 220,
+          "v": 0.1,
+          "slope": 0.6
+        }
+      ],
+      "sustain": 2
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "a_slot1_p1",
+      "amount": 0.55
+    },
+    {
+      "src": "velocity",
+      "dest": "a_slot1_p1",
+      "amount": 0.1
+    }
+  ],
+  "fx": {
+    "multicomb": {
+      "count": 6,
+      "freq": 110,
+      "spread": 2.0,
+      "feedback": 0.9,
+      "damping": 0.25,
+      "mix": 0.7
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "format": 3,
+  "name": "24 Solo Bowed Cello",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000023",
+    "category": "STRINGS",
+    "tags": ["strings", "cello", "acoustic", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 4
+  },
+  "gain_db": -8,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "exciter": "bow",
+        "bow_pressure": 0.625,
+        "decay_ms": 5000,
+        "damp": 0.25,
+        "bright": 0.625,
+        "position": 0.125,
+        "modes": "24",
+        "space": 0.125
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "source": "curve",
+            "bands": 16
+          },
+          "curve": [[0, -24], [0.25, 0], [0.3125, 6], [0.5625, 3], [0.6875, 4.5], [1, -18]]
+        },
+        {
+          "type": "formant",
+          "params": {
+            "vowel": 0.75,
+            "mix": 0.25
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [[0, 0], [120, 1, 0.375], [300, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw"
+      },
+      "level": 0.25,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 1500,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [[0, 0], [120, 1, 0.375], [300, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 5.25,
+      "fade_ms": 500
+    }
+  ],
+  "matrix": [
+    {"src": "lfo1", "dest": "pitch", "amount": 0.0078125},
+    {"src": "lfo1", "dest": "pitch", "via": "modwheel", "amount": 0.0078125},
+    {"src": "modwheel", "dest": "a_mode8", "amount": 0.25},
+    {"src": "imu_tilt_x", "dest": "a_mode8", "amount": 0.375},
+    {"src": "imu_tilt_y", "dest": "a_mode4", "amount": 0.25},
+    {"src": "aftertouch", "dest": "a_mode4", "amount": 0.25}
+  ],
+  "fx": {
+    "reverb": {
+      "size": 0.5,
+      "mix": 0.25
+    }
+  }
+}

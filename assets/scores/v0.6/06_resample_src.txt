@@ -1,0 +1,7 @@
+# Source for 06: a short phrase from file 04 (resampled, then processed).
+unit beats
+tempo 120
+0 note E4 100 0.25
+0.5 note G4 100 0.25
+1 note B4 100 0.25
+3 end

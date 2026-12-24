@@ -1,0 +1,264 @@
+{
+  "format": 3,
+  "name": "61 Step Glitch Groove",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000061",
+    "category": "DRUM",
+    "tags": [
+      "rhythm",
+      "step",
+      "glitch",
+      "tempo",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 4
+  },
+  "gain_db": -2.75,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "west",
+      "params": {
+        "shape": 0.125,
+        "mod_ratio": 3.0,
+        "fm": 0.125,
+        "fold": 0.25,
+        "stages": 3,
+        "open": 0.75
+      },
+      "level": 0.75,
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "unit": "beats",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0078125,
+              1
+            ],
+            [
+              0.7421875,
+              0,
+              0.125
+            ],
+            [
+              0.0078125,
+              1
+            ],
+            [
+              0.7421875,
+              0,
+              0.125
+            ],
+            [
+              0.0078125,
+              1
+            ],
+            [
+              0.4921875,
+              0,
+              0.125
+            ]
+          ],
+          "loop_mode": "held",
+          "loop_start": 0,
+          "loop_end": 6
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "fm",
+      "params": {
+        "op2_ratio": 3.5,
+        "op2_level": 0.625,
+        "feedback": 0.125
+      },
+      "level": 0.5,
+      "transpose": 12,
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "unit": "beats",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              0.0078125,
+              1
+            ],
+            [
+              0.9921875,
+              0,
+              0.125
+            ],
+            [
+              0.0078125,
+              1
+            ],
+            [
+              0.9921875,
+              0,
+              0.125
+            ],
+            [
+              0.0078125,
+              1
+            ],
+            [
+              0.7421875,
+              0,
+              0.125
+            ],
+            [
+              0.0078125,
+              1
+            ],
+            [
+              0.7421875,
+              0,
+              0.125
+            ]
+          ],
+          "loop_mode": "held",
+          "loop_start": 0,
+          "loop_end": 9
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "noise_white"
+      },
+      "level": 0.375,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "hp12",
+            "cutoff": 7000
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "unit": "beats",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0078125,
+              1
+            ],
+            [
+              0.4921875,
+              0,
+              0.0625
+            ],
+            [
+              0.0078125,
+              0.5
+            ],
+            [
+              0.4921875,
+              0,
+              0.0625
+            ],
+            [
+              0.0078125,
+              1
+            ],
+            [
+              0.4921875,
+              0,
+              0.0625
+            ],
+            [
+              0.0078125,
+              0.5
+            ],
+            [
+              0.4921875,
+              0,
+              0.0625
+            ]
+          ],
+          "loop_mode": "held",
+          "loop_start": 0,
+          "loop_end": 8
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "sample_hold",
+      "sync": true,
+      "sync_beats": 0.5
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "b_pitch",
+      "amount": 0.25
+    },
+    {
+      "src": "modwheel",
+      "dest": "fx_crush_p3",
+      "amount": 0.625
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_mode1",
+      "amount": 0.375
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "fx_delay_p3",
+      "amount": 0.375
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "c_slot1_p1",
+      "amount": 0.25
+    }
+  ],
+  "fx": {
+    "crush": {
+      "bits": 6,
+      "downsample": 6
+    },
+    "delay": {
+      "sync": true,
+      "beats": 0.75,
+      "feedback": 0.375,
+      "pingpong": true,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "size": 0.375,
+      "mix": 0.125
+    }
+  }
+}

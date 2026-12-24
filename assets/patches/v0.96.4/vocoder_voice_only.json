@@ -1,0 +1,15 @@
+{
+  "format": 3,
+  "name": "VOCODER modulator (the VOICE alone)",
+  "voice": {"voices": 6},
+  "gain_db": 3,
+  "lyrics": {"text": "o ri je ne shi su", "end": "loop"},
+  "channels": [
+    {
+      "mode": "voice",
+      "params": {"shift": -2, "breath": 0.08, "tense": 0.55, "jitter": 0.1, "vib_depth": 12, "vib_delay": 400},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 3, "d": 100, "s": 0.9, "r": 150}}
+    }
+  ]
+}

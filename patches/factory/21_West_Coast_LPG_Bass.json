@@ -1,0 +1,58 @@
+{
+  "format": 3,
+  "name": "21 West Coast LPG Bass",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000020",
+    "category": "BASS",
+    "tags": ["bass", "west", "lpg", "mono", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 1,
+    "mono_mode": "retrigger"
+  },
+  "gain_db": 7,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "west",
+      "params": {
+        "mod_ratio": 1.0,
+        "fm": 0.375,
+        "fold": 0.5,
+        "symmetry": 0.125,
+        "stages": 4,
+        "lpg_mode": "both",
+        "strike": 1.0,
+        "decay_ms": 1500,
+        "open": 0
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 2500,
+            "reso": 0.25
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [1, 1], [200, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "matrix": [
+    {"src": "velocity", "dest": "a_mode1", "amount": 0.25},
+    {"src": "modwheel", "dest": "a_mode5", "amount": 0.375},
+    {"src": "imu_tilt_x", "dest": "a_mode4", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "a_mode2", "amount": 0.5}
+  ]
+}

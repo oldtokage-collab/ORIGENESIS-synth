@@ -1,0 +1,6 @@
+# dhuetto: de-yu e (small tsu) to, a loan word (duet)
+lyrics dhuetto
+0.05 note C3 100 0.6
+0.80 note C3 100 0.6
+1.55 note C3 100 0.6
+2.70 end

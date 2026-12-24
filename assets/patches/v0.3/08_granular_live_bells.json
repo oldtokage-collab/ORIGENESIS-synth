@@ -1,0 +1,62 @@
+{
+  "format": 2,
+  "name": "08 Granular Live Bells",
+  "channels": [
+    {
+      "mode": "granular",
+      "params": {
+        "source": "live",
+        "position": 0.9,
+        "jitter": 0.08,
+        "size_ms": 180,
+        "density": 35,
+        "pitch": 0,
+        "pitch_jitter": 0.1,
+        "key_track": 0,
+        "spread": 1.0,
+        "window": "hann",
+        "reverse_prob": 0.3,
+        "freeze": 0
+      },
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 200,
+          "d": 300,
+          "s": 1.0,
+          "r": 1500
+        }
+      }
+    },
+    {
+      "mode": "granular",
+      "params": {
+        "source": "live",
+        "position": 0.7,
+        "jitter": 0.2,
+        "size_ms": 90,
+        "density": 30,
+        "pitch": -12,
+        "key_track": 0,
+        "spread": 0.6,
+        "window": "triangle"
+      },
+      "level": 0.6,
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 400,
+          "d": 300,
+          "s": 1.0,
+          "r": 1500
+        }
+      }
+    }
+  ],
+  "voice": {
+    "voices": 2
+  },
+  "gain_db": 12
+}

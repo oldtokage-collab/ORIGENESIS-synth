@@ -1,0 +1,72 @@
+{
+  "format": 3,
+  "name": "19 VA Acid Bass",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000018",
+    "category": "BASS",
+    "tags": ["bass", "acid", "analog", "mono", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 1,
+    "mono_mode": "legato"
+  },
+  "gain_db": -3.25,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw"
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "ladder24",
+            "cutoff": 200,
+            "reso": 0.75,
+            "keytrack": 0.25
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [[0, 0], [4, 1], [300, 0.625, 0.5], [80, 0, 0.5]],
+          "sustain": 2
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 0], [5, 1], [250, 0.125, 0.75]],
+      "sustain": 2
+    }
+  ],
+  "matrix": [
+    {"src": "env1", "dest": "a_slot1_p1", "amount": 0.5},
+    {"src": "velocity", "dest": "a_slot1_p1", "amount": 0.125},
+    {"src": "modwheel", "dest": "a_slot1_p2", "amount": 0.1875},
+    {"src": "modwheel", "dest": "a_slot1_p1", "amount": 0.1875},
+    {"src": "imu_tilt_x", "dest": "a_slot1_p1", "amount": 0.375},
+    {"src": "imu_tilt_y", "dest": "fx_delay_p4", "amount": 0.25}
+  ],
+  "fx": {
+    "drive": {
+      "drive": 0.5,
+      "tone": 0.625,
+      "mix": 0.625
+    },
+    "delay": {
+      "sync": true,
+      "beats": 0.75,
+      "feedback": 0.3125,
+      "mix": 0.125
+    }
+  }
+}

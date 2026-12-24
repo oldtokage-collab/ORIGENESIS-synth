@@ -1,0 +1,17 @@
+# Tape Stop on an ARP line (UP 1/16, 2 octaves, 120 BPM) (v0.98.5): STOP TIME
+# 1000 ms, START TIME 0 ms, CURVE 0, MODE stop; pressed at 2 s, let go at 4 s.
+unit seconds
+tempo 120
+0    arp on on
+0    arp octave 2
+0    arp rate 1/16
+0    arp gate 50
+0    tape mode stop
+0    tape stop_ms 1000
+0    tape start_ms 0
+0    tape curve 0
+0    on C3,G3,A#3 100
+2   tapestop on
+4   tapestop off
+9    off C3,G3,A#3
+10   end

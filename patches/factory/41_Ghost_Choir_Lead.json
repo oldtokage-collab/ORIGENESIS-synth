@@ -1,0 +1,90 @@
+{
+  "format": 3,
+  "name": "41 Ghost Choir Lead",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000040",
+    "category": "LEAD",
+    "tags": ["lead", "analog", "vintage", "ambient", "mono", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 1,
+    "mono_mode": "legato"
+  },
+  "gain_db": 1,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "triangle",
+        "config": "double",
+        "mod_wave": "saw",
+        "mod_detune": 4,
+        "mod_level": 0.25,
+        "drift": 0.25
+      },
+      "level": 0.75,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 461.8278,
+            "reso": 0.125,
+            "keytrack": 0.5
+          }
+        },
+        {
+          "type": "formant",
+          "params": {
+            "vowel": 0.875,
+            "mix": 0.375
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [80, 1, 0.375], [500, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 5.25,
+      "fade_ms": 700
+    }
+  ],
+  "matrix": [
+    {"src": "lfo1", "dest": "pitch", "amount": 0.0078125},
+    {"src": "lfo1", "dest": "pitch", "via": "modwheel", "amount": 0.01171875},
+    {"src": "imu_tilt_x", "dest": "a_slot2_p1", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "a_slot1_p1", "amount": 0.25},
+    {"src": "velocity", "dest": "a_slot1_p1", "amount": 0.25}
+  ],
+  "fx": {
+    "tape": {
+      "wow": 0.25,
+      "flutter": 0.125,
+      "tone": 0.5,
+      "saturation": 0.125,
+      "hiss": 0,
+      "age": 0.25,
+      "mix": 1.0
+    },
+    "delay": {
+      "time_ms": 450,
+      "feedback": 0.375,
+      "mix": 0.25
+    },
+    "reverb": {
+      "size": 0.875,
+      "mix": 0.375
+    }
+  }
+}

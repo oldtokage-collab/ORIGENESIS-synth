@@ -1,0 +1,53 @@
+{
+  "format": 3,
+  "name": "src flute (aged)",
+  "gain_db": 0,
+  "voice": {"voices": 2},
+  "channels": [
+    {
+      "mode": "va",
+      "params": {"main_wave": "triangle", "config": "double", "mod_wave": "sine", "mod_ratio": 2.0, "mod_level": 0.3,
+                 "drift": 0.25},
+      "slots": [
+        {"type": "filter", "params": {"filter_type": "lp12", "cutoff": @CUTOFF@, "reso": 0.0, "keytrack": 0.7}},
+        {"type": "filter", "params": {"filter_type": "hp12", "cutoff": 240, "reso": 0.0, "keytrack": 0.0}}
+      ],
+      "level": 0.8,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": @ATTACK@, "d": 700, "s": 0.85, "r": 250}}
+    },
+    {
+      "mode": "va",
+      "params": {"main_wave": "noise_white"},
+      "slots": [
+        {"type": "filter", "params": {"filter_type": "bp12", "cutoff": 1000, "reso": 0.3, "keytrack": 1.0}},
+        {"type": "filter", "params": {"filter_type": "lp12", "cutoff": 2600, "reso": 0.0, "keytrack": 0.0}}
+      ],
+      "level": @BREATH@,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 25, "d": 350, "s": 0.4, "r": 200}}
+    },
+    {
+      "mode": "va",
+      "params": {"main_wave": "noise_pink"},
+      "slots": [
+        {"type": "filter", "params": {"filter_type": "bp12", "cutoff": 1100, "reso": 0.0, "keytrack": 0.0}},
+        {"type": "filter", "params": {"filter_type": "lp12", "cutoff": 3200, "reso": 0.0, "keytrack": 0.0}}
+      ],
+      "level": 0.05,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 1, "d": 10, "s": 1.0, "r": 400}}
+    }
+  ],
+  "envelopes": [
+    {"bipolar": true, "points": [[0, -1], {"t": 110, "v": 0, "slope": 0.3}], "sustain": 1}
+  ],
+  "lfos": [
+    {"wave": "sine", "rate_hz": 5.2, "poly": true, "fade_ms": 1400}
+  ],
+  "matrix": [
+    {"src": "lfo1", "dest": "pitch", "amount": 0.006},
+    {"src": "lfo1", "dest": "a_level", "amount": 0.12},
+    {"src": "env1", "dest": "pitch", "amount": @SCOOP@}
+  ],
+  "fx": {
+    "tape": {"wow": 0.12, "flutter": 0.2, "tone": 0.3, "saturation": 0.55, "hiss": 0.0, "age": 0.35, "mix": 1.0}
+  }
+}

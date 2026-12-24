@@ -1,0 +1,58 @@
+{
+  "format": 2,
+  "name": "src bells",
+  "gain_db": 6,
+  "channels": [
+    {
+      "mode": "fm",
+      "params": {
+        "algorithm": 14,
+        "op1_level": 0.9,
+        "op1_env": 1,
+        "op2_ratio": 3.5,
+        "op2_level": 0.3,
+        "op2_env": 2,
+        "op3_ratio": 2,
+        "op3_level": 0.5,
+        "op3_env": 1,
+        "op4_ratio": 5,
+        "op4_level": 0.2,
+        "op4_env": 2
+      },
+      "amp": {
+        "vel_sens": 0.3,
+        "env": {
+          "template": "adsr",
+          "a": 1,
+          "d": 1800,
+          "s": 0.0,
+          "r": 600
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2,
+          "v": 1
+        },
+        {
+          "t": 1800,
+          "v": 0,
+          "slope": 0.8
+        }
+      ]
+    },
+    {
+      "template": "perc",
+      "a": 1,
+      "d": 500
+    }
+  ]
+}

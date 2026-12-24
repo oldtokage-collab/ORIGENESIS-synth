@@ -1,0 +1,114 @@
+{
+  "format": 3,
+  "name": "62 Image Synth Ruins",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000062",
+    "category": "TEXTURE",
+    "tags": [
+      "image",
+      "photo",
+      "spectral",
+      "texture",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "images": [
+    "Images/landscape.png"
+  ],
+  "voice": {
+    "voices": 3
+  },
+  "gain_db": -12,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "imagesynth",
+      "params": {
+        "image": 1,
+        "rows": "64",
+        "mapping": "continuous",
+        "low_hz": 60,
+        "high_hz": 5000,
+        "base_key": 60,
+        "duration": 6,
+        "loop": true,
+        "gamma": 3,
+        "threshold": 0.125,
+        "stereo": "rgb",
+        "start": 0.5
+      },
+      "level": 0.8,
+      "amp": {
+        "vel_sens": 0,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              800,
+              1,
+              0.375
+            ],
+            [
+              1500,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "triangle",
+      "rate_hz": 0.0625,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_mode1",
+      "amount": 0.25
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_mode1",
+      "amount": -0.5
+    },
+    {
+      "src": "modwheel",
+      "dest": "fx_delay_p4",
+      "amount": 0.125
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "a_mode1",
+      "amount": 0.5
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "a_mode2",
+      "amount": -0.375
+    }
+  ],
+  "fx": {
+    "delay": {
+      "time_ms": 420,
+      "feedback": 0.375,
+      "pingpong": true,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "size": 0.875,
+      "mix": 0.3125
+    }
+  }
+}

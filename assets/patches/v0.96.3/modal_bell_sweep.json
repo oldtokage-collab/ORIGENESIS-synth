@@ -1,0 +1,19 @@
+{
+  "format": 2,
+  "name": "MODAL bell sweep",
+  "voice": {"voices": 8},
+  "gain_db": 6,
+  "channels": [
+    {
+      "mode": "modal",
+      "params": {"material": "bell", "exciter": "mallet", "hardness": 0.5, "decay_ms": 6000, "damp": 0.25,
+                 "bright": 0.7, "position": 0.5, "modes": "24", "space": 0.4, "exc_level": 0.8},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 1, "d": 300, "s": 1.0, "r": 6000}}
+    }
+  ],
+  "lfos": [{"wave": "triangle", "rate_hz": 0.0625, "poly": false, "key_restart": false, "phase": 0.75},
+           {"wave": "triangle", "rate_hz": 0.0625, "poly": false, "key_restart": false, "phase": 0.75}],
+  "matrix": [{"src": "lfo1", "dest": "a_mode4", "amount": 0.5}, {"src": "lfo2", "dest": "a_mode5", "amount": 0.5}],
+  "fx": {"reverb": {"size": 0.7, "damping": 0.4, "predelay_ms": 20, "mix": 0.2}}
+}

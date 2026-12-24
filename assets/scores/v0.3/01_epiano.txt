@@ -1,0 +1,5 @@
+# Three zones (C3 / C4 / C5 samples); each key uses the nearest root.
+0.0 note C2,G2,E3 90 1.6
+1.8 note F#3,A3,C#4,E4 70 1.6
+3.6 note D5,F#5,A5 110 1.0
+4.8 note C3,E4,G4,C6 100 1.5

@@ -1,0 +1,12 @@
+# The proposal 17: bowed glass, a melody over a held fifth, soft and hard, then the bow pressed (mod wheel)
+0.1  note D3,A3 80 9.5
+2.0  note F4 60 1.8
+4.0  note A4 100 1.8
+6.0  note G4 75 1.8
+8.0  note E4 110 1.6
+10.0 note C3,G3,E4,B4 95 9.0
+10.0 cc 1 0
+13.0 cc 1 50
+15.0 cc 1 127
+17.0 cc 1 0
+24   end

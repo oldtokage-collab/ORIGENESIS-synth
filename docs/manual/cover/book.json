@@ -1,0 +1,25 @@
+{
+  "_": "What the covers and the last pages of the manual say. pdf.py reads it. 'version' is the only place of the manual's version: it goes to the covers and into the names of the PDFs. 'design' is black or white.",
+  "version": "1.0.0",
+  "design": "black",
+  "copyright": "© 2026 Tokagetchi",
+  "languages": {"ja": "日本語", "en": "English", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"},
+  "books": {
+    "QuickStart": {
+      "file": "QuickStartGuide",
+      "accent": "#E8343A",
+      "title": {"ja": "クイックスタートガイド", "en": "Quick Start Guide", "zh-Hans": "快速入门指南", "zh-Hant": "快速入門指南"}
+    },
+    "Reference": {
+      "file": "ReferenceGuide",
+      "accent": "#2F8FE8",
+      "title": {"ja": "リファレンスガイド", "en": "Reference Guide", "zh-Hans": "参考指南", "zh-Hant": "參考指南"}
+    }
+  },
+  "last_page": {
+    "ja": ["ORIGENESIS は個人が作ったアプリで、M5Stack の製品ではありません。", "ライセンス: MIT License"],
+    "en": ["ORIGENESIS is an independent app made by one person. It is not an M5Stack product.", "License: MIT License"],
+    "zh-Hans": ["ORIGENESIS 是个人制作的应用，并非 M5Stack 的产品。", "许可证：MIT License"],
+    "zh-Hant": ["ORIGENESIS 是個人製作的應用程式，並非 M5Stack 的產品。", "授權條款：MIT License"]
+  }
+}

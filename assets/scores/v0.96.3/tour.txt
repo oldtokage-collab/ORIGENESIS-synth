@@ -1,0 +1,57 @@
+# The same phrase in the seven materials (STRING first, from the patch given)
+0.10 note C4 90 0.2
+0.40 note E4 90 0.2
+0.70 note G4 90 0.2
+1.00 note C5 120 0.2
+1.30 note G4 90 0.2
+1.60 note E4 90 0.2
+2.10 note C3,G3,E4 100 1.2
+5 patch ../../patches/v0.96.3/modal_tour_bar.json
+5.10 note C4 90 0.2
+5.40 note E4 90 0.2
+5.70 note G4 90 0.2
+6.00 note C5 120 0.2
+6.30 note G4 90 0.2
+6.60 note E4 90 0.2
+7.10 note C3,G3,E4 100 1.2
+10 patch ../../patches/v0.96.3/modal_tour_plate.json
+10.10 note C4 90 0.2
+10.40 note E4 90 0.2
+10.70 note G4 90 0.2
+11.00 note C5 120 0.2
+11.30 note G4 90 0.2
+11.60 note E4 90 0.2
+12.10 note C3,G3,E4 100 1.2
+15 patch ../../patches/v0.96.3/modal_tour_bell.json
+15.10 note C4 90 0.2
+15.40 note E4 90 0.2
+15.70 note G4 90 0.2
+16.00 note C5 120 0.2
+16.30 note G4 90 0.2
+16.60 note E4 90 0.2
+17.10 note C3,G3,E4 100 1.2
+20 patch ../../patches/v0.96.3/modal_tour_glass.json
+20.10 note C4 90 0.2
+20.40 note E4 90 0.2
+20.70 note G4 90 0.2
+21.00 note C5 120 0.2
+21.30 note G4 90 0.2
+21.60 note E4 90 0.2
+22.10 note C3,G3,E4 100 1.2
+25 patch ../../patches/v0.96.3/modal_tour_drum.json
+25.10 note C4 90 0.2
+25.40 note E4 90 0.2
+25.70 note G4 90 0.2
+26.00 note C5 120 0.2
+26.30 note G4 90 0.2
+26.60 note E4 90 0.2
+27.10 note C3,G3,E4 100 1.2
+30 patch ../../patches/v0.96.3/modal_tour_tube.json
+30.10 note C4 90 0.2
+30.40 note E4 90 0.2
+30.70 note G4 90 0.2
+31.00 note C5 120 0.2
+31.30 note G4 90 0.2
+31.60 note E4 90 0.2
+32.10 note C3,G3,E4 100 1.2
+36 end

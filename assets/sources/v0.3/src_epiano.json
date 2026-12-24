@@ -1,0 +1,67 @@
+{
+  "format": 2,
+  "name": "src epiano",
+  "gain_db": 4,
+  "channels": [
+    {
+      "mode": "fm",
+      "params": {
+        "algorithm": 4,
+        "op1_ratio": 1,
+        "op1_level": 1.0,
+        "op1_env": 1,
+        "op1_vel": 0.2,
+        "op2_ratio": 14,
+        "op2_level": 0.2,
+        "op2_env": 2,
+        "op3_ratio": 1,
+        "op3_level": 0.8,
+        "op3_env": 1,
+        "op3_detune": 4,
+        "op4_ratio": 1,
+        "op4_level": 0.4,
+        "op4_env": 3,
+        "feedback": 0.05
+      },
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 2,
+          "d": 2600,
+          "s": 0.0,
+          "r": 300
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2,
+          "v": 1
+        },
+        {
+          "t": 2600,
+          "v": 0,
+          "slope": 0.7
+        }
+      ]
+    },
+    {
+      "template": "perc",
+      "a": 1,
+      "d": 150
+    },
+    {
+      "template": "perc",
+      "a": 1,
+      "d": 900
+    }
+  ]
+}

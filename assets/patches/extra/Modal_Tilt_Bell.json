@@ -1,0 +1,54 @@
+{
+  "format": 3,
+  "name": "Modal Tilt Bell",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000057",
+    "category": "BELL",
+    "tags": ["bell", "modal", "physical", "tilt", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 2,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "bell",
+        "modes": "24",
+        "structure": 0.5,
+        "exciter": "mallet",
+        "hardness": 0.5,
+        "exc_level": 0.8125,
+        "decay_ms": 5000,
+        "damp": 0.3125,
+        "bright": 0.625,
+        "position": 0.3125,
+        "space": 0.375
+      },
+      "level": 0.8,
+      "amp": {
+        "vel_sens": 0.3125,
+        "env": {
+          "points": [[0, 0], [1, 1], [4000, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "matrix": [
+    {"src": "velocity", "dest": "a_mode5", "amount": 0.375},
+    {"src": "velocity", "dest": "a_mode2", "amount": 0.25},
+    {"src": "modwheel", "dest": "a_mode1", "amount": 0.3125},
+    {"src": "imu_tilt_x", "dest": "a_mode4", "amount": 0.5},
+    {"src": "imu_tilt_y", "dest": "a_mode3", "amount": -0.25},
+    {"src": "random", "dest": "a_mode4", "amount": 0.25}
+  ],
+  "fx": {
+    "reverb": {"size": 0.75, "predelay_ms": 20, "mix": 0.25}
+  }
+}

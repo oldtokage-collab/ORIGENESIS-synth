@@ -1,0 +1,71 @@
+{
+  "format": 3,
+  "name": "45 Modal Glass Bow",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000044",
+    "category": "PAD",
+    "tags": ["pad", "modal", "glass", "bow", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 0,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "glass",
+        "exciter": "bow",
+        "hardness": 0.4375,
+        "bow_pressure": 0.3125,
+        "decay_ms": 1500,
+        "damp": 0.375,
+        "bright": 0.5,
+        "position": 0.375,
+        "modes": "16",
+        "space": 0.625,
+        "exc_level": 0.6875
+      },
+      "level": 0.8,
+      "amp": {
+        "vel_sens": 0.3125,
+        "env": {
+          "points": [[0, 0], [5, 1, 0.5], [3000, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 0.13,
+      "key_restart": false
+    },
+    {
+      "rate_hz": 0.08,
+      "key_restart": false,
+      "poly": false,
+      "phase": 0.25
+    }
+  ],
+  "matrix": [
+    {"src": "imu_tilt_x", "dest": "a_mode4", "amount": 0.5},
+    {"src": "imu_tilt_y", "dest": "a_mode2", "amount": 0.25},
+    {"src": "lfo1", "dest": "a_mode7", "amount": 0.1875},
+    {"src": "lfo2", "dest": "a_mode4", "amount": 0.125},
+    {"src": "lfo2", "dest": "a_mode2", "amount": 0.25},
+    {"src": "modwheel", "dest": "a_mode8", "amount": 0.625}
+  ],
+  "fx": {
+    "reverb": {
+      "size": 0.8,
+      "damping": 0.4,
+      "predelay_ms": 20,
+      "mix": 0.25
+    }
+  }
+}

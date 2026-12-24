@@ -1,0 +1,92 @@
+{
+  "format": 2,
+  "name": "03 VA PWM LFO",
+  "voice": {
+    "voices": 8,
+    "mono_mode": "legato"
+  },
+  "gain_db": -7,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "pulse",
+        "main_pw": 0.5
+      },
+      "level": 0.8,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "adsr",
+          "a": 10,
+          "d": 400,
+          "s": 0.8,
+          "r": 500
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 2500,
+            "reso": 0.15,
+            "keytrack": 0.3,
+            "drive": 0
+          }
+        }
+      ]
+    },
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "pulse",
+        "main_pw": 0.5
+      },
+      "level": 0.5,
+      "pan": 0,
+      "transpose": -12,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "adsr",
+          "a": 10,
+          "d": 400,
+          "s": 0.8,
+          "r": 500
+        }
+      }
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "triangle",
+      "rate_hz": 0.7,
+      "poly": false,
+      "key_restart": false
+    },
+    {
+      "wave": "triangle",
+      "rate_hz": 0.53,
+      "poly": false,
+      "key_restart": false,
+      "phase": 0.5
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_mode1",
+      "amount": 0.85
+    },
+    {
+      "src": "lfo2",
+      "dest": "b_mode1",
+      "amount": 0.85
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+unit beats
+tempo 120
+0  note C3,G3 100 8
+8  tempo 150
+8  note A2,E3 100 7

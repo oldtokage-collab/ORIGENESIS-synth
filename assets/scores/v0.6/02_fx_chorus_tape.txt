@@ -1,0 +1,6 @@
+# Pad through Chorus (wide) and the Tape FX (wow / flutter, tone loss, soft
+# saturation, hiss, dropouts). From 5 s the Tape shortcut takes it out.
+0 note D3,A3,F4 100 4.5
+4.8 note Bb2,F3,D4 100 4.5
+5 bypass tape on
+9.6 end

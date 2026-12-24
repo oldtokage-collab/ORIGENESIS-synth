@@ -1,0 +1,242 @@
+{
+  "format": 3,
+  "name": "47 Nebula Bloom",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000046",
+    "category": "TEXTURE",
+    "tags": [
+      "evolving",
+      "texture",
+      "glass",
+      "layer",
+      "imu"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": -1,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "wavetable",
+      "params": {
+        "table": 1,
+        "position": 0.125
+      },
+      "level": 0.5,
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "source": "curve",
+            "bands": 16
+          },
+          "curve": [
+            [
+              0,
+              -24
+            ],
+            [
+              0.4375,
+              6
+            ],
+            [
+              0.8125,
+              0
+            ],
+            [
+              1,
+              -24
+            ]
+          ]
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              3000,
+              0.8125
+            ],
+            [
+              4000,
+              0.5
+            ],
+            [
+              5000,
+              0.875
+            ],
+            [
+              6000,
+              0
+            ]
+          ],
+          "loop_mode": "held",
+          "loop_start": 1,
+          "loop_end": 3
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "additive",
+      "params": {
+        "partials": 16,
+        "shape_a": "sine",
+        "stretch_a": 0.0625,
+        "shape_b": "saw",
+        "stretch_b": 0.125
+      },
+      "level": 0.5,
+      "transpose": 12,
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              4000,
+              0
+            ],
+            [
+              4000,
+              0.6875
+            ],
+            [
+              5000,
+              0.3125
+            ],
+            [
+              5000,
+              0.6875
+            ],
+            [
+              9000,
+              0
+            ]
+          ],
+          "loop_mode": "held",
+          "loop_start": 2,
+          "loop_end": 4
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "glass",
+        "exciter": "bow",
+        "bow_pressure": 0.3125,
+        "bright": 0.4375,
+        "modes": "8",
+        "exc_level": 0.625,
+        "decay_ms": 4000
+      },
+      "level": 0.625,
+      "transpose": 7,
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              9000,
+              0
+            ],
+            [
+              7000,
+              0.8125
+            ],
+            [
+              7000,
+              0
+            ]
+          ],
+          "sustain": 2
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          7000,
+          1
+        ],
+        [
+          6000,
+          0.25
+        ],
+        [
+          5000,
+          0.75
+        ],
+        [
+          4000,
+          0
+        ]
+      ],
+      "loop_mode": "always",
+      "loop_start": 1,
+      "loop_end": 3
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "a_slot1_p3",
+      "amount": 0.5
+    },
+    {
+      "src": "env1",
+      "dest": "a_mode1",
+      "amount": 0.375
+    },
+    {
+      "src": "modwheel",
+      "dest": "b_level",
+      "amount": 0.375
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "a_slot1_p3",
+      "amount": 0.375
+    },
+    {
+      "src": "imu_tilt_y",
+      "dest": "b_mode1",
+      "amount": 0.5
+    }
+  ],
+  "fx": {
+    "multicomb": {
+      "freq": 784,
+      "mix": 0.125
+    },
+    "reverb": {
+      "size": 0.875,
+      "mix": 0.3125
+    }
+  }
+}

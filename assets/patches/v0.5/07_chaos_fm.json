@@ -1,0 +1,71 @@
+{
+  "format": 2,
+  "name": "07 Chaos FM",
+  "voice": {
+    "voices": 1,
+    "mono_mode": "legato"
+  },
+  "gain_db": 5,
+  "channels": [
+    {
+      "mode": "fm",
+      "params": {
+        "algorithm": 8,
+        "op1_ratio": 1,
+        "op1_level": 1,
+        "op2_ratio": 1,
+        "op2_level": 0.5,
+        "op2_env": 1,
+        "op3_ratio": 2,
+        "op3_level": 0.0,
+        "op4_level": 0.0,
+        "feedback": 0.0
+      },
+      "level": 0.85,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "adsr",
+          "a": 2,
+          "d": 500,
+          "s": 0.75,
+          "r": 150
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 900,
+            "reso": 0.25,
+            "keytrack": 0.4,
+            "drive": 0
+          }
+        }
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "template": "perc",
+      "a": 1,
+      "d": 350
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "a_mode7",
+      "amount": 0.75
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_slot1_p1",
+      "amount": 0.4
+    }
+  ]
+}

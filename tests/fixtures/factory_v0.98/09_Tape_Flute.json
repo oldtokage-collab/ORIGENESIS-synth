@@ -1,0 +1,50 @@
+{
+  "format": 3,
+  "name": "09 Tape Flute",
+  "meta": {"id": "844fc506-7bf6-4c05-8518-80f19d5c0869", "category": "KEYS", "tags": ["flute", "tape", "vintage", "lofi"], "author": "ORIGENESIS", "app_version": "0.96.7", "factory": true},
+  "channels": [
+    {
+      "mode": "tape",
+      "params": {
+        "group": 0,
+        "tape_length": 8,
+        "key_var": 0.4,
+        "wow": 0.3,
+        "flutter": 0.25,
+        "tone": 0.35,
+        "saturation": 0.25,
+        "hiss": 0.22,
+        "age": 0.4,
+        "motor": 0.6,
+        "attack_ms": 30,
+        "onset_ms": 10,
+        "release_mode": "stop",
+        "rewind": 16
+      },
+      "amp": {
+        "vel_sens": 0.15,
+        "env": {"template": "adsr", "a": 1, "d": 100, "s": 1.0, "r": 90}
+      }
+    }
+  ],
+  "samples": [
+    {"source": "Tapes/flute_043.wav", "root": 43, "low": 0, "high": 44},
+    {"source": "Tapes/flute_046.wav", "root": 46, "low": 45, "high": 47},
+    {"source": "Tapes/flute_049.wav", "root": 49, "low": 48, "high": 50},
+    {"source": "Tapes/flute_052.wav", "root": 52, "low": 51, "high": 53},
+    {"source": "Tapes/flute_055.wav", "root": 55, "low": 54, "high": 56},
+    {"source": "Tapes/flute_058.wav", "root": 58, "low": 57, "high": 59},
+    {"source": "Tapes/flute_061.wav", "root": 61, "low": 60, "high": 62},
+    {"source": "Tapes/flute_064.wav", "root": 64, "low": 63, "high": 65},
+    {"source": "Tapes/flute_067.wav", "root": 67, "low": 66, "high": 68},
+    {"source": "Tapes/flute_070.wav", "root": 70, "low": 69, "high": 71},
+    {"source": "Tapes/flute_073.wav", "root": 73, "low": 72, "high": 74},
+    {"source": "Tapes/flute_076.wav", "root": 76, "low": 75, "high": 127}
+  ],
+  "voice": {"voices": 10},
+  "seed": 9,
+  "gain_db": -7,
+  "fx": {
+    "reverb": {"size": 0.6, "mix": 0.22}
+  }
+}

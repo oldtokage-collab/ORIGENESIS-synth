@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "name": "WEST fold sweep",
+  "voice": {"voices": 1},
+  "gain_db": 4,
+  "channels": [
+    {
+      "mode": "west",
+      "params": {"shape": 0.0, "fold": 0.5, "symmetry": 0.0, "stages": 6, "lpg_mode": "vca", "strike": 0.0, "open": 1.0},
+      "level": 0.8,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 20, "d": 100, "s": 1.0, "r": 300}}
+    }
+  ],
+  "lfos": [{"wave": "triangle", "rate_hz": 0.0625, "poly": false, "key_restart": true, "phase": 0.75}],
+  "matrix": [{"src": "lfo1", "dest": "a_mode1", "amount": 0.5}]
+}

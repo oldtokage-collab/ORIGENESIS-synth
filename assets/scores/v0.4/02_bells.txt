@@ -1,0 +1,5 @@
+# Stretched (inharmonic) partials: bells. Velocity brightens (tilt).
+0.0 note C5 80 0.4
+0.6 note G4 100 0.4
+1.2 note E5 127 0.4
+1.8 note C4,G4,E5 100 2.0

@@ -1,0 +1,4 @@
+# v0.97.1.4: 01 VA Warm Pad -> Morph VA Bright over 4 s (same mode: the chord goes on)
+0    on 48,55,60,64 90
+3    patch ../../patches/v0.97.1.4/va_bright.json 4000
+11   off 48,55,60,64

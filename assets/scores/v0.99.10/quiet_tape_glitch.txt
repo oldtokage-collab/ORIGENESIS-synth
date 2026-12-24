@@ -1,0 +1,20 @@
+# v0.99.10 A/B: a quiet part (velocity 14) through the slow Tape Stop and
+# then the GLITCH key (Reverse, 1/8): where 16-bit recordings would show
+# their noise floor first.
+unit seconds
+0    tape mode stop
+0    tape stop_ms 4000
+0    tape start_ms 1500
+0    tape curve 0
+0    glitch on off
+0    glitch buffer reverse
+0    glitch chaos off
+0    glitch length 1/8
+0    glitch amount 0
+0    on C4,E4,G4 14
+1    tapestop on
+5.5  tapestop off
+7.5  glitchkey on
+9.5  glitchkey off
+9.8  off C4,E4,G4
+10   end

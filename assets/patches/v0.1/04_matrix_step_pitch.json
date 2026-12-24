@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "name": "04 Matrix Step Pitch",
+  "voice": {"voices": 4},
+  "seed": 7,
+  "channels": [
+    {"mode": "va", "level": 0.75,
+     "amp": {"vel_sens": 0.4, "env": {"template": "adsr", "a": 5, "d": 300, "s": 0.7, "r": 400}}},
+    {"mode": "va", "level": 0.0, "transpose": 12,
+     "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 5, "d": 300, "s": 0.9, "r": 400}}}
+  ],
+  "envelopes": [
+    {"unit": "beats", "bipolar": true, "loop_mode": "always", "loop_start": 0, "loop_end": 8,
+     "points": [{"t": 0, "v": 0},
+                {"t": 0.25, "v": 0.0, "curve": "step"},
+                {"t": 0.25, "v": 0.291667, "curve": "step"},
+                {"t": 0.25, "v": 0.5, "curve": "step"},
+                {"t": 0.25, "v": 0.666667, "curve": "step"},
+                {"t": 0.25, "v": 0.791667, "curve": "step"},
+                {"t": 0.25, "v": 0.5, "curve": "step"},
+                {"t": 0.25, "v": 0.291667, "curve": "step"},
+                {"t": 0.25, "v": 0.166667, "curve": "step"}]}
+  ],
+  "matrix": [
+    {"src": "env1", "dest": "a_pitch", "amount": 1.0},
+    {"src": "env1", "dest": "b_pitch", "amount": 1.0},
+    {"src": "modwheel", "dest": "b_level", "amount": 0.7},
+    {"src": "random", "dest": "pan", "amount": 0.7}
+  ]
+}

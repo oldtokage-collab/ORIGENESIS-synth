@@ -1,0 +1,117 @@
+{
+  "format": 3,
+  "name": "39 Screaming Sync Lead",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000038",
+    "category": "LEAD",
+    "tags": ["lead", "sync", "drive", "mono", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 1,
+    "mono_mode": "legato"
+  },
+  "gain_db": -9,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "config": "double",
+        "mod_wave": "saw",
+        "sync": true,
+        "mod_ratio": 1.5,
+        "mod_level": 1.0
+      },
+      "level": 0.625,
+      "slots": [
+        {
+          "type": "shaper",
+          "params": {
+            "drive": 0.375
+          }
+        },
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 6000
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [[0, 0], [3, 1, 0.5], [250, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw"
+      },
+      "level": 0.25,
+      "transpose": -12,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 1200,
+            "keytrack": 0.5
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [[0, 0], [3, 1, 0.5], [250, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 1], [500, 0.25, 0.5], [250, 0, 0.5]],
+      "sustain": 1
+    }
+  ],
+  "lfos": [
+    {
+      "rate_hz": 5.75,
+      "key_restart": false,
+      "poly": false
+    }
+  ],
+  "matrix": [
+    {"src": "env1", "dest": "a_mode3", "amount": 0.375},
+    {"src": "env1", "dest": "a_mode3", "via": "velocity", "amount": 0.125},
+    {"src": "lfo1", "dest": "pitch", "via": "modwheel", "amount": 0.015625},
+    {"src": "imu_tilt_x", "dest": "a_mode3", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "fx_drive_p1", "amount": 0.25},
+    {"src": "aftertouch", "dest": "a_mode3", "amount": 0.25}
+  ],
+  "fx": {
+    "drive": {
+      "drive": 0.5,
+      "tone": 0.5,
+      "mix": 0.5
+    },
+    "delay": {
+      "time_ms": 375,
+      "feedback": 0.3125,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "size": 0.5,
+      "mix": 0.125
+    }
+  }
+}

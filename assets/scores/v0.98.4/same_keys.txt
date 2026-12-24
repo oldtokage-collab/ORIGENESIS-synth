@@ -1,0 +1,28 @@
+# The same keys for every scale lock: white keys up, black keys up, a phrase
+# with both (v0.98.4). MAP (scores and MIDI): the white keys play the scale's
+# degrees, the black keys nothing.
+unit beats
+tempo 110
+0   note C4 100 0.45
+0.5 note D4 100 0.45
+1   note E4 100 0.45
+1.5 note F4 100 0.45
+2   note G4 100 0.45
+2.5 note A4 100 0.45
+3   note B4 100 0.45
+3.5 note C5 100 0.9
+5   note C#4 100 0.45
+5.5 note D#4 100 0.45
+6   note F#4 100 0.45
+6.5 note G#4 100 0.45
+7   note A#4 100 0.9
+9   note E4 100 0.45
+9.5 note F#4 100 0.45
+10  note G4 100 0.45
+10.5 note A#4 100 0.45
+11  note C5 100 0.45
+11.5 note D#5 100 0.45
+12  note D5 100 0.45
+12.5 note B4 100 0.45
+13  note G4 100 1.5
+15.5 end

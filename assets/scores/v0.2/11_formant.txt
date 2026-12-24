@@ -1,0 +1,4 @@
+# Smooth random LFO (per voice) moves the vowel; the mod wheel shifts the formants.
+0.0 note C3 100 2.0
+2.2 cc 1 127
+2.2 note C3,G3 100 2.2

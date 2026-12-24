@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "name": "Morph VA Bright",
+  "meta": {
+    "category": "PAD",
+    "tags": [
+      "morph"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.97.1.4"
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -2,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 5,
+        "unison_detune": 45,
+        "unison_spread": 1.0,
+        "drift": 0.3
+      },
+      "level": 0.7,
+      "amp": {
+        "vel_sens": 0.3,
+        "env": {
+          "template": "adsr",
+          "a": 600,
+          "d": 800,
+          "s": 0.8,
+          "r": 1500
+        }
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp24",
+            "cutoff": 5000,
+            "reso": 0.55,
+            "keytrack": 0.4
+          }
+        }
+      ]
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "sine",
+      "rate_hz": 0.8,
+      "poly": false,
+      "key_restart": false
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_slot1_p1",
+      "amount": 0.12
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_slot1_p1",
+      "amount": 0.4
+    },
+    {
+      "src": "modwheel",
+      "dest": "fx_chorus_p2",
+      "amount": 0.4
+    }
+  ],
+  "fx": {
+    "chorus": {
+      "rate": 0.3,
+      "depth": 0.5,
+      "mix": 0.4
+    },
+    "reverb": {
+      "size": 0.8,
+      "damping": 0.5,
+      "predelay_ms": 25,
+      "mix": 0.3
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": 2,
+  "name": "10 Slot Comb",
+  "voice": {
+    "voices": 8,
+    "mono_mode": "legato"
+  },
+  "gain_db": 10,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "noise_pink"
+      },
+      "level": 1.0,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "perc",
+          "a": 1,
+          "d": 900
+        }
+      },
+      "slots": [
+        {
+          "type": "comb",
+          "params": {
+            "freq": 261.63,
+            "keytrack": 1,
+            "feedback": 0.97,
+            "damping": 0.35,
+            "mix": 1.0
+          }
+        },
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 6000,
+            "reso": 0.0,
+            "keytrack": 0,
+            "drive": 0
+          }
+        }
+      ]
+    }
+  ]
+}

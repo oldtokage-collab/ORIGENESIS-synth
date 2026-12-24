@@ -1,0 +1,57 @@
+{
+  "format": 2,
+  "name": "12 Wavetable Stripes",
+  "channels": [
+    {
+      "mode": "wavetable",
+      "params": {
+        "table": 1,
+        "position": 0.0
+      },
+      "amp": {
+        "vel_sens": 0.3,
+        "env": {
+          "template": "adsr",
+          "a": 5,
+          "d": 300,
+          "s": 0.8,
+          "r": 400
+        }
+      }
+    }
+  ],
+  "tables": [
+    {
+      "source": "../../images/stripes.png",
+      "rows": 32,
+      "dc_remove": true,
+      "normalize": "global"
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "saw",
+      "sync": true,
+      "sync_beats": 4,
+      "poly": true,
+      "key_restart": true,
+      "phase": 0.5
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_mode1",
+      "amount": 0.5
+    },
+    {
+      "src": "velocity",
+      "dest": "a_mode1",
+      "amount": 0.0
+    }
+  ],
+  "voice": {
+    "voices": 4
+  },
+  "gain_db": -3
+}

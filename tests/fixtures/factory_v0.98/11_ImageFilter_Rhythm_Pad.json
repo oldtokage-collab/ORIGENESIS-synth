@@ -1,0 +1,56 @@
+{
+  "format": 2,
+  "name": "11 Image Filter Rhythm Pad",
+  "meta": {"id": "95746d45-442e-446f-bab6-73c968e67fa7", "category": "PAD", "tags": ["rhythm", "image"], "author": "ORIGENESIS", "app_version": "0.95", "factory": true},
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 5,
+        "unison_detune": 25,
+        "unison_spread": 0.8
+      },
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "image": 1,
+            "bands": 48,
+            "low_hz": 80,
+            "high_hz": 10000,
+            "time_mode": "sync",
+            "beats": 4,
+            "q": 0.6,
+            "gamma": 1.0,
+            "mix": 1.0,
+            "stereo": "rgb"
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 20,
+          "d": 300,
+          "s": 1.0,
+          "r": 800
+        }
+      }
+    }
+  ],
+  "images": [
+    "Images/filter_bars.png"
+  ],
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": 0.5,
+  "fx": {
+    "reverb": {
+      "size": 0.6,
+      "mix": 0.2
+    }
+  }
+}

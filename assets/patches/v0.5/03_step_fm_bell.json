@@ -1,0 +1,104 @@
+{
+  "format": 2,
+  "name": "03 STEP FM Bell",
+  "voice": {
+    "voices": 8,
+    "mono_mode": "legato"
+  },
+  "gain_db": 6,
+  "channels": [
+    {
+      "mode": "fm",
+      "params": {
+        "algorithm": 14,
+        "op1_ratio": 1,
+        "op1_level": 0.9,
+        "op1_env": 1,
+        "op2_ratio": 3.5,
+        "op2_level": 0.7,
+        "op2_env": 2,
+        "op3_ratio": 2.0,
+        "op3_level": 0.6,
+        "op3_env": 1,
+        "op3_detune": -3,
+        "op4_ratio": 5.0,
+        "op4_level": 0.5,
+        "op4_env": 2,
+        "op5_ratio": 4.0,
+        "op5_level": 0.35,
+        "op5_env": 3,
+        "op6_ratio": 1.41,
+        "op6_level": 0.4,
+        "op6_env": 3,
+        "feedback": 0.0
+      },
+      "level": 0.8,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.4,
+        "env": {
+          "template": "adsr",
+          "a": 1,
+          "d": 900,
+          "s": 0.0,
+          "r": 500
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2,
+          "v": 1
+        },
+        {
+          "t": 4500,
+          "v": 0.0,
+          "slope": 0.8
+        }
+      ]
+    },
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2,
+          "v": 1
+        },
+        {
+          "t": 1500,
+          "v": 0.0,
+          "slope": 0.8
+        }
+      ]
+    },
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2,
+          "v": 1
+        },
+        {
+          "t": 600,
+          "v": 0.0,
+          "slope": 0.6
+        }
+      ]
+    }
+  ]
+}

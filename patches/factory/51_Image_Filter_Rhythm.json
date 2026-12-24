@@ -1,0 +1,213 @@
+{
+  "format": 3,
+  "name": "51 Image Filter Rhythm",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000050",
+    "category": "PAD",
+    "tags": [
+      "evolving",
+      "rhythm",
+      "image",
+      "tempo",
+      "layer"
+    ],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 6
+  },
+  "gain_db": 1.75,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 5,
+        "unison_detune": 25
+      },
+      "level": 0.8,
+      "slots": [
+        {
+          "type": "imagefilter",
+          "params": {
+            "image": 1,
+            "bands": 48,
+            "low_hz": 80,
+            "high_hz": 10000,
+            "time_mode": "sync",
+            "beats": 4,
+            "q": 0.625,
+            "mix": 1.0,
+            "stereo": "rgb"
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.375,
+        "env": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              3000,
+              0,
+              0.5
+            ]
+          ],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "pulse",
+        "main_pw": 0.375
+      },
+      "level": 0.3125,
+      "transpose": -12,
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 600
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "unit": "beats",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0.75
+            ],
+            [
+              4,
+              0.25
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "loop_mode": "held",
+          "loop_start": 0,
+          "loop_end": 2
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "triangle"
+      },
+      "level": 0,
+      "transpose": 19,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "unit": "beats",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0625,
+              0.75
+            ],
+            [
+              0.6875,
+              0
+            ]
+          ],
+          "loop_mode": "held",
+          "loop_start": 0,
+          "loop_end": 2
+        }
+      }
+    }
+  ],
+  "images": [
+    "Images/filter_bars.png"
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          16000,
+          1
+        ],
+        [
+          4000,
+          0.5
+        ]
+      ],
+      "sustain": 1
+    }
+  ],
+  "matrix": [
+    {
+      "src": "env1",
+      "dest": "c_level",
+      "amount": 0.625
+    },
+    {
+      "src": "env1",
+      "dest": "a_slot1_p2",
+      "amount": 0.25
+    },
+    {
+      "src": "velocity",
+      "dest": "a_slot1_p2",
+      "amount": 0.25
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_slot1_p2",
+      "amount": 0.5
+    },
+    {
+      "src": "imu_tilt_x",
+      "dest": "b_level",
+      "amount": 0.375
+    },
+    {
+      "src": "modwheel",
+      "dest": "b_level",
+      "amount": 0.375
+    }
+  ],
+  "fx": {
+    "delay": {
+      "sync": true,
+      "beats": 0.75,
+      "mix": 0.1875
+    },
+    "reverb": {
+      "mix": 0.25
+    }
+  }
+}

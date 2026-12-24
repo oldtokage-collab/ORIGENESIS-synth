@@ -1,0 +1,88 @@
+{
+  "format": 3,
+  "name": "09 Cathedral Pipe Organ",
+  "meta": {
+    "id": "a1f0b105-4c2e-4a15-9e05-7c3d1a000008",
+    "category": "ORGAN",
+    "tags": ["organ", "pipe", "ambient", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.16",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": -6.5,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "additive",
+      "params": {
+        "partials": 16,
+        "tilt_a": -0.5,
+        "shape_b": "saw",
+        "tilt_b": 0.25
+      },
+      "level": 0.5,
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [60, 1, 0.5], [250, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "triangle",
+        "drift": 0.125
+      },
+      "level": 0.4375,
+      "transpose": -12,
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [90, 1, 0.5], [300, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "sine",
+        "config": "double",
+        "mod_wave": "sine",
+        "mod_ratio": 2.0,
+        "drift": 0.125
+      },
+      "level": 0.25,
+      "transpose": 12,
+      "amp": {
+        "vel_sens": 0.25,
+        "env": {
+          "points": [[0, 0], [40, 1, 0.5], [200, 0, 0.5]],
+          "sustain": 1
+        }
+      }
+    }
+  ],
+  "matrix": [
+    {"src": "modwheel", "dest": "a_mode1", "amount": 0.75},
+    {"src": "imu_tilt_x", "dest": "c_level", "amount": 0.25},
+    {"src": "imu_tilt_y", "dest": "b_level", "amount": 0.375},
+    {"src": "cc", "src_cc": 11, "dest": "c_level", "amount": 0.25},
+    {"src": "cc", "src_cc": 11, "dest": "b_level", "amount": 0.375}
+  ],
+  "fx": {
+    "reverb": {
+      "size": 0.875,
+      "damping": 0.5,
+      "predelay_ms": 30,
+      "mix": 0.3125
+    }
+  }
+}

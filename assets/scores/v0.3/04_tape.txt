@@ -1,0 +1,4 @@
+# String tapes (C3 / C4 / C5): wow, flutter, per-key variation, motor load.
+0.0 note C3,G3,C4,E4 100 3.5
+3.7 note A2,E3,A3,C4 100 2.0
+5.9 note F3,A3,C4,F4 100 2.5

@@ -1,0 +1,27 @@
+{
+  "format": 3,
+  "name": "VOCODER extreme",
+  "voice": {"voices": 4},
+  "gain_db": -3,
+  "lyrics": {"text": "o ri je ne shi su", "end": "loop"},
+  "channels": [
+    {
+      "mode": "vocoder",
+      "params": {"source": "ch_b", "input_gain": 9, "gate": 0.2, "bands": "12", "range_lo": 100, "range_hi": 9000, "q": 0.9,
+                 "attack_ms": 2, "release_ms": 40, "formant": -4, "tilt": 0.3, "unvoiced": 0.8,
+                 "wave": "pulse", "shape": 0.3, "unison": 4, "detune": 35, "noise_mix": 0.1},
+      "level": 0.8,
+      "slots": [{"type": "shaper", "params": {"wave": 1, "drive": 0.6, "bias": 0.0, "mix": 0.8}}],
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 2, "d": 100, "s": 1.0, "r": 200}}
+    },
+    {
+      "mode": "voice",
+      "params": {"shift": -2, "breath": 0.1, "tense": 0.6, "jitter": 0.1, "vib_depth": 0},
+      "level": 0.0,
+      "amp": {"vel_sens": 0.0, "env": {"template": "adsr", "a": 3, "d": 100, "s": 0.9, "r": 150}}
+    }
+  ],
+  "lfos": [{"wave": "triangle", "rate_hz": 0.3, "poly": false, "key_restart": false}],
+  "matrix": [{"src": "lfo1", "dest": "a_mode1", "amount": 0.4}, {"src": "lfo1", "dest": "a_mode4", "amount": -0.3}],
+  "fx": {"drive": {"drive": 0.7, "tone": 0.6, "mix": 0.8}, "delay": {"sync": 1, "beats": 0.75, "feedback": 0.3, "mix": 0.15}}
+}

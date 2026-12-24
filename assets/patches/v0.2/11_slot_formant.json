@@ -1,0 +1,65 @@
+{
+  "format": 2,
+  "name": "11 Slot Formant",
+  "voice": {
+    "voices": 8,
+    "mono_mode": "legato"
+  },
+  "gain_db": 12,
+  "channels": [
+    {
+      "mode": "va",
+      "params": {
+        "main_wave": "saw",
+        "unison": 3,
+        "unison_detune": 12,
+        "unison_spread": 0.4
+      },
+      "level": 0.9,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "adsr",
+          "a": 60,
+          "d": 500,
+          "s": 0.9,
+          "r": 500
+        }
+      },
+      "slots": [
+        {
+          "type": "formant",
+          "params": {
+            "vowel": 0.0,
+            "shift": 0,
+            "reso": 0.6,
+            "mix": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "lfos": [
+    {
+      "wave": "smooth_random",
+      "rate_hz": 1.6,
+      "poly": true,
+      "key_restart": true
+    }
+  ],
+  "matrix": [
+    {
+      "src": "lfo1",
+      "dest": "a_slot1_p1",
+      "amount": 0.5
+    },
+    {
+      "src": "modwheel",
+      "dest": "a_slot1_p2",
+      "amount": 0.4
+    }
+  ]
+}

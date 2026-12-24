@@ -1,0 +1,101 @@
+{
+  "format": 3,
+  "name": "06 Clavi Funk",
+  "meta": {
+    "id": "a1f0b106-4c2e-4a16-9e06-7c3d1a000006",
+    "category": "KEYS",
+    "tags": ["clavi", "funk", "retro", "drive", "imu"],
+    "author": "ORIGENESIS",
+    "app_version": "0.99.15",
+    "factory": true
+  },
+  "voice": {
+    "voices": 8
+  },
+  "gain_db": 1.25,
+  "channels": [
+    {
+      "enabled": true,
+      "mode": "va",
+      "params": {
+        "main_wave": "pulse",
+        "main_pw": 0.125,
+        "config": "double",
+        "mod_detune": 3.0,
+        "mod_level": 0.25
+      },
+      "level": 0.6875,
+      "slots": [
+        {
+          "type": "comb",
+          "params": {
+            "feedback": -0.4375,
+            "damping": 0.375,
+            "mix": 0.375
+          }
+        },
+        {
+          "type": "filter",
+          "params": {
+            "cutoff": 1500.0,
+            "reso": 0.375,
+            "keytrack": 0.5,
+            "drive": 0.1875
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.6875,
+        "env": {
+          "points": [[0, 0], [1, 1], [500, 0.4375, 0.375], [2100, 0, 0.375], [65, 0, 0.5]],
+          "sustain": 3
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "mode": "modal",
+      "params": {
+        "material": "string",
+        "hardness": 0.875,
+        "decay_ms": 2300.0,
+        "damp": 0.375,
+        "bright": 0.75,
+        "position": 0.09375,
+        "modes": "8"
+      },
+      "level": 0.75,
+      "amp": {
+        "vel_sens": 0.75,
+        "env": {
+          "points": [[0, 0], [1, 1], [1, 1], [65, 0, 0.5]],
+          "sustain": 2
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [[0, 0], [1, 1], [220, 0, 0.5]],
+      "sustain": -1
+    }
+  ],
+  "matrix": [
+    {"src": "env1", "dest": "a_slot2_p1", "via": "velocity", "amount": 0.5},
+    {"src": "velocity", "dest": "a_slot2_p1", "amount": 0.25},
+    {"src": "modwheel", "dest": "a_slot2_p1", "amount": 0.5},
+    {"src": "modwheel", "dest": "a_slot2_p2", "amount": 0.375},
+    {"src": "imu_tilt_y", "dest": "a_slot2_p1", "amount": 0.4375},
+    {"src": "imu_tilt_x", "dest": "a_slot1_p2", "amount": 0.3125}
+  ],
+  "fx": {
+    "drive": {
+      "drive": 0.375,
+      "mix": 0.25
+    },
+    "reverb": {
+      "size": 0.25,
+      "mix": 0.125
+    }
+  }
+}

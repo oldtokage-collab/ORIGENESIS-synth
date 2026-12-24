@@ -1,0 +1,40 @@
+{
+  "format": 2,
+  "name": "09 Image Synth Pelog",
+  "channels": [
+    {
+      "mode": "imagesynth",
+      "params": {
+        "image": 1,
+        "rows": "64",
+        "mapping": "scale",
+        "scale": "Pelog (approx.)",
+        "low_note": 36,
+        "base_key": 60,
+        "sync": 1,
+        "beats": 16,
+        "loop": 1,
+        "gamma": 1.5,
+        "threshold": 0.05,
+        "stereo": "mono"
+      },
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 5,
+          "d": 100,
+          "s": 1.0,
+          "r": 400
+        }
+      }
+    }
+  ],
+  "images": [
+    "../../images/melody.png"
+  ],
+  "voice": {
+    "voices": 2
+  },
+  "gain_db": 12
+}

@@ -1,0 +1,5 @@
+0.0 note D3,Gb3,A3,Db4 70 1.4
+1.6 note G2,F3,B3,E4 100 1.4
+3.2 note Db4 127 0.4
+3.6 note E4 90 0.4
+4.0 note A4 110 1.5

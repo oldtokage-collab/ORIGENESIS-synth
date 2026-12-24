@@ -1,0 +1,17 @@
+# ORIGENESIS as a USB MIDI device (v0.98.6.2): installed once by the author
+# (docs/device.md "USB MIDI device"), it makes the gadget at every start. With
+# the USB switch on Host nothing changes; on Slave the PC / iPhone on USB-C2
+# sees "ORIGENESIS".
+[Unit]
+Description=ORIGENESIS USB MIDI gadget (USB switch on Slave, USB-C2)
+After=sys-kernel-config.mount
+ConditionPathExists=/usr/local/sbin/origenesis-usb-midi
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/origenesis-usb-midi start
+ExecStop=/usr/local/sbin/origenesis-usb-midi stop
+
+[Install]
+WantedBy=multi-user.target

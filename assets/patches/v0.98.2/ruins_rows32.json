@@ -1,0 +1,62 @@
+{
+  "format": 2,
+  "name": "Ruins ROWS 32",
+  "meta": {"id": "230571a2-2392-444e-add9-0dd27d710b97", "category": "TEXTURE", "tags": ["image", "photo"], "author": "ORIGENESIS", "app_version": "0.95", "factory": true},
+  "channels": [
+    {
+      "mode": "imagesynth",
+      "params": {
+        "image": 1,
+        "rows": "32",
+        "mapping": "continuous",
+        "low_hz": 60,
+        "high_hz": 5000,
+        "base_key": 60,
+        "duration": 8.0,
+        "loop": 1,
+        "gamma": 3.0,
+        "threshold": 0.1,
+        "stereo": "rgb"
+      },
+      "slots": [
+        {
+          "type": "filter",
+          "params": {
+            "filter_type": "lp12",
+            "cutoff": 6000,
+            "reso": 0.0
+          }
+        }
+      ],
+      "amp": {
+        "vel_sens": 0.0,
+        "env": {
+          "template": "adsr",
+          "a": 800,
+          "d": 300,
+          "s": 1.0,
+          "r": 1500
+        }
+      }
+    }
+  ],
+  "images": [
+    "Images/landscape.png"
+  ],
+  "voice": {
+    "voices": 3
+  },
+  "gain_db": 4,
+  "fx": {
+    "delay": {
+      "time_ms": 420,
+      "feedback": 0.4,
+      "pingpong": 1,
+      "mix": 0.2
+    },
+    "reverb": {
+      "size": 0.85,
+      "mix": 0.3
+    }
+  }
+}

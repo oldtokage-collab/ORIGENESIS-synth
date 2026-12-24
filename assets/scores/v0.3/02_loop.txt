@@ -1,0 +1,2 @@
+# The 9 s string sample loops (0.42 .. 0.62, 120 ms crossfade) while held.
+0.0 note C3,G3,E4 90 7.5

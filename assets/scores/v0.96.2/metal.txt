@@ -1,0 +1,15 @@
+# A melody, then the mod wheel (FM) up and down under a held fifth
+0.05 note C3 110 0.9
+1.0 note G3 90 0.45
+1.5 note A#3 100 0.45
+2.0 note D#4 115 0.9
+3.0 note D4 80 0.45
+3.5 note G3 100 0.45
+4.0 note C4 120 1.8
+6.0 note C3,G3 100 5.5
+7.0 cc 1 40
+8.0 cc 1 80
+9.0 cc 1 127
+10.0 cc 1 60
+11.0 cc 1 0
+13.5 end

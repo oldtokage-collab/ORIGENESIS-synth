@@ -1,0 +1,66 @@
+{
+  "format": 2,
+  "name": "15b Switch To",
+  "voice": {
+    "voices": 8,
+    "mono_mode": "legato"
+  },
+  "gain_db": 0,
+  "channels": [
+    {
+      "mode": "fm",
+      "params": {
+        "algorithm": 4,
+        "op1_level": 1,
+        "op1_env": 1,
+        "op2_ratio": 3,
+        "op2_level": 0.3,
+        "op2_env": 2,
+        "op3_ratio": 2,
+        "op3_level": 0.6,
+        "op3_env": 1,
+        "op4_ratio": 7,
+        "op4_level": 0.2,
+        "op4_env": 2
+      },
+      "level": 0.8,
+      "pan": 0,
+      "transpose": 0,
+      "fine": 0,
+      "amp": {
+        "vel_sens": 0.5,
+        "env": {
+          "template": "adsr",
+          "a": 2,
+          "d": 2500,
+          "s": 0.0,
+          "r": 800
+        }
+      }
+    }
+  ],
+  "envelopes": [
+    {
+      "points": [
+        [
+          0,
+          0
+        ],
+        {
+          "t": 2,
+          "v": 1
+        },
+        {
+          "t": 2500,
+          "v": 0,
+          "slope": 0.7
+        }
+      ]
+    },
+    {
+      "template": "perc",
+      "a": 1,
+      "d": 400
+    }
+  ]
+}

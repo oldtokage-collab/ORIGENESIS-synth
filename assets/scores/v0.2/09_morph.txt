@@ -1,0 +1,2 @@
+# Mono LFO (0.25 Hz) moves all four operator waveforms through the chain.
+0.0 note C3,G3,E4 100 4.5

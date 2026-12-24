@@ -1,0 +1,5 @@
+# Filter envelope sweeps (envelope 1 -> cutoff), harder notes open more.
+0.0 note C2,C3 110 0.8
+1.0 note Eb2,Eb3 70 0.8
+2.0 note G2,G3 127 0.8
+3.0 note C3,G3,C4,Eb4 90 1.5

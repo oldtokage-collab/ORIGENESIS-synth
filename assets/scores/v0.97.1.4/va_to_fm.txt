@@ -1,0 +1,8 @@
+# 01 VA Warm Pad -> 03 FM Electric Piano over 3 s: channel A changes mode (the held chord
+# fades in about 15 ms; the next notes are FM, the other values morph)
+0    on 48,55,60,64 90
+3    patch ../../../patches/factory/03_FM_Electric_Piano.json 3000
+4    off 48,55,60,64
+4    note 60,64,67 90 1.0
+5.5  note 62,65,69 90 1.0
+7    note 64,67,71 90 2.0

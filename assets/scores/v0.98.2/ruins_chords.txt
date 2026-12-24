@@ -1,0 +1,11 @@
+# v0.98.2: 10 Image Synth Ruins, a 3-note chord, a second chord, then a line.
+0 note C3 100 3.5
+0 note G3 100 3.5
+0 note E4 100 3.5
+4 note A2 100 3
+4 note E3 100 3
+4 note C4 100 3
+7.5 note G3 90 1
+8.5 note C4 90 1
+9.5 note E4 90 2
+13 end

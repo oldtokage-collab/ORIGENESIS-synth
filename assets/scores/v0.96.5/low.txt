@@ -1,0 +1,11 @@
+# 09 Tape Flute: the low end of the tape set (G2 is the lowest tape; below it one tape is slowed down)
+unit beats
+tempo 72
+0  note G2 96 1.9
+2  note A#2 96 1.9
+4  note C3 96 1.9
+6  note D3 96 1.9
+8  note F2 96 1.9
+10 note D2 96 1.9
+12 note G2,D3 96 3.8
+17 end

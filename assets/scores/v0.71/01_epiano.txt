@@ -1,0 +1,8 @@
+# Velocity 100 chords around C4 (the MORPHASE reference), then single notes
+# at velocity 50 / 100 / 127 (the tine and the bark grow with velocity).
+0    note C4,E4,G4,B4 100 1.8
+2    note A3,C4,E4,G4 100 1.8
+4    note C5 50 0.8
+4.8  note C5 100 0.8
+5.6  note C5 127 1.2
+7.5  end
