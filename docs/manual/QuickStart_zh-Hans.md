@@ -44,10 +44,17 @@
 
 ### 从商店安装（最简单）
 
-> **商店版本正在审核中。** 上架之前，请照下面的“在本机上安装”来做。
+1. 先让本机连上网络。连接 Wi-Fi 的方法见[第 12 章](#12-web-编辑器)。
+2. 在本机的主屏幕上打开 **Store**，等它把列表加载完（显示 `Updating Catalog…` 等）。
+3. 选择画面下方的 **share**，输入分享码 `OGEN`，再按 `Enter`，就会打开 ORIGENESIS 的页面。也可以用 **search** 查找 **ORIGENESIS**。
+4. 选择 **install**，会出现 **Safety warning**（安全确认）。一开始选中的是 **No**，要继续的话，请选择 **Yes**，再按 `Enter`。
+5. 有时会要求输入本机用户的密码（`Enter your password to continue.`）。输入后按 `Enter`。
+6. 显示 `Installing…`，大约需要 1 分钟。显示 `Keep Store open` 期间，请不要关闭 Store。
+7. 显示 `Installed. Exit Store to test.` 后，退出 Store。在主屏幕上看到 **ORIGENESIS** 就完成了。如果没有出现，请重启本机。
 
-1. 在本机的主屏幕上打开 **Store**。
-2. 找到 **ORIGENESIS** 并安装。
+> **Safety warning** 是 Store 在安装前显示的确认，并不表示 ORIGENESIS 有异常。它的意思是：Store 无法验证这个应用是否安全。请先确认作者名（**Tokagetchi**）和公开的源代码（[https://github.com/oldtokage-collab/ORIGENESIS-synth](https://github.com/oldtokage-collab/ORIGENESIS-synth)），再决定是否安装。
+
+有了新版本，也可以在 Store 的同一个页面更新。音色、录音和设置都会保留。
 
 ### 在本机上安装
 

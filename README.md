@@ -47,10 +47,10 @@ Headphones are a good idea: the small speaker is mono and cannot play low notes.
 
 ## Install
 
-**From the Store** (the easiest way): open **Store** on the launcher's home screen,
-look for **ORIGENESIS** and install it.
-
-The Store version is in review.
+**From the Store** (the easiest way): connect the device to a network and open
+**Store** on the launcher's home screen. Search for **ORIGENESIS**, or enter its
+share code **OGEN**, and install it. Later versions come the same way; your
+patches, recordings and settings stay.
 
 **From a file:** you can do this on the device itself. Connect it to a network,
 open **CLI** (the terminal) on the launcher's home screen, and run these two

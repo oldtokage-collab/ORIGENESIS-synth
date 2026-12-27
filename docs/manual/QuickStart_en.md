@@ -44,10 +44,17 @@ There are three ways to install ORIGENESIS, and you need only one of them. If it
 
 ### From the store (the easiest way)
 
-> **The Store version is in review.** Until it is out, follow "On the device itself" below.
+1. Make sure the device is connected to a network. [Chapter 12](#12-the-web-editor) shows how to join a Wi-Fi network.
+2. Open **Store** on the home screen of the device. Wait until it has loaded its list (`Updating Catalog…` and so on).
+3. Choose **share** at the bottom of the screen, type the share code `OGEN` and press `Enter`. The ORIGENESIS page opens. You can also find **ORIGENESIS** with **search**.
+4. Choose **install**. A **Safety warning** appears with **No** selected. To go on, select **Yes** and press `Enter`.
+5. You may be asked for the password of your user on the device (`Enter your password to continue.`). Type it and press `Enter`.
+6. `Installing…` takes about a minute. Do not close the Store while it says `Keep Store open`.
+7. When you see `Installed. Exit Store to test.`, leave the Store. If **ORIGENESIS** is on the home screen, you are done. If it is not, restart the device.
 
-1. Open **Store** on the home screen of the device.
-2. Look for **ORIGENESIS** and install it.
+> The **Safety warning** is a question the Store asks before it installs. It does not mean that something is wrong with ORIGENESIS; it says that the Store cannot verify that the app is safe. Before you decide, you can check the author's name (**Tokagetchi**) and the published source code ([https://github.com/oldtokage-collab/ORIGENESIS-synth](https://github.com/oldtokage-collab/ORIGENESIS-synth)).
+
+When a new version comes out, you can update from the same page in the Store. Your patches, recordings and settings stay.
 
 ### On the device itself
 

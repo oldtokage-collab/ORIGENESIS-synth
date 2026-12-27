@@ -44,10 +44,17 @@
 
 ### ストアから入れる（いちばん簡単）
 
-> **ストア版は、今は審査中です。** ストアに出るまでは、下の「本体で入れる」の方法で入れてください。
+1. 本体をネットワークにつないでおきます。Wi-Fi のつなぎ方は [12 章](#12-web-エディター)にあります。
+2. 本体のホーム画面で **Store** を開きます。一覧の読み込み（`Updating Catalog…` など）が終わるまで待ちます。
+3. 画面の下の **share** を選び、共有コード `OGEN` を打って `Enter` を押します。ORIGENESIS のページが開きます。**search** で **ORIGENESIS** を探してもかまいません。
+4. **install** を選びます。**Safety warning**（安全の確認）が出ます。初めは **No** が選ばれているので、進むときは **Yes** を選んで `Enter` を押します。
+5. 本体のユーザーのパスワードを聞かれることがあります（`Enter your password to continue.`）。打って `Enter` を押します。
+6. `Installing…` と出て、約 1 分かかります。`Keep Store open` と出ている間は、Store を閉じないでください。
+7. `Installed. Exit Store to test.` と出たら、Store を終わります。ホーム画面に **ORIGENESIS** が出ていれば、できあがりです。出ないときは、本体を再起動してください。
 
-1. 本体のホーム画面で **Store** を開きます。
-2. **ORIGENESIS** を探して、インストールします。
+> **Safety warning** は、Store が入れる前に出す確認で、ORIGENESIS の異常を知らせるものではありません。このアプリが安全かどうかを Store は確かめられない、という内容です。作者名（**Tokagetchi**）と、公開しているソース（[https://github.com/oldtokage-collab/ORIGENESIS-synth](https://github.com/oldtokage-collab/ORIGENESIS-synth)）を確かめてから決めてください。
+
+新しい版が出たときも、Store の同じページから更新できます。パッチ、録音、設定は残ります。
 
 ### 本体で入れる
 
